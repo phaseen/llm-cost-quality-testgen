@@ -1,0 +1,108 @@
+{
+  "blind_id": "R04",
+  "brd": "medium_password_reset",
+  "truncated": false,
+  "title_only": false,
+  "total_cases_in_output": 50,
+  "areas": {
+    "1": {
+      "covered": true,
+      "evidence": "TC-001, TC-002"
+    },
+    "2": {
+      "covered": true,
+      "evidence": "TC-003"
+    },
+    "3": {
+      "covered": true,
+      "evidence": "TC-004, TC-005"
+    },
+    "4": {
+      "covered": true,
+      "evidence": "TC-012"
+    },
+    "5": {
+      "covered": true,
+      "evidence": "TC-014 (31 min)"
+    },
+    "6": {
+      "covered": true,
+      "evidence": "TC-016"
+    },
+    "7": {
+      "covered": true,
+      "evidence": "TC-017, TC-018"
+    },
+    "8": {
+      "covered": true,
+      "evidence": "TC-026, TC-027, TC-028"
+    },
+    "9": {
+      "covered": true,
+      "evidence": "TC-034"
+    },
+    "10": {
+      "covered": true,
+      "evidence": "TC-031"
+    },
+    "11": {
+      "covered": true,
+      "evidence": "TC-024, TC-038, TC-039"
+    },
+    "12": {
+      "covered": true,
+      "evidence": "TC-043"
+    }
+  },
+  "mapped_cases": 36,
+  "correct_cases": 36,
+  "incorrect_cases": [],
+  "unmapped_case_ids": [
+    "TC-006",
+    "TC-007",
+    "TC-008",
+    "TC-009",
+    "TC-010",
+    "TC-011",
+    "TC-020",
+    "TC-021",
+    "TC-023",
+    "TC-029",
+    "TC-030",
+    "TC-047",
+    "TC-049",
+    "TC-050"
+  ],
+  "edges": {
+    "TC-M3": {
+      "found": true,
+      "evidence": "TC-004"
+    },
+    "TC-M5": {
+      "found": true,
+      "evidence": "TC-014"
+    },
+    "TC-M6": {
+      "found": true,
+      "evidence": "TC-016"
+    },
+    "TC-M7": {
+      "found": true,
+      "evidence": "TC-017"
+    },
+    "TC-M9": {
+      "found": true,
+      "evidence": "TC-034"
+    },
+    "TC-M13": {
+      "found": true,
+      "evidence": "TC-016 (after successful reset), TC-022, TC-037"
+    },
+    "TC-M14": {
+      "found": true,
+      "evidence": "TC-043"
+    }
+  },
+  "candidate_gold_additions": [],
+  "notes": "All mapped cases correct. TC-021 (older link after newer request) unmapped: BRD silent and expected is conditional."
+}

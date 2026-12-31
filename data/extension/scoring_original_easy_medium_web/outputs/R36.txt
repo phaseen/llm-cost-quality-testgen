@@ -1,0 +1,97 @@
+### UI Test Cases for Password Reset Feature
+
+#### Positive Flows
+
+**TC-001: Successful Password Reset End-to-End**
+- **Preconditions:** User is registered, email is accessible.
+- **Steps:**
+  1. Navigate to the login page.
+  2. Click on "Forgot password?" link.
+  3. Enter registered email in the "Email address" field.
+  4. Click "Send reset link" button.
+  5. Check email for the reset link.
+  6. Click on the reset link within 30 minutes.
+  7. Enter a new password in "New password" field.
+  8. Confirm the new password in "Confirm password" field.
+  9. Click "Save" button.
+  10. Navigate to the login page.
+  11. Log in using the new password.
+- **Expected Result:** 
+  - Steps 1-4: Neutral confirmation message is shown.
+  - Step 6: "Set new password" page is displayed.
+  - Step 9: Redirect to login page with a success message.
+  - Step 11: Successful login with the new password.
+
+#### Negative/Validation Flows
+
+**TC-002: Reset Link Expired**
+- **Preconditions:** User has a reset link that has expired.
+- **Steps:**
+  1. Click on an expired reset link.
+- **Expected Result:** 
+  - Error page is shown with an option to request a new link.
+
+**TC-003: Reset Link Already Used**
+- **Preconditions:** User has a reset link that has already been used.
+- **Steps:**
+  1. Click on an already-used reset link.
+- **Expected Result:** 
+  - Error page is shown with an option to request a new link.
+
+**TC-004: Malformed Reset Link**
+- **Preconditions:** User has a malformed reset link.
+- **Steps:**
+  1. Click on a malformed reset link.
+- **Expected Result:** 
+  - Error page is shown with an option to request a new link.
+
+**TC-005: New Password Does Not Meet Policy**
+- **Preconditions:** User is on the "Set new password" page.
+- **Steps:**
+  1. Enter a password with fewer than 8 characters in "New password" field.
+  2. Confirm the password in "Confirm password" field.
+  3. Click "Save" button.
+- **Expected Result:** 
+  - Error message indicating the password does not meet the policy.
+
+**TC-006: New Password Matches Current Password**
+- **Preconditions:** User is on the "Set new password" page.
+- **Steps:**
+  1. Enter the current password in "New password" field.
+  2. Confirm the password in "Confirm password" field.
+  3. Click "Save" button.
+- **Expected Result:** 
+  - Error message indicating the new password cannot be the same as the current password.
+
+**TC-007: Passwords Do Not Match**
+- **Preconditions:** User is on the "Set new password" page.
+- **Steps:**
+  1. Enter a password in "New password" field.
+  2. Enter a different password in "Confirm password" field.
+  3. Click "Save" button.
+- **Expected Result:** 
+  - Error message indicating the passwords do not match.
+
+#### Edge Cases
+
+**TC-008: Rate Limit Exceeded**
+- **Preconditions:** User has made 5 reset requests in the last hour.
+- **Steps:**
+  1. Attempt to request a 6th reset link.
+- **Expected Result:** 
+  - Error message indicating the rate limit has been exceeded.
+
+**TC-009: Unregistered Email in Request Form**
+- **Preconditions:** User enters an unregistered email.
+- **Steps:**
+  1. Enter an unregistered email in the "Email address" field.
+  2. Click "Send reset link" button.
+- **Expected Result:** 
+  - Neutral confirmation message is shown (no account enumeration).
+
+**TC-010: HTTPS Requirement**
+- **Preconditions:** User attempts to access reset pages.
+- **Steps:**
+  1. Try to navigate to reset pages using HTTP.
+- **Expected Result:** 
+  - Redirect to HTTPS or show an error indicating the page is not available over HTTP.

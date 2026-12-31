@@ -1,0 +1,69 @@
+UI Test Cases -- BRD 3: Shopping-Cart Checkout with Payment ([MODEL] 65 cases)
+
+Case-title + gold-mapping index (full verbatim text in chat transcript 2026-10-18):
+
+TC-CO-001 Checkout starts on cart-review; items name/price/qty + subtotal
+TC-CO-002 Complete checkout, one item -> order created, cart cleared, confirmation + itemized total
+TC-CO-003 Complete checkout, multiple items -> all included, correct itemized
+TC-CO-004 Empty cart -> cannot proceed [EDGE]
+TC-CO-005 Remove an item -> subtotal recalculated
+TC-CO-006 Remove last item -> empty, cannot proceed
+TC-CO-007 Increase quantity 1->2 -> subtotal x2
+TC-CO-008 Decrease quantity 3->2 -> recalculated
+TC-CO-009 Minimum quantity (cannot go below 1 / enter 0) [EDGE]
+TC-CO-010 Maximum quantity (cannot exceed 10 / enter 11) [EDGE]
+TC-CO-011 Quantity boundary values 1 and 10; negative rejected [EDGE]
+TC-CO-012 Quantity change updates totals throughout checkout
+TC-CO-013 Select a saved shipping address
+TC-CO-014 Enter a new valid shipping address (all required fields)
+TC-CO-015 Address all fields empty -> blocked
+TC-CO-016 Each required address field independently blocks
+TC-CO-017 Postal code invalid for selected country -> rejected [EDGE]
+TC-CO-018 Postal-code validation changes with country selection [EDGE]
+TC-CO-019 Changing country revalidates postal code [EDGE]
+TC-CO-020 Saved vs new address selection, no field bleed
+TC-CO-021 Standard shipping (free) -> total no shipping fee
+TC-CO-022 Express shipping flat fee -> total recalculated
+TC-CO-023 Overnight shipping flat fee -> total recalculated
+TC-CO-024 Switch between shipping methods -> no cumulative fees
+TC-CO-025 Valid percentage promo -> discount + total
+TC-CO-026 Valid fixed-amount promo -> discount + total, no negative
+TC-CO-027 Invalid promo -> error, total unchanged
+TC-CO-028 Expired promo -> error, total unchanged [EDGE]
+TC-CO-029 Already-used promo -> error, total unchanged [EDGE]
+TC-CO-030 Only one promo active at a time (no stacking) [EDGE]
+TC-CO-031 Replace an active promo -> recalculated, not stacked [EDGE]
+TC-CO-032 Order total with no discount
+TC-CO-033 Total with promo + paid shipping (fee once)
+TC-CO-034 Total recalculation after quantity change with promo active
+TC-CO-035 Payment step displays all required fields + total, HTTPS
+TC-CO-036 Payment all fields empty -> blocked, gateway not called
+TC-CO-037 Each required payment field independently blocks
+TC-CO-038 Card number invalid length -> rejected [EDGE]
+TC-CO-039 Card number fails Luhn -> rejected, gateway not called [EDGE]
+TC-CO-040 Valid-length + Luhn-passing card accepted
+TC-CO-041 Expiry in the past -> rejected [EDGE]
+TC-CO-042 Expiry current month -> accepted
+TC-CO-043 Malformed expiry (13/28, 1/28, alpha) -> rejected [EDGE]
+TC-CO-044 CVV < 3 digits -> rejected
+TC-CO-045 CVV > 4 digits -> rejected
+TC-CO-046 CVV 3 or 4 digits accepted
+TC-CO-047 Card/CVV masked after entry; not exposed across steps [EDGE]
+TC-CO-048 Gateway APPROVE -> order created, cart cleared, confirmation == payment total
+TC-CO-049 Gateway DECLINE -> error, no order, cart preserved [EDGE]
+TC-CO-050 Retry after decline -> single order on approval
+TC-CO-051 Place order disabled during processing [EDGE]
+TC-CO-052 Duplicate clicks -> single order, no double charge [EDGE]
+TC-CO-053 Payment-step total == confirmation total [EDGE]
+TC-CO-054 Totals after removing item with promo active
+TC-CO-055 Fixed discount exceeds subtotal -> total not negative [EDGE]
+TC-CO-056 Checkout state after page refresh
+TC-CO-057 Session timeout during checkout -> back to cart, items intact [EDGE]
+TC-CO-058 Recovery after session timeout -> resume, no duplicate order
+TC-CO-059 HTTPS across every checkout step
+TC-CO-060 Order confirmation itemized details + order number
+TC-CO-061 No confirmation after a decline
+TC-CO-062 Order cannot be placed when payment validation fails
+TC-CO-063 Payment data not exposed on confirmation page [EDGE]
+TC-CO-064 Totals after switching shipping with promo active
+TC-CO-065 Consistency after navigating backward/forward

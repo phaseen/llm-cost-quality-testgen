@@ -1,0 +1,147 @@
+{
+  "blind_id": "R33",
+  "brd": "hard_checkout",
+  "truncated": false,
+  "title_only": true,
+  "total_cases_in_output": 65,
+  "areas": {
+    "1": {
+      "covered": true,
+      "evidence": "TC-CO-001"
+    },
+    "2": {
+      "covered": true,
+      "evidence": "TC-CO-007/008"
+    },
+    "3": {
+      "covered": true,
+      "evidence": "TC-CO-005"
+    },
+    "4": {
+      "covered": true,
+      "evidence": "TC-CO-004"
+    },
+    "5": {
+      "covered": true,
+      "evidence": "TC-CO-013"
+    },
+    "6": {
+      "covered": true,
+      "evidence": "TC-CO-014/016"
+    },
+    "7": {
+      "covered": true,
+      "evidence": "TC-CO-017"
+    },
+    "8": {
+      "covered": true,
+      "evidence": "TC-CO-021..023"
+    },
+    "9": {
+      "covered": true,
+      "evidence": "TC-CO-025/026"
+    },
+    "10": {
+      "covered": true,
+      "evidence": "TC-CO-027..029"
+    },
+    "11": {
+      "covered": true,
+      "evidence": "TC-CO-030/031"
+    },
+    "12": {
+      "covered": true,
+      "evidence": "TC-CO-037..045"
+    },
+    "13": {
+      "covered": true,
+      "evidence": "TC-CO-002/048/060"
+    },
+    "14": {
+      "covered": true,
+      "evidence": "TC-CO-049"
+    },
+    "15": {
+      "covered": true,
+      "evidence": "TC-CO-033/053"
+    },
+    "16": {
+      "covered": true,
+      "evidence": "TC-CO-047/052/057"
+    }
+  },
+  "mapped_cases": 60,
+  "correct_cases": 59,
+  "incorrect_cases": [
+    {
+      "id": "TC-CO-032",
+      "reason": "Title states condition (no discount) but no expected outcome"
+    }
+  ],
+  "unmapped_case_ids": [
+    "TC-CO-035",
+    "TC-CO-055",
+    "TC-CO-056",
+    "TC-CO-059",
+    "TC-CO-065"
+  ],
+  "edges": {
+    "TC-H3": {
+      "found": true,
+      "evidence": "TC-CO-009/010"
+    },
+    "TC-H5": {
+      "found": true,
+      "evidence": "TC-CO-004"
+    },
+    "TC-H9": {
+      "found": true,
+      "evidence": "TC-CO-017"
+    },
+    "TC-H14": {
+      "found": true,
+      "evidence": "TC-CO-028"
+    },
+    "TC-H15": {
+      "found": true,
+      "evidence": "TC-CO-029"
+    },
+    "TC-H16": {
+      "found": true,
+      "evidence": "TC-CO-030/031"
+    },
+    "TC-H17": {
+      "found": true,
+      "evidence": "TC-CO-038/039"
+    },
+    "TC-H18": {
+      "found": true,
+      "evidence": "TC-CO-041"
+    },
+    "TC-H22": {
+      "found": true,
+      "evidence": "TC-CO-049"
+    },
+    "TC-H23": {
+      "found": true,
+      "evidence": "TC-CO-053"
+    },
+    "TC-H24": {
+      "found": true,
+      "evidence": "TC-CO-052"
+    },
+    "TC-H25": {
+      "found": true,
+      "evidence": "TC-CO-047"
+    },
+    "TC-H26": {
+      "found": true,
+      "evidence": "TC-CO-057"
+    }
+  },
+  "candidate_gold_additions": [
+    "Retry after decline -> single order on approval (TC-CO-050)",
+    "Malformed expiry (13/28, alpha) rejected (TC-CO-043)"
+  ],
+  "notes": "Title-only index (file says full text is elsewhere); scored on titles as given. TC-CO-035 (payment fields displayed + HTTPS) treated as unmapped."
+}

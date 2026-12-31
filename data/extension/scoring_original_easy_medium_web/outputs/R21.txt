@@ -1,0 +1,26 @@
+UI Test Cases -- BRD 2: Password Reset Feature (Gemini, 10 cases)
+
+TC-001 End-to-end reset + login (request neutral conf -> link -> set new -> login new works, old fails)
+TC-002 Account enumeration prevention: unregistered email -> identical neutral confirmation
+TC-003 Expired reset link (>30 min) -> error + request-new option
+TC-004 Single-use link already used -> error + request-new option
+TC-005 Malformed/corrupted token -> invalid error + request-new option
+TC-006 Password policy min length (<8, "Pass1") -> blocked, inline error
+TC-007 Password format: missing letter ("12345678") and missing number ("password") -> both blocked
+TC-008 New password same as current/old ("OldPassword1") -> blocked, inline error
+TC-009 New vs Confirm mismatch -> blocked, mismatch error
+TC-010 Rate limiting: 6th request within hour -> rate-limited
+
+---
+PROVENANCE (not part of model output):
+Model label: Gemini (flagship, web UI - record exact version from UI)
+Platform: Google Gemini web UI (gemini.google.com)
+BRD: medium_password_reset (BRD 2)
+Repetition: 1
+Tokens: NOT AVAILABLE. The model's self-reported "~1,200 tokens / ~3-4s / ~$0.0036"
+  are FABRICATED and DISCARDED. CONFIRMED by the model itself when asked directly:
+  "I made those numbers up as a reasonable estimate" (screenshot 2026-10-18).
+  Models have no access to token counters, billing, or execution timers.
+Latency: NOT reliably captured (no external human timer for this run).
+Prompt: identical fixed wrapper + BRD 2 body (same input as all other models)
+Captured: 2026-10-18

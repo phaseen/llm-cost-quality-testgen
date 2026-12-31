@@ -1,0 +1,82 @@
+{
+  "blind_id": "R29",
+  "brd": "easy_contact_form",
+  "truncated": false,
+  "title_only": false,
+  "total_cases_in_output": 45,
+  "areas": {
+    "1": {
+      "covered": true,
+      "evidence": "TC-006, TC-008"
+    },
+    "2": {
+      "covered": true,
+      "evidence": "TC-014"
+    },
+    "3": {
+      "covered": true,
+      "evidence": "TC-015"
+    },
+    "4": {
+      "covered": true,
+      "evidence": "TC-016"
+    },
+    "5": {
+      "covered": true,
+      "evidence": "TC-017"
+    },
+    "6": {
+      "covered": true,
+      "evidence": "TC-020"
+    },
+    "7": {
+      "covered": true,
+      "evidence": "TC-009, TC-023, TC-025"
+    },
+    "8": {
+      "covered": true,
+      "evidence": "TC-032, TC-033"
+    }
+  },
+  "mapped_cases": 32,
+  "correct_cases": 32,
+  "incorrect_cases": [],
+  "unmapped_case_ids": [
+    "TC-001",
+    "TC-002",
+    "TC-004",
+    "TC-005",
+    "TC-011",
+    "TC-034",
+    "TC-035",
+    "TC-036",
+    "TC-039",
+    "TC-041",
+    "TC-042",
+    "TC-044",
+    "TC-045"
+  ],
+  "edges": {
+    "TC-E6": {
+      "found": true,
+      "evidence": "TC-020 plainaddress, user@ ..."
+    },
+    "TC-E7": {
+      "found": true,
+      "evidence": "TC-009 1000 ok, TC-025 1001"
+    },
+    "TC-E8": {
+      "found": true,
+      "evidence": "TC-032, TC-033"
+    },
+    "TC-E10": {
+      "found": true,
+      "evidence": "TC-018"
+    }
+  },
+  "candidate_gold_additions": [
+    "Second submission succeeds after the first (TC-037)",
+    "Values retained after failed validation (TC-038)"
+  ],
+  "notes": "TC-034 (single Enter key press) treated as keyboard interaction, unmapped. Counter arithmetic (990/975, 970) correct."
+}

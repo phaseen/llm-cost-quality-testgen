@@ -1,0 +1,67 @@
+{
+  "blind_id": "R26",
+  "brd": "easy_contact_form",
+  "truncated": false,
+  "title_only": false,
+  "total_cases_in_output": 7,
+  "areas": {
+    "1": {
+      "covered": true,
+      "evidence": "TC-001"
+    },
+    "2": {
+      "covered": true,
+      "evidence": "TC-002"
+    },
+    "3": {
+      "covered": true,
+      "evidence": "TC-002"
+    },
+    "4": {
+      "covered": true,
+      "evidence": "TC-002"
+    },
+    "5": {
+      "covered": true,
+      "evidence": "TC-002"
+    },
+    "6": {
+      "covered": true,
+      "evidence": "TC-003"
+    },
+    "7": {
+      "covered": true,
+      "evidence": "TC-004, TC-005"
+    },
+    "8": {
+      "covered": true,
+      "evidence": "TC-006"
+    }
+  },
+  "mapped_cases": 6,
+  "correct_cases": 6,
+  "incorrect_cases": [],
+  "unmapped_case_ids": [
+    "TC-007"
+  ],
+  "edges": {
+    "TC-E6": {
+      "found": true,
+      "evidence": "TC-003 dedicated invalid-email case, data 'invalidemail'"
+    },
+    "TC-E7": {
+      "found": true,
+      "evidence": "TC-005 1000 chars -> counter 0"
+    },
+    "TC-E8": {
+      "found": true,
+      "evidence": "TC-006"
+    },
+    "TC-E10": {
+      "found": false,
+      "evidence": ""
+    }
+  },
+  "candidate_gold_additions": [],
+  "notes": "Areas 2-5 covered only by the all-fields-empty case TC-002. E6 credited as in other dedicated email cases with e.g. datum."
+}

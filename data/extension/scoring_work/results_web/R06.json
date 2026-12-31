@@ -1,0 +1,82 @@
+{
+  "blind_id": "R06",
+  "brd": "easy_contact_form",
+  "truncated": false,
+  "title_only": false,
+  "total_cases_in_output": 29,
+  "areas": {
+    "1": {
+      "covered": true,
+      "evidence": "CF-004 success + clears"
+    },
+    "2": {
+      "covered": true,
+      "evidence": "CF-011 empty Name"
+    },
+    "3": {
+      "covered": true,
+      "evidence": "CF-012 empty Email"
+    },
+    "4": {
+      "covered": true,
+      "evidence": "CF-013 no Subject"
+    },
+    "5": {
+      "covered": true,
+      "evidence": "CF-014 empty Message"
+    },
+    "6": {
+      "covered": true,
+      "evidence": "CF-015 invalid formats"
+    },
+    "7": {
+      "covered": true,
+      "evidence": "CF-007 1000, CF-016 1001, CF-008/009 counter"
+    },
+    "8": {
+      "covered": true,
+      "evidence": "CF-023/CF-024"
+    }
+  },
+  "mapped_cases": 24,
+  "correct_cases": 22,
+  "incorrect_cases": [
+    {
+      "id": "CF-027",
+      "reason": "Line-break counter expected 'according to the counter's behavior'; no concrete count, too vague"
+    },
+    {
+      "id": "CF-028",
+      "reason": "Emoji counting 'per the defined rule (one or two)'; no concrete counter outcome, too vague"
+    }
+  ],
+  "unmapped_case_ids": [
+    "CF-001",
+    "CF-002",
+    "CF-025",
+    "CF-026",
+    "CF-029"
+  ],
+  "edges": {
+    "TC-E6": {
+      "found": true,
+      "evidence": "CF-015 plainaddress, user@ etc."
+    },
+    "TC-E7": {
+      "found": true,
+      "evidence": "CF-007 exactly 1000, CF-016 1001"
+    },
+    "TC-E8": {
+      "found": true,
+      "evidence": "CF-023 triple click one submission, CF-024 disabled"
+    },
+    "TC-E10": {
+      "found": true,
+      "evidence": "CF-019 spaces Name, CF-020 whitespace Message"
+    }
+  },
+  "candidate_gold_additions": [
+    "Counter visual error state when over limit, returns to normal when back within limit (CF-018)"
+  ],
+  "notes": "Summary table followed by full detailed cases; scored the detailed cases. Counter math in CF-008/CF-009 correct."
+}

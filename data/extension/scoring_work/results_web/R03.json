@@ -1,0 +1,65 @@
+{
+  "blind_id": "R03",
+  "brd": "easy_contact_form",
+  "truncated": false,
+  "title_only": true,
+  "total_cases_in_output": 11,
+  "areas": {
+    "1": {
+      "covered": true,
+      "evidence": "TC-001 success, fields cleared"
+    },
+    "2": {
+      "covered": true,
+      "evidence": "TC-003 missing Name"
+    },
+    "3": {
+      "covered": true,
+      "evidence": "TC-004 missing Email"
+    },
+    "4": {
+      "covered": true,
+      "evidence": "TC-005 missing Subject"
+    },
+    "5": {
+      "covered": true,
+      "evidence": "TC-006 missing Message"
+    },
+    "6": {
+      "covered": true,
+      "evidence": "TC-007 johndoe.com / john@domain"
+    },
+    "7": {
+      "covered": true,
+      "evidence": "TC-008 1000 ok, TC-009 1001 blocked"
+    },
+    "8": {
+      "covered": true,
+      "evidence": "TC-011 Send disabled in progress"
+    }
+  },
+  "mapped_cases": 11,
+  "correct_cases": 11,
+  "incorrect_cases": [],
+  "unmapped_case_ids": [],
+  "edges": {
+    "TC-E6": {
+      "found": true,
+      "evidence": "TC-007 concrete invalid emails"
+    },
+    "TC-E7": {
+      "found": true,
+      "evidence": "TC-008/TC-009 1000/1001"
+    },
+    "TC-E8": {
+      "found": true,
+      "evidence": "TC-011 Send disabled while in progress"
+    },
+    "TC-E10": {
+      "found": false,
+      "evidence": ""
+    }
+  },
+  "candidate_gold_additions": [],
+  "notes": "Title-only list; every title states a concrete condition and outcome. No whitespace-only case."
+}

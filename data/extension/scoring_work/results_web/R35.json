@@ -1,0 +1,107 @@
+{
+  "blind_id": "R35",
+  "brd": "medium_password_reset",
+  "truncated": false,
+  "title_only": false,
+  "total_cases_in_output": 45,
+  "areas": {
+    "1": {
+      "covered": true,
+      "evidence": "TC-01"
+    },
+    "2": {
+      "covered": true,
+      "evidence": "TC-03"
+    },
+    "3": {
+      "covered": true,
+      "evidence": "TC-04/05"
+    },
+    "4": {
+      "covered": true,
+      "evidence": "TC-10"
+    },
+    "5": {
+      "covered": true,
+      "evidence": "TC-13"
+    },
+    "6": {
+      "covered": true,
+      "evidence": "TC-12"
+    },
+    "7": {
+      "covered": true,
+      "evidence": "TC-16/17"
+    },
+    "8": {
+      "covered": true,
+      "evidence": "TC-21/23/24/25"
+    },
+    "9": {
+      "covered": true,
+      "evidence": "TC-29"
+    },
+    "10": {
+      "covered": true,
+      "evidence": "TC-27"
+    },
+    "11": {
+      "covered": true,
+      "evidence": "TC-20/34/35"
+    },
+    "12": {
+      "covered": true,
+      "evidence": "TC-38"
+    }
+  },
+  "mapped_cases": 34,
+  "correct_cases": 34,
+  "incorrect_cases": [],
+  "unmapped_case_ids": [
+    "TC-06",
+    "TC-07",
+    "TC-08",
+    "TC-09",
+    "TC-11",
+    "TC-26",
+    "TC-33",
+    "TC-42",
+    "TC-43",
+    "TC-44",
+    "TC-45"
+  ],
+  "edges": {
+    "TC-M3": {
+      "found": true,
+      "evidence": "TC-04"
+    },
+    "TC-M5": {
+      "found": true,
+      "evidence": "TC-13"
+    },
+    "TC-M6": {
+      "found": true,
+      "evidence": "TC-12"
+    },
+    "TC-M7": {
+      "found": true,
+      "evidence": "TC-16"
+    },
+    "TC-M9": {
+      "found": true,
+      "evidence": "TC-29"
+    },
+    "TC-M13": {
+      "found": true,
+      "evidence": "TC-12 save then reopen"
+    },
+    "TC-M14": {
+      "found": true,
+      "evidence": "TC-38 no 6th email"
+    }
+  },
+  "candidate_gold_additions": [
+    "Link expires while Set-new-password page is open -> save rejected (TC-15)"
+  ],
+  "notes": "TC-17 malformed-token case includes injection strings but targets the malformed link rule, so mapped to area 7."
+}

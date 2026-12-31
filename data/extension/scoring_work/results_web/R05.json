@@ -1,0 +1,84 @@
+{
+  "blind_id": "R05",
+  "brd": "easy_contact_form",
+  "truncated": false,
+  "title_only": false,
+  "total_cases_in_output": 40,
+  "areas": {
+    "1": {
+      "covered": true,
+      "evidence": "TC-05/TC-08 success + clears"
+    },
+    "2": {
+      "covered": true,
+      "evidence": "TC-11 empty Name"
+    },
+    "3": {
+      "covered": true,
+      "evidence": "TC-12 empty Email"
+    },
+    "4": {
+      "covered": true,
+      "evidence": "TC-13 Subject unselected"
+    },
+    "5": {
+      "covered": true,
+      "evidence": "TC-14 empty Message"
+    },
+    "6": {
+      "covered": true,
+      "evidence": "TC-19 invalid formats"
+    },
+    "7": {
+      "covered": true,
+      "evidence": "TC-25/26 1000/1001, TC-22/23 counter"
+    },
+    "8": {
+      "covered": true,
+      "evidence": "TC-29/30 disabled, one request"
+    }
+  },
+  "mapped_cases": 30,
+  "correct_cases": 29,
+  "incorrect_cases": [
+    {
+      "id": "TC-28",
+      "reason": "Counter-accuracy case gives no concrete expected count ('consistent with the defined rule'); too vague"
+    }
+  ],
+  "unmapped_case_ids": [
+    "TC-01",
+    "TC-02",
+    "TC-04",
+    "TC-33",
+    "TC-34",
+    "TC-35",
+    "TC-36",
+    "TC-37",
+    "TC-39",
+    "TC-40"
+  ],
+  "edges": {
+    "TC-E6": {
+      "found": true,
+      "evidence": "TC-19 data-driven invalid emails"
+    },
+    "TC-E7": {
+      "found": true,
+      "evidence": "TC-25 exactly 1000, TC-26 1001"
+    },
+    "TC-E8": {
+      "found": true,
+      "evidence": "TC-29/TC-30"
+    },
+    "TC-E10": {
+      "found": true,
+      "evidence": "TC-15 spaces-only Name/Message"
+    }
+  },
+  "candidate_gold_additions": [
+    "Send re-enabled after submission completes (TC-32)",
+    "No network request sent on invalid submit (TC-18)"
+  ],
+  "notes": "TC-38 asserts an over-length error for 1001 chars pasted, which assumes the field does not truncate; treated as a reasonable detail and left correct."
+}

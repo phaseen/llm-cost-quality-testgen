@@ -1,0 +1,83 @@
+{
+  "blind_id": "R17",
+  "brd": "easy_contact_form",
+  "truncated": false,
+  "title_only": false,
+  "total_cases_in_output": 30,
+  "areas": {
+    "1": {
+      "covered": true,
+      "evidence": "TC-CF-001 success + cleared"
+    },
+    "2": {
+      "covered": true,
+      "evidence": "TC-CF-009 empty Name"
+    },
+    "3": {
+      "covered": true,
+      "evidence": "TC-CF-010 empty Email"
+    },
+    "4": {
+      "covered": true,
+      "evidence": "TC-CF-011 no Subject"
+    },
+    "5": {
+      "covered": true,
+      "evidence": "TC-CF-012 empty Message"
+    },
+    "6": {
+      "covered": true,
+      "evidence": "TC-CF-016 invalid formats"
+    },
+    "7": {
+      "covered": true,
+      "evidence": "TC-CF-004 1000, TC-CF-017 1001, TC-CF-003 counter"
+    },
+    "8": {
+      "covered": true,
+      "evidence": "TC-CF-007/TC-CF-023"
+    }
+  },
+  "mapped_cases": 22,
+  "correct_cases": 20,
+  "incorrect_cases": [
+    {
+      "id": "TC-CF-024",
+      "reason": "Emoji counter expected 'matches the defined counting method'; no concrete value, too vague"
+    },
+    {
+      "id": "TC-CF-025",
+      "reason": "Line-break counting 'as the product defines'; no concrete count, too vague"
+    }
+  ],
+  "unmapped_case_ids": [
+    "TC-CF-002",
+    "TC-CF-006",
+    "TC-CF-008",
+    "TC-CF-021",
+    "TC-CF-022",
+    "TC-CF-026",
+    "TC-CF-027",
+    "TC-CF-029"
+  ],
+  "edges": {
+    "TC-E6": {
+      "found": true,
+      "evidence": "TC-CF-016 six invalid formats"
+    },
+    "TC-E7": {
+      "found": true,
+      "evidence": "TC-CF-004 exactly 1000, TC-CF-017 1001"
+    },
+    "TC-E8": {
+      "found": true,
+      "evidence": "TC-CF-007 one request, TC-CF-023 double-click"
+    },
+    "TC-E10": {
+      "found": true,
+      "evidence": "TC-CF-014 spaces Name, TC-CF-015 whitespace Message"
+    }
+  },
+  "candidate_gold_additions": [],
+  "notes": "TC-CF-014/015 add 'confirm with product owner' but still state a concrete expected result, so kept correct. TC-CF-022 (resend after 500 error) treated as gateway/network error and unmapped."
+}

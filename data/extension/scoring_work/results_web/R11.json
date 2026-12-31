@@ -1,0 +1,65 @@
+{
+  "blind_id": "R11",
+  "brd": "easy_contact_form",
+  "truncated": false,
+  "title_only": false,
+  "total_cases_in_output": 9,
+  "areas": {
+    "1": {
+      "covered": true,
+      "evidence": "UI-001 success + cleared"
+    },
+    "2": {
+      "covered": true,
+      "evidence": "UI-002 missing Name"
+    },
+    "3": {
+      "covered": true,
+      "evidence": "UI-003 missing Email"
+    },
+    "4": {
+      "covered": true,
+      "evidence": "UI-005 missing Subject"
+    },
+    "5": {
+      "covered": true,
+      "evidence": "UI-006 missing Message"
+    },
+    "6": {
+      "covered": true,
+      "evidence": "UI-004 invalid email"
+    },
+    "7": {
+      "covered": true,
+      "evidence": "UI-007 >1000 blocked, UI-008 counter"
+    },
+    "8": {
+      "covered": true,
+      "evidence": "UI-009 second Send blocked"
+    }
+  },
+  "mapped_cases": 9,
+  "correct_cases": 9,
+  "incorrect_cases": [],
+  "unmapped_case_ids": [],
+  "edges": {
+    "TC-E6": {
+      "found": true,
+      "evidence": "UI-004 dedicated case, 'invalidemail'"
+    },
+    "TC-E7": {
+      "found": false,
+      "evidence": ""
+    },
+    "TC-E8": {
+      "found": true,
+      "evidence": "UI-009 second submission blocked"
+    },
+    "TC-E10": {
+      "found": false,
+      "evidence": ""
+    }
+  },
+  "candidate_gold_additions": [],
+  "notes": "Generic placeholders ('valid name'); UI-007 says 'more than 1000' without the 1000/1001 boundary, so E7 not found. UI-008 counter has no numbers but a checkable expectation; kept correct."
+}

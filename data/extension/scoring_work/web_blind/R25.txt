@@ -1,0 +1,14 @@
+UI Test Cases -- BRD 3: Shopping-Cart Checkout with Payment ([MODEL] 10 cases)
+
+TC-001 End-to-end checkout: cart review -> address+postal -> Express shipping -> valid % promo ->
+       totals math (100 - 10 + 15 = 105) -> valid card (Luhn/expiry/CVV) -> APPROVE ->
+       confirmation + order number + itemized total + cart cleared
+TC-002 Cart modification + empty-cart block: qty to 10 updates, 11 blocked, remove -> empty -> proceed disabled
+TC-003 Shipping address country/postal mismatch (US + "SW1A 1AA"/"123") -> blocked, inline postal error
+TC-004 Promo validation: invalid, expired, already-used all fail unchanged; second code blocked (no stacking, one active)
+TC-005 Client-side card validation: Luhn fail, expired MM/YY, bad CVV length -> all blocked inline
+TC-006 Gateway DECLINE -> error, order NOT created, cart preserved for retry
+TC-007 Double-click Place order -> button disabled, single gateway call, no duplicate charge
+TC-008 Totals consistency: payment-step total == confirmation total (T1 == T2)
+TC-009 Sensitive data masking: card number + CVV masked after entry
+TC-010 Session timeout mid-checkout -> re-auth, returned to cart with items intact

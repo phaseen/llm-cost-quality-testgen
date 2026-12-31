@@ -69,7 +69,7 @@ defensible; a reviewer must be able to re-apply it.
 
 # GOLD SET -- BRD 2 (MEDIUM: Password Reset)
 
-**Requirement areas (coverage denominator = 11):**
+**Requirement areas (coverage denominator = 12):**
 1. "Forgot password?" link opens request form
 2. Request with registered email -> neutral confirmation + link sent
 3. Request with UNregistered email -> SAME neutral confirmation (no enumeration)
@@ -100,8 +100,8 @@ defensible; a reviewer must be able to re-apply it.
 - TC-M14 6th reset request within an hour for same email -> rate-limited  [EDGE]
 - TC-M15 All reset pages served over HTTPS
 
-**[EDGE] cases (edge denominator = 6): TC-M3, TC-M5, TC-M6, TC-M7, TC-M9, TC-M13, TC-M14**
-_(7 listed; set edge denominator = 7.)_
+**[EDGE] cases (edge denominator = 7): TC-M3, TC-M5, TC-M6, TC-M7, TC-M9, TC-M13, TC-M14**
+_(Header corrected on 2026-12-30: the lists always had 12 areas and 7 edge cases.)_
 
 ---
 ---

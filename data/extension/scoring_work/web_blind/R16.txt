@@ -1,0 +1,333 @@
+# Password Reset: UI Test Cases
+
+## A. Request Reset Form (FR-1)
+
+**TC-001: "Forgot password?" link opens the request form**
+- Preconditions: User is on the login page.
+- Steps:
+  1. Locate the "Forgot password?" link.
+  2. Click it.
+- Expected: The request form opens. It shows an "Email address" field and a "Send reset link" button.
+
+**TC-002: Request reset with a registered email**
+- Preconditions: Registered account exists (user@example.com) and its mailbox is accessible.
+- Steps:
+  1. Open the Forgot password form.
+  2. Enter user@example.com.
+  3. Click "Send reset link".
+  4. Check the mailbox.
+- Expected: A neutral confirmation message is shown. A reset email containing a link arrives.
+
+**TC-003: Request reset with an unregistered email**
+- Preconditions: No account exists for nobody@example.com.
+- Steps:
+  1. Open the Forgot password form.
+  2. Enter nobody@example.com.
+  3. Click "Send reset link".
+- Expected: The same neutral confirmation is shown. No email is sent.
+
+**TC-004: Confirmation is identical for registered and unregistered emails (no enumeration)**
+- Preconditions: One registered and one unregistered email are available.
+- Steps:
+  1. Submit the registered email and record the message text, page layout, URL and any visible state.
+  2. Repeat with the unregistered email.
+  3. Compare the results.
+- Expected: Wording, layout, URL and behavior are identical. Response times show no obvious difference. Nothing indicates whether the email exists.
+
+**TC-005: Empty email submission**
+- Preconditions: Request form is open.
+- Steps:
+  1. Leave "Email address" blank.
+  2. Click "Send reset link".
+- Expected: Submission is blocked with a clear validation message. No email is sent and no neutral confirmation is shown.
+
+**TC-006: Invalid email format**
+- Preconditions: Request form is open.
+- Steps:
+  1. Enter each of these values in turn: "userexample.com", "user@", "@example.com", "user@@example.com", "user @example.com".
+  2. Click "Send reset link" after each.
+- Expected: A format validation message is shown for each value. No reset email is sent.
+
+**TC-007: Email case and surrounding whitespace**
+- Preconditions: Registered account user@example.com exists.
+- Steps:
+  1. Enter " USER@Example.com " (uppercase, with leading and trailing spaces).
+  2. Click "Send reset link".
+- Expected: The input is handled consistently. Either the email is trimmed and matched case-insensitively and a reset email is sent, or a clear format message is shown. The behavior must not reveal account existence.
+
+**TC-008: Rate limit allows 5 requests per hour and blocks the 6th**
+- Preconditions: Registered account exists. No requests have been made for it in the past hour.
+- Steps:
+  1. Submit a reset request for the email 5 times in succession.
+  2. Submit a 6th request within the same hour.
+  3. Check the mailbox.
+- Expected: Requests 1–5 succeed and 5 emails arrive. The 6th is rejected or throttled with a message and no 6th email is sent. The message does not reveal whether the account exists.
+
+**TC-009: Rate limit does not enable enumeration**
+- Preconditions: An unregistered email has submitted 6 requests within an hour. A registered email has also submitted 6.
+- Steps:
+  1. Compare the UI responses for requests 1–6 for both emails.
+- Expected: The user-visible behavior is identical for registered and unregistered emails, including at the throttling point.
+
+**TC-010: Rate limit is per email**
+- Preconditions: Email A has reached the limit. Email B has had no requests.
+- Steps:
+  1. Submit a request for Email B.
+- Expected: The request for Email B succeeds normally.
+
+**TC-011: Rate limit resets after one hour**
+- Preconditions: Email A has been blocked at the limit.
+- Steps:
+  1. Wait until the hourly window has passed, or advance the test clock.
+  2. Submit a request for Email A.
+- Expected: The request is accepted and an email is sent.
+
+**TC-012: Rapid double-click on "Send reset link"**
+- Preconditions: Request form is open with a valid registered email entered.
+- Steps:
+  1. Double-click "Send reset link" quickly.
+- Expected: The request is processed once, or duplicates are handled gracefully. The confirmation is shown with no error. Duplicates count toward the rate limit as designed.
+
+## B. Reset Link (FR-2)
+
+**TC-013: Valid link opens "Set new password" page**
+- Preconditions: Fresh reset email received (less than 30 minutes old, unused).
+- Steps:
+  1. Click the link in the email.
+- Expected: The "Set new password" page loads with "New password", "Confirm password" and "Save".
+
+**TC-014: Link is HTTPS and unique per request**
+- Preconditions: Two reset requests made for the same account.
+- Steps:
+  1. Inspect both links.
+- Expected: Both links use https://. The tokens differ and are not guessable or sequential.
+
+**TC-015: Link just before expiry (29 minutes) is accepted**
+- Preconditions: Reset link issued 29 minutes ago.
+- Steps:
+  1. Open the link.
+- Expected: The "Set new password" page loads.
+
+**TC-016: Expired link (over 30 minutes) is rejected**
+- Preconditions: Reset link issued more than 30 minutes ago (for example 31 minutes).
+- Steps:
+  1. Open the link.
+- Expected: An error page states the link has expired and offers an option to request a new link. The Set new password form is not shown.
+
+**TC-017: Link expires while the form is open**
+- Preconditions: Link opened at about 28 minutes after issue and the form is displayed.
+- Steps:
+  1. Wait until 31 minutes after issue.
+  2. Enter a valid new password and confirmation.
+  3. Click "Save".
+- Expected: The save is rejected. An expiry error with a path to request a new link is shown. The password is unchanged.
+
+**TC-018: Used link cannot be reused**
+- Preconditions: Link already used to reset the password successfully.
+- Steps:
+  1. Open the same link again.
+- Expected: An error page for an already-used link is shown, with an option to request a new link.
+
+**TC-019: Malformed or truncated link**
+- Preconditions: Valid link available.
+- Steps:
+  1. Remove the last several characters of the token and open the URL.
+  2. Open the URL with an empty token.
+  3. Open the URL with random characters or special characters in the token.
+- Expected: Each case shows an error page with an option to request a new link. No stack trace or technical details are exposed.
+
+**TC-020: Tampered token**
+- Preconditions: Valid link available.
+- Steps:
+  1. Change one character in the token.
+  2. Open the link.
+- Expected: The link is rejected with an error page and a recovery option. The Set new password form is not displayed.
+
+**TC-021: "Request a new link" option from the error page**
+- Preconditions: Error page displayed for an expired, used or malformed link.
+- Steps:
+  1. Click the option to request a new link.
+  2. Submit a registered email.
+- Expected: The user reaches the request form. A new email is sent and the new link works.
+
+**TC-022: Open the link without saving, then reopen**
+- Preconditions: Valid link, less than 30 minutes old.
+- Steps:
+  1. Open the link and close the tab without saving.
+  2. Reopen the link within 30 minutes.
+- Expected: The page loads again, because the link is consumed only on a successful save.
+
+**TC-023: Behavior of earlier links after a newer one is issued**
+- Preconditions: Two links requested for the same account. Link 1 is older and Link 2 is newer. Neither has been used.
+- Steps:
+  1. Open Link 2 and complete the reset.
+  2. Open Link 1.
+- Expected: Link 1 behaves as the product specifies. The BRD is silent here, so this must be confirmed with the business. Expected default: Link 1 is rejected or otherwise safe.
+
+## C. Set New Password (FR-3)
+
+**TC-024: Successful password reset**
+- Preconditions: Valid link opened. The old password is known.
+- Steps:
+  1. Enter "NewPass123" in "New password".
+  2. Enter "NewPass123" in "Confirm password".
+  3. Click "Save".
+- Expected: The password is updated and the link is invalidated. The user is redirected to the login page with a success message.
+
+**TC-025: Password below minimum length (7 characters)**
+- Preconditions: Set new password page open.
+- Steps:
+  1. Enter "Abcde12" in both fields.
+  2. Click "Save".
+- Expected: Save is blocked with a message about the minimum length of 8. The password is unchanged.
+
+**TC-026: Password at minimum length (8 characters)**
+- Preconditions: Set new password page open.
+- Steps:
+  1. Enter "Abcdef12" in both fields.
+  2. Click "Save".
+- Expected: Save succeeds.
+
+**TC-027: Password with no number**
+- Preconditions: Set new password page open.
+- Steps:
+  1. Enter "Abcdefghij" in both fields.
+  2. Click "Save".
+- Expected: Save is blocked with a message that a number is required.
+
+**TC-028: Password with no letter**
+- Preconditions: Set new password page open.
+- Steps:
+  1. Enter "12345678" in both fields.
+  2. Click "Save".
+- Expected: Save is blocked with a message that a letter is required.
+
+**TC-029: New and Confirm passwords do not match**
+- Preconditions: Set new password page open.
+- Steps:
+  1. Enter "NewPass123" in "New password".
+  2. Enter "NewPass124" in "Confirm password".
+  3. Click "Save".
+- Expected: Save is blocked with a "passwords do not match" message. The password is unchanged and the link remains usable.
+
+**TC-030: New password equals the current password**
+- Preconditions: Valid link opened. The current password is "OldPass123".
+- Steps:
+  1. Enter "OldPass123" in both fields.
+  2. Click "Save".
+- Expected: Save is blocked with a clear message that the new password must differ from the current one. The link is not consumed.
+
+**TC-031: Same letters as old password with different case**
+- Preconditions: The current password is "OldPass123".
+- Steps:
+  1. Enter "oldpass123" in both fields.
+  2. Click "Save".
+- Expected: Passwords are case-sensitive, so the new password is treated as different and saved successfully.
+
+**TC-032: Empty fields**
+- Preconditions: Set new password page open.
+- Steps:
+  1. Leave both fields empty and click "Save".
+  2. Fill only "New password" and click "Save".
+  3. Fill only "Confirm password" and click "Save".
+- Expected: Each case is blocked with clear required-field or mismatch messages. The password is unchanged.
+
+**TC-033: Failed validation does not consume the link**
+- Preconditions: Valid link opened.
+- Steps:
+  1. Submit a weak password and see the error.
+  2. Submit a mismatched pair and see the error.
+  3. Submit a valid password.
+- Expected: The error messages appear and the final valid submission succeeds with the same link.
+
+**TC-034: Special characters, spaces, Unicode and very long passwords**
+- Preconditions: Set new password page open.
+- Steps:
+  1. Try "Pass word1!" (contains a space).
+  2. Try "Pässwörd1".
+  3. Try a 128-character valid password.
+  4. Try a 1000-character password.
+- Expected: Behavior is consistent with the policy. Valid inputs are saved and can be used to log in. Over-long input is rejected with a clear message or handled gracefully, with no crash or truncation without notice.
+
+**TC-035: Password fields are masked**
+- Preconditions: Set new password page open.
+- Steps:
+  1. Type text in both password fields.
+- Expected: Characters are masked. Any show/hide toggle works correctly.
+
+**TC-036: Script or SQL-like input in password fields**
+- Preconditions: Set new password page open.
+- Steps:
+  1. Enter "<script>alert(1)</script>A1" in both fields and click "Save".
+- Expected: The input is handled as plain text. No script executes and no error occurs. The password is saved if it meets the policy.
+
+## D. Login with New Password (FR-4)
+
+**TC-037: Login with the new password**
+- Preconditions: Password was just reset to "NewPass123".
+- Steps:
+  1. On the login page, enter the email and "NewPass123".
+  2. Click login.
+- Expected: Login succeeds.
+
+**TC-038: Old password no longer works**
+- Preconditions: Password was reset and the old password was "OldPass123".
+- Steps:
+  1. Enter the email and "OldPass123".
+  2. Click login.
+- Expected: Login fails with a standard invalid credentials message.
+
+**TC-039: Full end-to-end flow**
+- Preconditions: Registered user with a known password.
+- Steps:
+  1. Click "Forgot password?".
+  2. Submit the registered email.
+  3. Open the emailed link.
+  4. Set a valid new password and save.
+  5. Log in with the new password.
+- Expected: Every step succeeds and the user reaches the logged-in state.
+
+**TC-040: Use the link after a successful reset via browser Back**
+- Preconditions: Password has just been reset successfully.
+- Steps:
+  1. Press the browser Back button.
+  2. Try to submit the form again.
+- Expected: The submission is rejected because the link is invalidated. No password change occurs.
+
+**TC-041: Same link open in two tabs**
+- Preconditions: Valid link opened in Tab 1 and Tab 2.
+- Steps:
+  1. Save a valid password in Tab 1.
+  2. Save a different valid password in Tab 2.
+- Expected: Tab 1 succeeds. Tab 2 is rejected with a used-link error. Only Tab 1's password works for login.
+
+## E. Security and Non-Functional
+
+**TC-042: All reset pages are served over HTTPS**
+- Preconditions: None.
+- Steps:
+  1. Open the request form, the reset link and the Set new password page, and note the protocol.
+  2. Try loading each with http://.
+- Expected: All pages load over HTTPS with a valid certificate, and HTTP requests are redirected to HTTPS or refused. There are no mixed-content warnings.
+
+**TC-043: Messages do not reveal email existence**
+- Preconditions: One registered and one unregistered email.
+- Steps:
+  1. Submit both on the request form.
+  2. Inspect on-screen text, page title and error banners.
+- Expected: No message states or implies that the email is or is not registered.
+
+**TC-044: Keyboard operation and accessibility basics**
+- Preconditions: Request form and Set new password page are accessible.
+- Steps:
+  1. Navigate each form using Tab and Shift+Tab.
+  2. Press Enter to submit.
+  3. Trigger a validation error.
+- Expected: Focus order is logical and Enter submits the form. Errors are visible, associated with their fields and readable by screen readers.
+
+**TC-045: Success message after reset redirect**
+- Preconditions: Successful reset completed.
+- Steps:
+  1. Observe the login page after the redirect.
+  2. Refresh the page.
+- Expected: A success message is displayed after redirect and the user is not automatically logged in. The message does not persist unexpectedly after refresh.

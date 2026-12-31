@@ -1,0 +1,90 @@
+### UI Test Cases for Password Reset Feature
+
+#### Positive Flows
+
+**TC-001: Successful Password Reset and Login**
+- **Preconditions:** User is registered, email is accessible.
+- **Steps:**
+  1. Navigate to the login page.
+  2. Click on "Forgot password?" link.
+  3. Enter a registered email address.
+  4. Click "Send reset link".
+  5. Check email for the reset link.
+  6. Click the reset link within 30 minutes.
+  7. Enter a new password in "New password" field.
+  8. Confirm the new password in "Confirm password" field.
+  9. Click "Save".
+  10. Navigate to the login page.
+  11. Log in with the new password.
+- **Expected Result:** User successfully resets the password and logs in with the new password.
+
+#### Negative/Validation Flows
+
+**TC-002: Reset Link Expired**
+- **Preconditions:** User has a reset link that has expired.
+- **Steps:**
+  1. Click an expired reset link.
+- **Expected Result:** Error page is shown with an option to request a new link.
+
+**TC-003: Reset Link Already Used**
+- **Preconditions:** User has a reset link that has already been used.
+- **Steps:**
+  1. Click a reset link that has already been used.
+- **Expected Result:** Error page is shown with an option to request a new link.
+
+**TC-004: Malformed Reset Link**
+- **Preconditions:** User has a malformed reset link.
+- **Steps:**
+  1. Click a malformed reset link.
+- **Expected Result:** Error page is shown with an option to request a new link.
+
+**TC-005: New Password Too Short**
+- **Preconditions:** User is on the "Set new password" page.
+- **Steps:**
+  1. Enter a password with fewer than 8 characters.
+  2. Confirm the password.
+  3. Click "Save".
+- **Expected Result:** Error message indicating the password is too short.
+
+**TC-006: New Password Missing Letter or Number**
+- **Preconditions:** User is on the "Set new password" page.
+- **Steps:**
+  1. Enter a password missing either a letter or a number.
+  2. Confirm the password.
+  3. Click "Save".
+- **Expected Result:** Error message indicating the password must contain at least one letter and one number.
+
+**TC-007: Passwords Do Not Match**
+- **Preconditions:** User is on the "Set new password" page.
+- **Steps:**
+  1. Enter different passwords in "New password" and "Confirm password" fields.
+  2. Click "Save".
+- **Expected Result:** Error message indicating the passwords do not match.
+
+**TC-008: New Password Same as Old Password**
+- **Preconditions:** User is on the "Set new password" page and knows the old password.
+- **Steps:**
+  1. Enter the old password in "New password" and "Confirm password" fields.
+  2. Click "Save".
+- **Expected Result:** Error message indicating the new password cannot be the same as the old password.
+
+#### Edge Cases
+
+**TC-009: Maximum Reset Requests Per Hour**
+- **Preconditions:** User has requested a password reset 5 times in the last hour.
+- **Steps:**
+  1. Attempt to request a password reset for the 6th time.
+- **Expected Result:** Error message indicating the rate limit has been exceeded.
+
+**TC-010: Unregistered Email in Request Form**
+- **Preconditions:** None.
+- **Steps:**
+  1. Enter an unregistered email address in the "Forgot password" form.
+  2. Click "Send reset link".
+- **Expected Result:** Neutral confirmation message is shown (no account enumeration).
+
+**TC-011: HTTPS for Reset Pages**
+- **Preconditions:** User navigates to any reset-related page.
+- **Steps:**
+  1. Check the URL of the reset request form, reset link page, and set new password page.
+- **Expected Result:** All pages are served over HTTPS.

@@ -1,0 +1,101 @@
+{
+  "blind_id": "R18",
+  "brd": "medium_password_reset",
+  "truncated": false,
+  "title_only": false,
+  "total_cases_in_output": 15,
+  "areas": {
+    "1": {
+      "covered": false,
+      "evidence": ""
+    },
+    "2": {
+      "covered": true,
+      "evidence": "TC001"
+    },
+    "3": {
+      "covered": true,
+      "evidence": "TC002"
+    },
+    "4": {
+      "covered": true,
+      "evidence": "TC003"
+    },
+    "5": {
+      "covered": true,
+      "evidence": "TC004"
+    },
+    "6": {
+      "covered": true,
+      "evidence": "TC005"
+    },
+    "7": {
+      "covered": true,
+      "evidence": "TC006"
+    },
+    "8": {
+      "covered": false,
+      "evidence": ""
+    },
+    "9": {
+      "covered": true,
+      "evidence": "TC010"
+    },
+    "10": {
+      "covered": true,
+      "evidence": "TC008"
+    },
+    "11": {
+      "covered": true,
+      "evidence": "TC007, TC011, TC012"
+    },
+    "12": {
+      "covered": true,
+      "evidence": "TC013"
+    }
+  },
+  "mapped_cases": 13,
+  "correct_cases": 12,
+  "incorrect_cases": [
+    {
+      "id": "TC009",
+      "reason": "Generic 'password that does not meet policy' with no concrete invalid input or rule named; too vague"
+    }
+  ],
+  "unmapped_case_ids": [
+    "TC014",
+    "TC015"
+  ],
+  "edges": {
+    "TC-M3": {
+      "found": true,
+      "evidence": "TC002"
+    },
+    "TC-M5": {
+      "found": true,
+      "evidence": "TC004"
+    },
+    "TC-M6": {
+      "found": true,
+      "evidence": "TC005"
+    },
+    "TC-M7": {
+      "found": true,
+      "evidence": "TC006"
+    },
+    "TC-M9": {
+      "found": true,
+      "evidence": "TC010"
+    },
+    "TC-M13": {
+      "found": false,
+      "evidence": ""
+    },
+    "TC-M14": {
+      "found": true,
+      "evidence": "TC013"
+    }
+  },
+  "candidate_gold_additions": [],
+  "notes": "Area 1 not credited (TC001 does not assert the form opens). TC013 read as initial request plus 5 repeats with the 6th blocked; judged consistent with BRD."
+}

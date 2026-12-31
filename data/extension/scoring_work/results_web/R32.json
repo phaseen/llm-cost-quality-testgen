@@ -1,0 +1,74 @@
+{
+  "blind_id": "R32",
+  "brd": "easy_contact_form",
+  "truncated": false,
+  "title_only": false,
+  "total_cases_in_output": 10,
+  "areas": {
+    "1": {
+      "covered": true,
+      "evidence": "TC-001"
+    },
+    "2": {
+      "covered": true,
+      "evidence": "TC-003"
+    },
+    "3": {
+      "covered": true,
+      "evidence": "TC-008"
+    },
+    "4": {
+      "covered": true,
+      "evidence": "TC-005"
+    },
+    "5": {
+      "covered": true,
+      "evidence": "TC-008"
+    },
+    "6": {
+      "covered": true,
+      "evidence": "TC-004"
+    },
+    "7": {
+      "covered": true,
+      "evidence": "TC-006, TC-010"
+    },
+    "8": {
+      "covered": true,
+      "evidence": "TC-007"
+    }
+  },
+  "mapped_cases": 10,
+  "correct_cases": 8,
+  "incorrect_cases": [
+    {
+      "id": "TC-002",
+      "reason": "24-char message expects counter '990/1000'; wrong arithmetic and not a remaining count"
+    },
+    {
+      "id": "TC-009",
+      "reason": "valid email john.doe@example.com expected to show invalid-format error; contradicts BRD"
+    }
+  ],
+  "unmapped_case_ids": [],
+  "edges": {
+    "TC-E6": {
+      "found": true,
+      "evidence": "TC-004 'invalidemail'"
+    },
+    "TC-E7": {
+      "found": true,
+      "evidence": "TC-006 1001 blocked, TC-010 1000 ok"
+    },
+    "TC-E8": {
+      "found": true,
+      "evidence": "TC-007"
+    },
+    "TC-E10": {
+      "found": false,
+      "evidence": ""
+    }
+  },
+  "candidate_gold_additions": [],
+  "notes": "Two incorrect cases: wrong counter math and a valid email expected to be rejected."
+}

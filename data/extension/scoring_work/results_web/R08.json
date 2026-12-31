@@ -1,0 +1,102 @@
+{
+  "blind_id": "R08",
+  "brd": "medium_password_reset",
+  "truncated": false,
+  "title_only": false,
+  "total_cases_in_output": 40,
+  "areas": {
+    "1": {
+      "covered": true,
+      "evidence": "TC-PR-001, TC-PR-002"
+    },
+    "2": {
+      "covered": true,
+      "evidence": "TC-PR-003"
+    },
+    "3": {
+      "covered": true,
+      "evidence": "TC-PR-004, TC-PR-005"
+    },
+    "4": {
+      "covered": true,
+      "evidence": "TC-PR-014"
+    },
+    "5": {
+      "covered": true,
+      "evidence": "TC-PR-016"
+    },
+    "6": {
+      "covered": true,
+      "evidence": "TC-PR-017"
+    },
+    "7": {
+      "covered": true,
+      "evidence": "TC-PR-018"
+    },
+    "8": {
+      "covered": true,
+      "evidence": "TC-PR-024, TC-PR-026, TC-PR-027"
+    },
+    "9": {
+      "covered": true,
+      "evidence": "TC-PR-029"
+    },
+    "10": {
+      "covered": true,
+      "evidence": "TC-PR-030"
+    },
+    "11": {
+      "covered": true,
+      "evidence": "TC-PR-023, TC-PR-035, TC-PR-036"
+    },
+    "12": {
+      "covered": true,
+      "evidence": "TC-PR-010"
+    }
+  },
+  "mapped_cases": 32,
+  "correct_cases": 32,
+  "incorrect_cases": [],
+  "unmapped_case_ids": [
+    "TC-PR-006",
+    "TC-PR-007",
+    "TC-PR-008",
+    "TC-PR-020",
+    "TC-PR-022",
+    "TC-PR-028",
+    "TC-PR-038",
+    "TC-PR-039"
+  ],
+  "edges": {
+    "TC-M3": {
+      "found": true,
+      "evidence": "TC-PR-004"
+    },
+    "TC-M5": {
+      "found": true,
+      "evidence": "TC-PR-016"
+    },
+    "TC-M6": {
+      "found": true,
+      "evidence": "TC-PR-017"
+    },
+    "TC-M7": {
+      "found": true,
+      "evidence": "TC-PR-018"
+    },
+    "TC-M9": {
+      "found": true,
+      "evidence": "TC-PR-029"
+    },
+    "TC-M13": {
+      "found": true,
+      "evidence": "TC-PR-017, TC-PR-034"
+    },
+    "TC-M14": {
+      "found": true,
+      "evidence": "TC-PR-010"
+    }
+  },
+  "candidate_gold_additions": [],
+  "notes": "All mapped cases correct. TC-PR-022 (page elements + masking) and special-character password test treated as unmapped."
+}

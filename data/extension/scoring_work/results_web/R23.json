@@ -1,0 +1,80 @@
+{
+  "blind_id": "R23",
+  "brd": "easy_contact_form",
+  "truncated": false,
+  "title_only": false,
+  "total_cases_in_output": 42,
+  "areas": {
+    "1": {
+      "covered": true,
+      "evidence": "TC-006, TC-007"
+    },
+    "2": {
+      "covered": true,
+      "evidence": "TC-016"
+    },
+    "3": {
+      "covered": true,
+      "evidence": "TC-017"
+    },
+    "4": {
+      "covered": true,
+      "evidence": "TC-018"
+    },
+    "5": {
+      "covered": true,
+      "evidence": "TC-019"
+    },
+    "6": {
+      "covered": true,
+      "evidence": "TC-021"
+    },
+    "7": {
+      "covered": true,
+      "evidence": "TC-009, TC-023, TC-026"
+    },
+    "8": {
+      "covered": true,
+      "evidence": "TC-034, TC-035"
+    }
+  },
+  "mapped_cases": 31,
+  "correct_cases": 31,
+  "incorrect_cases": [],
+  "unmapped_case_ids": [
+    "TC-001",
+    "TC-002",
+    "TC-003",
+    "TC-005",
+    "TC-014",
+    "TC-032",
+    "TC-038",
+    "TC-039",
+    "TC-040",
+    "TC-041",
+    "TC-042"
+  ],
+  "edges": {
+    "TC-E6": {
+      "found": true,
+      "evidence": "TC-021 plainaddress, user@ ..."
+    },
+    "TC-E7": {
+      "found": true,
+      "evidence": "TC-009 1000 ok, TC-026 1001"
+    },
+    "TC-E8": {
+      "found": true,
+      "evidence": "TC-034, TC-035"
+    },
+    "TC-E10": {
+      "found": true,
+      "evidence": "TC-020"
+    }
+  },
+  "candidate_gold_additions": [
+    "Send re-enabled after submission completes (TC-037)",
+    "Entered values retained after failed validation (TC-030)"
+  ],
+  "notes": "Counter arithmetic checked (995/990, 993, 50 remaining) and correct; error-presentation TC-033 mapped to required/format areas."
+}

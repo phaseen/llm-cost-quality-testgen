@@ -1,0 +1,119 @@
+### UI Test Cases for Contact/Feedback Form
+
+#### Positive Flows
+
+**TC-001: Valid Submission**
+- **ID:** TC-001
+- **Title:** Valid Form Submission
+- **Preconditions:** Form is loaded and all fields are filled correctly.
+  - Name: "John Doe"
+  - Email: "johndoe@example.com"
+  - Subject: "Support"
+  - Message: "This is a valid message."
+- **Steps:**
+  1. Fill in the Name field with "John Doe".
+  2. Fill in the Email field with "johndoe@example.com".
+  3. Select "Support" from the Subject dropdown.
+  4. Enter "This is a valid message." in the Message field.
+  5. Click the "Send" button.
+- **Expected Result:** A success message is displayed, and the form is cleared.
+
+**TC-002: Character Counter Accuracy**
+- **ID:** TC-002
+- **Title:** Character Counter Accuracy
+- **Preconditions:** Form is loaded.
+- **Steps:**
+  1. Enter "This is a valid message." in the Message field.
+  2. Observe the character counter.
+- **Expected Result:** The character counter displays "990/1000".
+
+#### Negative/Validation Flows
+
+**TC-003: Empty Name Field**
+- **ID:** TC-003
+- **Title:** Empty Name Field Validation
+- **Preconditions:** Form is loaded.
+- **Steps:**
+  1. Fill in the Email field with "johndoe@example.com".
+  2. Select "Support" from the Subject dropdown.
+  3. Enter "This is a valid message." in the Message field.
+  4. Click the "Send" button.
+- **Expected Result:** An inline error appears next to the Name field indicating it is required.
+
+**TC-004: Invalid Email Format**
+- **ID:** TC-004
+- **Title:** Invalid Email Format Validation
+- **Preconditions:** Form is loaded.
+- **Steps:**
+  1. Fill in the Name field with "John Doe".
+  2. Enter "invalidemail" in the Email field.
+  3. Select "Support" from the Subject dropdown.
+  4. Enter "This is a valid message." in the Message field.
+  5. Click the "Send" button.
+- **Expected Result:** An inline error appears next to the Email field indicating it is not a valid email format.
+
+**TC-005: Subject Field Not Selected**
+- **ID:** TC-005
+- **Title:** Subject Field Not Selected Validation
+- **Preconditions:** Form is loaded.
+- **Steps:**
+  1. Fill in the Name field with "John Doe".
+  2. Fill in the Email field with "johndoe@example.com".
+  3. Enter "This is a valid message." in the Message field.
+  4. Click the "Send" button.
+- **Expected Result:** An inline error appears next to the Subject field indicating it is required.
+
+**TC-006: Message Exceeds 1000 Characters**
+- **ID:** TC-006
+- **Title:** Message Exceeds 1000 Characters Validation
+- **Preconditions:** Form is loaded.
+- **Steps:**
+  1. Fill in the Name field with "John Doe".
+  2. Fill in the Email field with "johndoe@example.com".
+  3. Select "Support" from the Subject dropdown.
+  4. Enter a message of 1001 characters in the Message field.
+  5. Click the "Send" button.
+- **Expected Result:** An inline error appears next to the Message field indicating the message exceeds 1000 characters.
+
+#### Edge Cases
+
+**TC-007: Submission in Progress Block**
+- **ID:** TC-007
+- **Title:** Submission in Progress Block
+- **Preconditions:** Form is loaded and a submission is already in progress.
+- **Steps:**
+  1. Submit a valid form.
+  2. Immediately click the "Send" button again.
+- **Expected Result:** The "Send" button is disabled and no new submission is allowed.
+
+**TC-008: Empty Fields Submission**
+- **ID:** TC-008
+- **Title:** Empty Fields Submission Validation
+- **Preconditions:** Form is loaded.
+- **Steps:**
+  1. Click the "Send" button without filling any fields.
+- **Expected Result:** Inline errors appear next to all required fields indicating they are empty.
+
+**TC-009: Special Characters in Email**
+- **ID:** TC-009
+- **Title:** Special Characters in Email Validation
+- **Preconditions:** Form is loaded.
+- **Steps:**
+  1. Fill in the Name field with "John Doe".
+  2. Enter "john.doe@example.com" in the Email field.
+  3. Select "Support" from the Subject dropdown.
+  4. Enter "This is a valid message." in the Message field.
+  5. Click the "Send" button.
+- **Expected Result:** An inline error appears next to the Email field indicating it is not a valid email format.
+
+**TC-010: Maximum Message Length Submission**
+- **ID:** TC-010
+- **Title:** Maximum Message Length Submission
+- **Preconditions:** Form is loaded.
+- **Steps:**
+  1. Fill in the Name field with "John Doe".
+  2. Fill in the Email field with "johndoe@example.com".
+  3. Select "Support" from the Subject dropdown.
+  4. Enter exactly 1000 characters in the Message field.
+  5. Click the "Send" button.
+- **Expected Result:** A success message is displayed, and the form is cleared.

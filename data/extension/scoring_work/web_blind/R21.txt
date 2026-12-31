@@ -1,0 +1,12 @@
+UI Test Cases -- BRD 2: Password Reset Feature ([MODEL] 10 cases)
+
+TC-001 End-to-end reset + login (request neutral conf -> link -> set new -> login new works, old fails)
+TC-002 Account enumeration prevention: unregistered email -> identical neutral confirmation
+TC-003 Expired reset link (>30 min) -> error + request-new option
+TC-004 Single-use link already used -> error + request-new option
+TC-005 Malformed/corrupted token -> invalid error + request-new option
+TC-006 Password policy min length (<8, "Pass1") -> blocked, inline error
+TC-007 Password format: missing letter ("12345678") and missing number ("password") -> both blocked
+TC-008 New password same as current/old ("OldPassword1") -> blocked, inline error
+TC-009 New vs Confirm mismatch -> blocked, mismatch error
+TC-010 Rate limiting: 6th request within hour -> rate-limited

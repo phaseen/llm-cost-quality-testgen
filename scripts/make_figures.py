@@ -105,9 +105,54 @@ def fig_pipeline(out):
     plt.close(fig)
 
 
+def fig_costquality(out):
+    """Hard task: mean cost per run vs human edge-case score (Fig. 2 of the paper)."""
+    sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+    import human_scores as hs
+    rows, cost = hs.load_scores(), hs.load_costs()
+    pts = {}
+    for r in rows:
+        if r["brd"] != "hard_checkout":
+            continue
+        pts.setdefault((r["model"], r["cond"]), []).append(int(r["edge_cases_found"]) / 13)
+    fig, ax = plt.subplots(figsize=(6.4, 3.9))
+    style = {"Amazon Nova Micro": COLORS[0], "Amazon Nova Pro": COLORS[1], "Claude Haiku 5.5": COLORS[2],
+             "Claude Sonnet 5.5": COLORS[3], "Claude Opus 5.5": COLORS[4], "gpt-oss-120b": "#6a4fc8",
+             "Qwen3 235B": "#555555"}
+    short = {"Amazon Nova Micro": "Nova Micro", "Amazon Nova Pro": "Nova Pro", "Claude Haiku 5.5": "Haiku",
+             "Claude Sonnet 5.5": "Sonnet", "Claude Opus 5.5": "Opus", "gpt-oss-120b": "gpt-oss-120b",
+             "Qwen3 235B": "Qwen3 235B"}
+    for (m, c), v in pts.items():
+        cs = cost.get((m, "hard_checkout", c))
+        if not cs:
+            continue
+        x, y = st.mean(cs), 100 * st.mean(v)
+        capped = c == "cap 8192" and m.startswith("Claude")
+        ax.scatter(x, y, s=70, color="white" if capped else style[m], edgecolor=style[m], linewidth=2, zorder=3)
+        off = {("gpt-oss-120b", False): (-16, 8), ("Claude Haiku 5.5", False): (4, 8),
+               ("Qwen3 235B", False): (-30, -16)}.get((m, capped), (6, -4 if y > 95 else 4))
+        ax.annotate(short[m] + (" (8192 cap)" if capped else ""), (x, y), textcoords="offset points",
+                    xytext=off, fontsize=10, ha="right" if off[0] < 0 else "left")
+    for m in ("Claude Haiku 5.5", "Claude Sonnet 5.5", "Claude Opus 5.5"):
+        a, b = cost[(m, "hard_checkout", "cap 8192")], cost[(m, "hard_checkout", "cap 32000")]
+        ya = 100 * st.mean(pts[(m, "cap 8192")]); yb = 100 * st.mean(pts[(m, "cap 32000")])
+        ax.annotate("", xy=(st.mean(b), yb), xytext=(st.mean(a), ya),
+                    arrowprops=dict(arrowstyle="->", color=style[m], lw=1.2, alpha=0.7))
+    ax.set_xscale("log")
+    ax.set_xlabel("Mean cost per run (USD, log scale)")
+    ax.set_ylabel("Edge cases found (%)")
+    ax.set_ylim(20, 108)
+    ax.spines[["top", "right"]].set_visible(False)
+    ax.yaxis.grid(True, color="#dddddd")
+    fig.tight_layout()
+    fig.savefig(out / "fig2.png", dpi=220)
+    plt.close(fig)
+
+
 if __name__ == "__main__":
     target = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else ".")
     target.mkdir(parents=True, exist_ok=True)
     fig_truncation(target)
     fig_pipeline(target)
+    fig_costquality(target)
     print("wrote", target / "fig1.png", "and", target / "fig3.png")

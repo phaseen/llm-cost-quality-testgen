@@ -1,0 +1,133 @@
+{
+  "blind_id": "R25",
+  "brd": "hard_checkout",
+  "truncated": false,
+  "title_only": true,
+  "total_cases_in_output": 10,
+  "areas": {
+    "1": {
+      "covered": false,
+      "evidence": ""
+    },
+    "2": {
+      "covered": true,
+      "evidence": "TC-002 qty 10"
+    },
+    "3": {
+      "covered": true,
+      "evidence": "TC-002 remove"
+    },
+    "4": {
+      "covered": true,
+      "evidence": "TC-002"
+    },
+    "5": {
+      "covered": false,
+      "evidence": ""
+    },
+    "6": {
+      "covered": false,
+      "evidence": ""
+    },
+    "7": {
+      "covered": true,
+      "evidence": "TC-003"
+    },
+    "8": {
+      "covered": true,
+      "evidence": "TC-001 Express in total"
+    },
+    "9": {
+      "covered": true,
+      "evidence": "TC-001 % promo"
+    },
+    "10": {
+      "covered": true,
+      "evidence": "TC-004"
+    },
+    "11": {
+      "covered": true,
+      "evidence": "TC-004"
+    },
+    "12": {
+      "covered": true,
+      "evidence": "TC-005"
+    },
+    "13": {
+      "covered": true,
+      "evidence": "TC-001"
+    },
+    "14": {
+      "covered": true,
+      "evidence": "TC-006"
+    },
+    "15": {
+      "covered": true,
+      "evidence": "TC-001 100-10+15 / TC-008"
+    },
+    "16": {
+      "covered": true,
+      "evidence": "TC-007/009/010"
+    }
+  },
+  "mapped_cases": 10,
+  "correct_cases": 10,
+  "incorrect_cases": [],
+  "unmapped_case_ids": [],
+  "edges": {
+    "TC-H3": {
+      "found": true,
+      "evidence": "TC-002 11 blocked"
+    },
+    "TC-H5": {
+      "found": true,
+      "evidence": "TC-002"
+    },
+    "TC-H9": {
+      "found": true,
+      "evidence": "TC-003 US+SW1A 1AA"
+    },
+    "TC-H14": {
+      "found": true,
+      "evidence": "TC-004 expired"
+    },
+    "TC-H15": {
+      "found": true,
+      "evidence": "TC-004 already-used"
+    },
+    "TC-H16": {
+      "found": true,
+      "evidence": "TC-004 second code"
+    },
+    "TC-H17": {
+      "found": true,
+      "evidence": "TC-005 Luhn"
+    },
+    "TC-H18": {
+      "found": true,
+      "evidence": "TC-005 expired MM/YY"
+    },
+    "TC-H22": {
+      "found": true,
+      "evidence": "TC-006"
+    },
+    "TC-H23": {
+      "found": true,
+      "evidence": "TC-008"
+    },
+    "TC-H24": {
+      "found": true,
+      "evidence": "TC-007"
+    },
+    "TC-H25": {
+      "found": true,
+      "evidence": "TC-009"
+    },
+    "TC-H26": {
+      "found": true,
+      "evidence": "TC-010"
+    }
+  },
+  "candidate_gold_additions": [],
+  "notes": "Title-only. Area 1 not covered (cart review mentioned but items/subtotal not verified); areas 5/6 not explicit. Bundled TC-004/005 sub-conditions treated as asserted data rows."
+}

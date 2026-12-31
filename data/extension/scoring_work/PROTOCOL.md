@@ -113,3 +113,31 @@ Write one JSON file per output to `data/extension/scoring_work/results/<ID>.json
 ```
 Use the exact area numbers and gold edge IDs from the gold file. Keep evidence to
 the model's test-case IDs plus at most a few words.
+
+## Addendum (round 2, web-UI outputs R01-R36) -- same rules, plus these clarifications
+Read ONLY the blinded copies in `data/extension/scoring_work/web_blind/R*.txt`.
+Do NOT open `data/extension/scoring_original_easy_medium_web/` (its outputs carry
+provenance footers that name the model). Write results to
+`data/extension/scoring_work/results_web/<ID>.json`.
+
+Clarifications applied in round 1 (apply them identically):
+- An edge case mentioned only as an "e.g." example inside a generic invalid-input case
+  covers the AREA but does NOT count as finding the EDGE. A dedicated case (or an
+  explicitly asserted data row) is needed for the edge.
+- A Send-disabled-during-submission case counts for TC-E8 even if no second click is
+  attempted.
+- A 6th-request case that shows the neutral message and sends no email counts for
+  TC-M14 (BRD does not require a visible error).
+- Test data that does not exercise the stated condition is INCORRECT: check Luhn
+  validity of "invalid" card numbers, the arithmetic in totals, character counts,
+  and that "policy-violating" passwords actually violate the stated rule.
+- Not mapped (list in unmapped_case_ids): HTTPS-only, accessibility, browser/mobile,
+  injection/XSS/very long input not tied to the 1000-char rule, request-form email
+  format validation (medium), cancel/back navigation, password masking (medium),
+  promo removal, discount > subtotal, gateway timeout/network error.
+
+Title-only outputs: some files list only one line per case ("condition -> expected
+result") with no numbered steps. Score them anyway: a title that states a concrete
+condition AND a concrete expected outcome is treated as a mapped case and judged on
+those two parts. A title with no expected outcome is INCORRECT (too vague). Set
+`"title_only": true` in the JSON for such files.

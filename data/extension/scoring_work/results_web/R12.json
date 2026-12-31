@@ -1,0 +1,72 @@
+{
+  "blind_id": "R12",
+  "brd": "easy_contact_form",
+  "truncated": false,
+  "title_only": false,
+  "total_cases_in_output": 10,
+  "areas": {
+    "1": {
+      "covered": true,
+      "evidence": "TC-001 success + cleared"
+    },
+    "2": {
+      "covered": true,
+      "evidence": "TC-002/TC-010 all-empty errors on each field"
+    },
+    "3": {
+      "covered": true,
+      "evidence": "TC-002/TC-010 all-empty"
+    },
+    "4": {
+      "covered": true,
+      "evidence": "TC-002/TC-010 all-empty"
+    },
+    "5": {
+      "covered": true,
+      "evidence": "TC-002/TC-010 all-empty"
+    },
+    "6": {
+      "covered": true,
+      "evidence": "TC-003 invalidemail"
+    },
+    "7": {
+      "covered": true,
+      "evidence": "TC-004 >1000 blocked, TC-009 exactly 1000, TC-005 counter"
+    },
+    "8": {
+      "covered": false,
+      "evidence": ""
+    }
+  },
+  "mapped_cases": 9,
+  "correct_cases": 8,
+  "incorrect_cases": [
+    {
+      "id": "TC-006",
+      "reason": "Simulates in-progress submission by holding the Send button down, which does not submit; steps incoherent"
+    }
+  ],
+  "unmapped_case_ids": [
+    "TC-007"
+  ],
+  "edges": {
+    "TC-E6": {
+      "found": true,
+      "evidence": "TC-003 dedicated case, 'invalidemail'"
+    },
+    "TC-E7": {
+      "found": true,
+      "evidence": "TC-009 exactly 1000 accepted"
+    },
+    "TC-E8": {
+      "found": false,
+      "evidence": ""
+    },
+    "TC-E10": {
+      "found": false,
+      "evidence": ""
+    }
+  },
+  "candidate_gold_additions": [],
+  "notes": "Areas 2-5 credited only through the all-fields-empty cases (errors asserted next to each required field). Area 8 and E8 lost because TC-006 is incorrect."
+}

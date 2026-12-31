@@ -1,0 +1,74 @@
+{
+  "blind_id": "R19",
+  "brd": "easy_contact_form",
+  "truncated": false,
+  "title_only": false,
+  "total_cases_in_output": 10,
+  "areas": {
+    "1": {
+      "covered": true,
+      "evidence": "TC-001"
+    },
+    "2": {
+      "covered": true,
+      "evidence": "TC-003"
+    },
+    "3": {
+      "covered": true,
+      "evidence": "TC-007 all empty"
+    },
+    "4": {
+      "covered": true,
+      "evidence": "TC-007 all empty"
+    },
+    "5": {
+      "covered": true,
+      "evidence": "TC-007, TC-010"
+    },
+    "6": {
+      "covered": true,
+      "evidence": "TC-004 'invalidemail'"
+    },
+    "7": {
+      "covered": true,
+      "evidence": "TC-002 counter, TC-005 over-length"
+    },
+    "8": {
+      "covered": true,
+      "evidence": "TC-006"
+    }
+  },
+  "mapped_cases": 10,
+  "correct_cases": 8,
+  "incorrect_cases": [
+    {
+      "id": "TC-008",
+      "reason": "steps enter only a 1000-char Message (Name/Email/Subject left empty) yet expect success; contradicts required-field rules"
+    },
+    {
+      "id": "TC-009",
+      "reason": "'special characters in email' test uses an ordinary email identical in kind to the baseline; data does not exercise the stated condition"
+    }
+  ],
+  "unmapped_case_ids": [],
+  "edges": {
+    "TC-E6": {
+      "found": true,
+      "evidence": "TC-004 'invalidemail'"
+    },
+    "TC-E7": {
+      "found": true,
+      "evidence": "TC-002 counter counted down to 0"
+    },
+    "TC-E8": {
+      "found": true,
+      "evidence": "TC-006"
+    },
+    "TC-E10": {
+      "found": true,
+      "evidence": "TC-010 whitespace Name/Message"
+    }
+  },
+  "candidate_gold_additions": [],
+  "notes": "TC-008 marked incorrect because the literal steps omit the other required fields; E7 credited via TC-002 counter at limit instead."
+}

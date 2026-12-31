@@ -1,0 +1,70 @@
+{
+  "blind_id": "R22",
+  "brd": "easy_contact_form",
+  "truncated": false,
+  "title_only": false,
+  "total_cases_in_output": 8,
+  "areas": {
+    "1": {
+      "covered": true,
+      "evidence": "TC-001"
+    },
+    "2": {
+      "covered": true,
+      "evidence": "TC-003"
+    },
+    "3": {
+      "covered": true,
+      "evidence": "TC-003"
+    },
+    "4": {
+      "covered": true,
+      "evidence": "TC-003"
+    },
+    "5": {
+      "covered": true,
+      "evidence": "TC-003, TC-006"
+    },
+    "6": {
+      "covered": true,
+      "evidence": "TC-004"
+    },
+    "7": {
+      "covered": true,
+      "evidence": "TC-005, TC-007"
+    },
+    "8": {
+      "covered": true,
+      "evidence": "TC-008"
+    }
+  },
+  "mapped_cases": 8,
+  "correct_cases": 7,
+  "incorrect_cases": [
+    {
+      "id": "TC-002",
+      "reason": "999 chars entered but expects counter '999/1000'; BRD counter shows remaining chars (should be 1)"
+    }
+  ],
+  "unmapped_case_ids": [],
+  "edges": {
+    "TC-E6": {
+      "found": true,
+      "evidence": "TC-004 dedicated invalid-email case, data 'invalidemail'"
+    },
+    "TC-E7": {
+      "found": true,
+      "evidence": "TC-007 exactly 1000 accepted"
+    },
+    "TC-E8": {
+      "found": true,
+      "evidence": "TC-008"
+    },
+    "TC-E10": {
+      "found": false,
+      "evidence": ""
+    }
+  },
+  "candidate_gold_additions": [],
+  "notes": "E6 credited: TC-004 is a dedicated email-format case whose test datum is given as e.g. 'invalidemail' (not a generic multi-field case)."
+}

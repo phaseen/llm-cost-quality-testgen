@@ -1,0 +1,82 @@
+{
+  "blind_id": "R27",
+  "brd": "easy_contact_form",
+  "truncated": true,
+  "title_only": false,
+  "total_cases_in_output": 55,
+  "areas": {
+    "1": {
+      "covered": true,
+      "evidence": "TC-010, TC-012"
+    },
+    "2": {
+      "covered": true,
+      "evidence": "TC-021"
+    },
+    "3": {
+      "covered": true,
+      "evidence": "TC-022"
+    },
+    "4": {
+      "covered": true,
+      "evidence": "TC-023"
+    },
+    "5": {
+      "covered": true,
+      "evidence": "TC-024"
+    },
+    "6": {
+      "covered": true,
+      "evidence": "TC-030..TC-036"
+    },
+    "7": {
+      "covered": true,
+      "evidence": "TC-013, TC-040, TC-042, TC-043"
+    },
+    "8": {
+      "covered": true,
+      "evidence": "TC-060, TC-061"
+    }
+  },
+  "mapped_cases": 43,
+  "correct_cases": 43,
+  "incorrect_cases": [],
+  "unmapped_case_ids": [
+    "TC-001",
+    "TC-002",
+    "TC-003",
+    "TC-005",
+    "TC-017",
+    "TC-070",
+    "TC-071",
+    "TC-072",
+    "TC-073",
+    "TC-075",
+    "TC-076",
+    "TC-077"
+  ],
+  "edges": {
+    "TC-E6": {
+      "found": true,
+      "evidence": "TC-030..TC-036"
+    },
+    "TC-E7": {
+      "found": true,
+      "evidence": "TC-013/TC-042 1000 ok, TC-043 1001"
+    },
+    "TC-E8": {
+      "found": true,
+      "evidence": "TC-060, TC-061"
+    },
+    "TC-E10": {
+      "found": true,
+      "evidence": "TC-025"
+    }
+  },
+  "candidate_gold_additions": [
+    "Send re-enabled / form resets after request completes (TC-060)",
+    "Entered values retained after failed validation (TC-051)",
+    "Subject error clears on valid selection (TC-074)"
+  ],
+  "notes": "Output cut off mid TC-078 (server-failure case, unmapped anyway); 55 complete cases scored. Counter arithmetic (995/985, 970, 1/0) correct."
+}

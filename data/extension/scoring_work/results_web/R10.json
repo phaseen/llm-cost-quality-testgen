@@ -1,0 +1,79 @@
+{
+  "blind_id": "R10",
+  "brd": "easy_contact_form",
+  "truncated": false,
+  "title_only": false,
+  "total_cases_in_output": 30,
+  "areas": {
+    "1": {
+      "covered": true,
+      "evidence": "TC-CF-002 success + cleared"
+    },
+    "2": {
+      "covered": true,
+      "evidence": "TC-CF-004 Name missing"
+    },
+    "3": {
+      "covered": true,
+      "evidence": "TC-CF-005 Email missing"
+    },
+    "4": {
+      "covered": true,
+      "evidence": "TC-CF-006 no Subject"
+    },
+    "5": {
+      "covered": true,
+      "evidence": "TC-CF-007 Message missing"
+    },
+    "6": {
+      "covered": true,
+      "evidence": "TC-CF-008/009/010 invalid emails"
+    },
+    "7": {
+      "covered": true,
+      "evidence": "TC-CF-015 1000, TC-CF-016 1001, TC-CF-014/017 counter"
+    },
+    "8": {
+      "covered": true,
+      "evidence": "TC-CF-022 one submission"
+    }
+  },
+  "mapped_cases": 26,
+  "correct_cases": 24,
+  "incorrect_cases": [
+    {
+      "id": "TC-CF-027",
+      "reason": "Whitespace-only rejection made conditional ('if UI trims', confirm with product owner); no definite pass/fail outcome"
+    },
+    {
+      "id": "TC-CF-028",
+      "reason": "Multiline counter expected 'matches app's counting convention'; no concrete count, too vague"
+    }
+  ],
+  "unmapped_case_ids": [
+    "TC-CF-001",
+    "TC-CF-021",
+    "TC-CF-025",
+    "TC-CF-026"
+  ],
+  "edges": {
+    "TC-E6": {
+      "found": true,
+      "evidence": "TC-CF-008/009/010 john.smith, john@, @example.com"
+    },
+    "TC-E7": {
+      "found": true,
+      "evidence": "TC-CF-015 exactly 1000, TC-CF-016 1001"
+    },
+    "TC-E8": {
+      "found": true,
+      "evidence": "TC-CF-022"
+    },
+    "TC-E10": {
+      "found": false,
+      "evidence": ""
+    }
+  },
+  "candidate_gold_additions": [],
+  "notes": "Condensed format: first two cases have numbered steps, the rest give condition + expected only; scored as written, title_only set false. E10 not credited because its only case is incorrect."
+}

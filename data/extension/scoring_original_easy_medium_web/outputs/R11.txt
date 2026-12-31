@@ -1,0 +1,93 @@
+1. **UI-001: Successful Form Submission**
+   - **Preconditions:** None
+   - **Steps:**
+     1. Navigate to the "Contact us" form.
+     2. Enter a valid name in the "Name" field.
+     3. Enter a valid email in the "Email" field.
+     4. Select a subject from the dropdown.
+     5. Enter a message with fewer than 1000 characters in the "Message" field.
+     6. Click the "Send" button.
+   - **Expected Result:** The form is submitted successfully, a success message is shown, and the form fields are cleared.
+
+2. **UI-002: Missing Name Field Validation**
+   - **Preconditions:** None
+   - **Steps:**
+     1. Navigate to the "Contact us" form.
+     2. Leave the "Name" field empty.
+     3. Enter a valid email in the "Email" field.
+     4. Select a subject from the dropdown.
+     5. Enter a message with fewer than 1000 characters in the "Message" field.
+     6. Click the "Send" button.
+   - **Expected Result:** An inline error appears next to the "Name" field indicating it is required, and the form is not submitted.
+
+3. **UI-003: Missing Email Field Validation**
+   - **Preconditions:** None
+   - **Steps:**
+     1. Navigate to the "Contact us" form.
+     2. Enter a valid name in the "Name" field.
+     3. Leave the "Email" field empty.
+     4. Select a subject from the dropdown.
+     5. Enter a message with fewer than 1000 characters in the "Message" field.
+     6. Click the "Send" button.
+   - **Expected Result:** An inline error appears next to the "Email" field indicating it is required, and the form is not submitted.
+
+4. **UI-004: Invalid Email Format Validation**
+   - **Preconditions:** None
+   - **Steps:**
+     1. Navigate to the "Contact us" form.
+     2. Enter a valid name in the "Name" field.
+     3. Enter an invalid email (e.g., "invalidemail") in the "Email" field.
+     4. Select a subject from the dropdown.
+     5. Enter a message with fewer than 1000 characters in the "Message" field.
+     6. Click the "Send" button.
+   - **Expected Result:** An inline error appears next to the "Email" field indicating it must be a valid email format, and the form is not submitted.
+
+5. **UI-005: Missing Subject Field Validation**
+   - **Preconditions:** None
+   - **Steps:**
+     1. Navigate to the "Contact us" form.
+     2. Enter a valid name in the "Name" field.
+     3. Enter a valid email in the "Email" field.
+     4. Leave the "Subject" field unselected.
+     5. Enter a message with fewer than 1000 characters in the "Message" field.
+     6. Click the "Send" button.
+   - **Expected Result:** An inline error appears next to the "Subject" field indicating it is required, and the form is not submitted.
+
+6. **UI-006: Missing Message Field Validation**
+   - **Preconditions:** None
+   - **Steps:**
+     1. Navigate to the "Contact us" form.
+     2. Enter a valid name in the "Name" field.
+     3. Enter a valid email in the "Email" field.
+     4. Select a subject from the dropdown.
+     5. Leave the "Message" field empty.
+     6. Click the "Send" button.
+   - **Expected Result:** An inline error appears next to the "Message" field indicating it is required, and the form is not submitted.
+
+7. **UI-007: Message Exceeds Character Limit Validation**
+   - **Preconditions:** None
+   - **Steps:**
+     1. Navigate to the "Contact us" form.
+     2. Enter a valid name in the "Name" field.
+     3. Enter a valid email in the "Email" field.
+     4. Select a subject from the dropdown.
+     5. Enter a message with more than 1000 characters in the "Message" field.
+     6. Click the "Send" button.
+   - **Expected Result:** An inline error appears next to the "Message" field indicating it exceeds the character limit, and the form is not submitted.
+
+8. **UI-008: Character Counter Accuracy**
+   - **Preconditions:** None
+   - **Steps:**
+     1. Navigate to the "Contact us" form.
+     2. Enter a message in the "Message" field.
+     3. Monitor the character counter as characters are typed.
+   - **Expected Result:** The character counter accurately reflects the remaining characters as the message is being typed.
+
+9. **UI-009: Form Submission While Another Submission is in Progress**
+   - **Preconditions:** A submission is already in progress.
+   - **Steps:**
+     1. Navigate to the "Contact us" form.
+     2. Enter valid data in all required fields.
+     3. Click the "Send" button.
+     4. Before the first submission completes, click the "Send" button again.
+   - **Expected Result:** The second submission is disabled or blocked, preventing multiple submissions while one is in progress.

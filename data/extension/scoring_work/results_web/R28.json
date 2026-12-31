@@ -1,0 +1,80 @@
+{
+  "blind_id": "R28",
+  "brd": "easy_contact_form",
+  "truncated": false,
+  "title_only": false,
+  "total_cases_in_output": 47,
+  "areas": {
+    "1": {
+      "covered": true,
+      "evidence": "TC-003"
+    },
+    "2": {
+      "covered": true,
+      "evidence": "TC-009"
+    },
+    "3": {
+      "covered": true,
+      "evidence": "TC-010"
+    },
+    "4": {
+      "covered": true,
+      "evidence": "TC-011"
+    },
+    "5": {
+      "covered": true,
+      "evidence": "TC-012"
+    },
+    "6": {
+      "covered": true,
+      "evidence": "TC-016"
+    },
+    "7": {
+      "covered": true,
+      "evidence": "TC-005, TC-021, TC-025"
+    },
+    "8": {
+      "covered": true,
+      "evidence": "TC-032, TC-033"
+    }
+  },
+  "mapped_cases": 36,
+  "correct_cases": 36,
+  "incorrect_cases": [],
+  "unmapped_case_ids": [
+    "TC-002",
+    "TC-007",
+    "TC-035",
+    "TC-036",
+    "TC-037",
+    "TC-039",
+    "TC-041",
+    "TC-043",
+    "TC-045",
+    "TC-046",
+    "TC-047"
+  ],
+  "edges": {
+    "TC-E6": {
+      "found": true,
+      "evidence": "TC-016 plainaddress, jane@ ..."
+    },
+    "TC-E7": {
+      "found": true,
+      "evidence": "TC-005 1000 ok, TC-025 1001"
+    },
+    "TC-E8": {
+      "found": true,
+      "evidence": "TC-032"
+    },
+    "TC-E10": {
+      "found": true,
+      "evidence": "TC-013"
+    }
+  },
+  "candidate_gold_additions": [
+    "Send usable again for a second submission after success (TC-006)",
+    "Values and counter retained after failed validation (TC-030, TC-031)"
+  ],
+  "notes": "TC-001 mapped to area 7 because it asserts counter shows 1000; browser autofill TC-043 treated as browser-compat (unmapped). Counter arithmetic correct."
+}

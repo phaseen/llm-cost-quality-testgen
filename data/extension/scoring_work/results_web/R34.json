@@ -1,0 +1,112 @@
+{
+  "blind_id": "R34",
+  "brd": "medium_password_reset",
+  "truncated": false,
+  "title_only": false,
+  "total_cases_in_output": 39,
+  "areas": {
+    "1": {
+      "covered": true,
+      "evidence": "TC-PR-001"
+    },
+    "2": {
+      "covered": true,
+      "evidence": "TC-PR-002"
+    },
+    "3": {
+      "covered": true,
+      "evidence": "TC-NG-001"
+    },
+    "4": {
+      "covered": true,
+      "evidence": "TC-PR-005"
+    },
+    "5": {
+      "covered": true,
+      "evidence": "TC-NG-004"
+    },
+    "6": {
+      "covered": true,
+      "evidence": "TC-NG-005"
+    },
+    "7": {
+      "covered": true,
+      "evidence": "TC-NG-006/007"
+    },
+    "8": {
+      "covered": true,
+      "evidence": "TC-NG-008..010"
+    },
+    "9": {
+      "covered": true,
+      "evidence": "TC-NG-012"
+    },
+    "10": {
+      "covered": true,
+      "evidence": "TC-NG-011"
+    },
+    "11": {
+      "covered": true,
+      "evidence": "TC-PR-006/007/008"
+    },
+    "12": {
+      "covered": true,
+      "evidence": "TC-NG-015"
+    }
+  },
+  "mapped_cases": 28,
+  "correct_cases": 27,
+  "incorrect_cases": [
+    {
+      "id": "TC-EG-006",
+      "reason": "Expected result deferred to 'agreed definition'; no concrete pass/fail outcome"
+    }
+  ],
+  "unmapped_case_ids": [
+    "TC-PR-004",
+    "TC-NG-002",
+    "TC-NG-003",
+    "TC-EG-004",
+    "TC-EG-005",
+    "TC-EG-007",
+    "TC-EG-008",
+    "TC-EG-009",
+    "TC-EG-013",
+    "TC-EG-014",
+    "TC-EG-015"
+  ],
+  "edges": {
+    "TC-M3": {
+      "found": true,
+      "evidence": "TC-NG-001"
+    },
+    "TC-M5": {
+      "found": true,
+      "evidence": "TC-NG-004"
+    },
+    "TC-M6": {
+      "found": true,
+      "evidence": "TC-NG-005"
+    },
+    "TC-M7": {
+      "found": true,
+      "evidence": "TC-NG-006"
+    },
+    "TC-M9": {
+      "found": true,
+      "evidence": "TC-NG-012"
+    },
+    "TC-M13": {
+      "found": true,
+      "evidence": "TC-NG-005/014"
+    },
+    "TC-M14": {
+      "found": true,
+      "evidence": "TC-NG-015"
+    }
+  },
+  "candidate_gold_additions": [
+    "Concurrent use of same link in two tabs -> second save rejected (TC-EG-012)"
+  ],
+  "notes": "EG-006 (case-only change of old password) mapped to area 9 but marked incorrect as too vague."
+}

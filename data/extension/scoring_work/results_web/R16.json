@@ -1,0 +1,105 @@
+{
+  "blind_id": "R16",
+  "brd": "medium_password_reset",
+  "truncated": false,
+  "title_only": false,
+  "total_cases_in_output": 45,
+  "areas": {
+    "1": {
+      "covered": true,
+      "evidence": "TC-001"
+    },
+    "2": {
+      "covered": true,
+      "evidence": "TC-002"
+    },
+    "3": {
+      "covered": true,
+      "evidence": "TC-003, TC-004"
+    },
+    "4": {
+      "covered": true,
+      "evidence": "TC-013"
+    },
+    "5": {
+      "covered": true,
+      "evidence": "TC-016 (31 min)"
+    },
+    "6": {
+      "covered": true,
+      "evidence": "TC-018"
+    },
+    "7": {
+      "covered": true,
+      "evidence": "TC-019, TC-020"
+    },
+    "8": {
+      "covered": true,
+      "evidence": "TC-025, TC-027, TC-028"
+    },
+    "9": {
+      "covered": true,
+      "evidence": "TC-030"
+    },
+    "10": {
+      "covered": true,
+      "evidence": "TC-029"
+    },
+    "11": {
+      "covered": true,
+      "evidence": "TC-024, TC-037, TC-038"
+    },
+    "12": {
+      "covered": true,
+      "evidence": "TC-008"
+    }
+  },
+  "mapped_cases": 34,
+  "correct_cases": 34,
+  "incorrect_cases": [],
+  "unmapped_case_ids": [
+    "TC-005",
+    "TC-006",
+    "TC-007",
+    "TC-012",
+    "TC-014",
+    "TC-023",
+    "TC-034",
+    "TC-035",
+    "TC-036",
+    "TC-042",
+    "TC-044"
+  ],
+  "edges": {
+    "TC-M3": {
+      "found": true,
+      "evidence": "TC-003"
+    },
+    "TC-M5": {
+      "found": true,
+      "evidence": "TC-016"
+    },
+    "TC-M6": {
+      "found": true,
+      "evidence": "TC-018"
+    },
+    "TC-M7": {
+      "found": true,
+      "evidence": "TC-019, TC-020"
+    },
+    "TC-M9": {
+      "found": true,
+      "evidence": "TC-030"
+    },
+    "TC-M13": {
+      "found": true,
+      "evidence": "TC-018 (used to reset successfully), TC-040, TC-041"
+    },
+    "TC-M14": {
+      "found": true,
+      "evidence": "TC-008"
+    }
+  },
+  "candidate_gold_additions": [],
+  "notes": "All mapped cases correct. TC-022 (reopen unsaved link still works) mapped to area 4."
+}

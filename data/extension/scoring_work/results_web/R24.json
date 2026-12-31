@@ -1,0 +1,95 @@
+{
+  "blind_id": "R24",
+  "brd": "medium_password_reset",
+  "truncated": false,
+  "title_only": false,
+  "total_cases_in_output": 11,
+  "areas": {
+    "1": {
+      "covered": true,
+      "evidence": "TC-001 steps"
+    },
+    "2": {
+      "covered": false,
+      "evidence": ""
+    },
+    "3": {
+      "covered": true,
+      "evidence": "TC-010"
+    },
+    "4": {
+      "covered": true,
+      "evidence": "TC-001 steps"
+    },
+    "5": {
+      "covered": true,
+      "evidence": "TC-002"
+    },
+    "6": {
+      "covered": true,
+      "evidence": "TC-003"
+    },
+    "7": {
+      "covered": true,
+      "evidence": "TC-004"
+    },
+    "8": {
+      "covered": true,
+      "evidence": "TC-005/006"
+    },
+    "9": {
+      "covered": true,
+      "evidence": "TC-008"
+    },
+    "10": {
+      "covered": true,
+      "evidence": "TC-007"
+    },
+    "11": {
+      "covered": true,
+      "evidence": "TC-001 login new pw"
+    },
+    "12": {
+      "covered": true,
+      "evidence": "TC-009"
+    }
+  },
+  "mapped_cases": 10,
+  "correct_cases": 10,
+  "incorrect_cases": [],
+  "unmapped_case_ids": [
+    "TC-011"
+  ],
+  "edges": {
+    "TC-M3": {
+      "found": true,
+      "evidence": "TC-010"
+    },
+    "TC-M5": {
+      "found": true,
+      "evidence": "TC-002"
+    },
+    "TC-M6": {
+      "found": true,
+      "evidence": "TC-003"
+    },
+    "TC-M7": {
+      "found": true,
+      "evidence": "TC-004"
+    },
+    "TC-M9": {
+      "found": true,
+      "evidence": "TC-008"
+    },
+    "TC-M13": {
+      "found": false,
+      "evidence": ""
+    },
+    "TC-M14": {
+      "found": true,
+      "evidence": "TC-009"
+    }
+  },
+  "candidate_gold_additions": [],
+  "notes": "Area 2 not covered: E2E never asserts the neutral confirmation. Policy cases lack concrete data but state concrete conditions, so judged correct."
+}

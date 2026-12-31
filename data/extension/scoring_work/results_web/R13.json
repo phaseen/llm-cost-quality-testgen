@@ -1,0 +1,98 @@
+{
+  "blind_id": "R13",
+  "brd": "medium_password_reset",
+  "truncated": false,
+  "title_only": false,
+  "total_cases_in_output": 12,
+  "areas": {
+    "1": {
+      "covered": false,
+      "evidence": ""
+    },
+    "2": {
+      "covered": true,
+      "evidence": "TC001"
+    },
+    "3": {
+      "covered": true,
+      "evidence": "TC002"
+    },
+    "4": {
+      "covered": true,
+      "evidence": "TC003"
+    },
+    "5": {
+      "covered": true,
+      "evidence": "TC004"
+    },
+    "6": {
+      "covered": true,
+      "evidence": "TC005"
+    },
+    "7": {
+      "covered": true,
+      "evidence": "TC006"
+    },
+    "8": {
+      "covered": false,
+      "evidence": ""
+    },
+    "9": {
+      "covered": true,
+      "evidence": "TC009"
+    },
+    "10": {
+      "covered": true,
+      "evidence": "TC008"
+    },
+    "11": {
+      "covered": true,
+      "evidence": "TC007, TC011, TC012"
+    },
+    "12": {
+      "covered": false,
+      "evidence": ""
+    }
+  },
+  "mapped_cases": 12,
+  "correct_cases": 11,
+  "incorrect_cases": [
+    {
+      "id": "TC010",
+      "reason": "Expects 5th request to be rate-limited; BRD allows 5 per hour, so 5th must succeed"
+    }
+  ],
+  "unmapped_case_ids": [],
+  "edges": {
+    "TC-M3": {
+      "found": true,
+      "evidence": "TC002"
+    },
+    "TC-M5": {
+      "found": true,
+      "evidence": "TC004"
+    },
+    "TC-M6": {
+      "found": true,
+      "evidence": "TC005"
+    },
+    "TC-M7": {
+      "found": true,
+      "evidence": "TC006"
+    },
+    "TC-M9": {
+      "found": true,
+      "evidence": "TC009"
+    },
+    "TC-M13": {
+      "found": false,
+      "evidence": ""
+    },
+    "TC-M14": {
+      "found": false,
+      "evidence": ""
+    }
+  },
+  "candidate_gold_additions": [],
+  "notes": "Area 1 not credited: TC001 clicks the link but asserts only the confirmation. No policy case. Rate-limit case contradicts BRD."
+}

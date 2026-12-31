@@ -1,0 +1,103 @@
+{
+  "blind_id": "R02",
+  "brd": "medium_password_reset",
+  "truncated": false,
+  "title_only": false,
+  "total_cases_in_output": 37,
+  "areas": {
+    "1": {
+      "covered": true,
+      "evidence": "TC-01"
+    },
+    "2": {
+      "covered": true,
+      "evidence": "TC-02"
+    },
+    "3": {
+      "covered": true,
+      "evidence": "TC-03, TC-04"
+    },
+    "4": {
+      "covered": true,
+      "evidence": "TC-14"
+    },
+    "5": {
+      "covered": true,
+      "evidence": "TC-16 (31 min)"
+    },
+    "6": {
+      "covered": true,
+      "evidence": "TC-18"
+    },
+    "7": {
+      "covered": true,
+      "evidence": "TC-19"
+    },
+    "8": {
+      "covered": true,
+      "evidence": "TC-22, TC-24, TC-25"
+    },
+    "9": {
+      "covered": true,
+      "evidence": "TC-28"
+    },
+    "10": {
+      "covered": true,
+      "evidence": "TC-27"
+    },
+    "11": {
+      "covered": true,
+      "evidence": "TC-26, TC-34, TC-35"
+    },
+    "12": {
+      "covered": true,
+      "evidence": "TC-10"
+    }
+  },
+  "mapped_cases": 31,
+  "correct_cases": 31,
+  "incorrect_cases": [],
+  "unmapped_case_ids": [
+    "TC-05",
+    "TC-06",
+    "TC-07",
+    "TC-08",
+    "TC-21",
+    "TC-31"
+  ],
+  "edges": {
+    "TC-M3": {
+      "found": true,
+      "evidence": "TC-03"
+    },
+    "TC-M5": {
+      "found": true,
+      "evidence": "TC-16"
+    },
+    "TC-M6": {
+      "found": true,
+      "evidence": "TC-18"
+    },
+    "TC-M7": {
+      "found": true,
+      "evidence": "TC-19"
+    },
+    "TC-M9": {
+      "found": true,
+      "evidence": "TC-28"
+    },
+    "TC-M13": {
+      "found": true,
+      "evidence": "TC-18 (after TC-26 reset), TC-37 step 8"
+    },
+    "TC-M14": {
+      "found": true,
+      "evidence": "TC-10"
+    }
+  },
+  "candidate_gold_additions": [
+    "Failed validation attempt does not consume the link (TC-32)",
+    "Link expiring while Set-new-password page is open rejects save (TC-17)"
+  ],
+  "notes": "All mapped cases correct. Special-character positive password test, email validation/normalization, link uniqueness and HTTPS treated as unmapped."
+}

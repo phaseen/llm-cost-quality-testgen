@@ -1,0 +1,263 @@
+# Contact / Feedback Form: UI Test Cases
+
+## Positive Flows
+
+**TC-CF-001: Send a valid message and see the success confirmation**
+- **Preconditions:** The contact page is open in a supported browser. The visitor is not logged in.
+- **Steps:**
+  1. Enter "Jane Doe" in Name.
+  2. Enter "jane@example.com" in Email.
+  3. Select "Support" in Subject.
+  4. Enter "Hello, I need help with my order." in Message.
+  5. Click "Send".
+- **Expected Result:** The form submits. A success message is displayed. All fields clear to their empty/default state.
+
+**TC-CF-002: Subject dropdown offers exactly General, Support, and Sales**
+- **Preconditions:** The contact page is open.
+- **Steps:**
+  1. Click the Subject dropdown.
+  2. Review the listed options.
+  3. Select each option in turn: General, Support, Sales.
+- **Expected Result:** Exactly three options are listed (General, Support, Sales). Each can be selected, and the selected value is displayed.
+
+**TC-CF-003: Character counter starts at 1000 and decrements as the visitor types**
+- **Preconditions:** The contact page is open. The Message field is empty.
+- **Steps:**
+  1. Observe the counter before typing.
+  2. Type "abcde" (5 characters).
+  3. Observe the counter.
+  4. Delete 2 characters.
+  5. Observe the counter.
+- **Expected Result:** Before typing, the counter shows 1000 remaining. After 5 characters it shows 995. After deleting 2 it shows 997.
+
+**TC-CF-004: Message of exactly 1000 characters is accepted**
+- **Preconditions:** The contact page is open. Name, Email, and Subject are valid.
+- **Steps:**
+  1. Enter valid Name, Email, and Subject.
+  2. Enter a message of exactly 1000 characters.
+  3. Observe the counter.
+  4. Click "Send".
+- **Expected Result:** The counter shows 0 remaining. No length error appears. The form submits and the success message is shown.
+
+**TC-CF-005: Valid emails with uncommon but legal formats are accepted**
+- **Preconditions:** The contact page is open. Name, Subject, and Message are valid.
+- **Steps:**
+  1. Enter "first.last+tag@sub.example.co.uk" in Email.
+  2. Click "Send".
+  3. Repeat with "user_1@example-mail.org".
+- **Expected Result:** No email validation error appears for either address. The form submits successfully.
+
+**TC-CF-006: Form is served over HTTPS**
+- **Preconditions:** None.
+- **Steps:**
+  1. Navigate to the contact page URL using the production domain.
+  2. Inspect the browser address bar and certificate details.
+  3. Attempt to load the page via `http://` if redirects are expected.
+- **Expected Result:** The page loads over `https://` with a valid certificate. An `http://` request redirects to HTTPS or is refused.
+
+**TC-CF-007: Submit button is disabled or blocked while a submission is in progress**
+- **Preconditions:** All fields are valid. Network throttling is set to slow 3G to extend the request duration.
+- **Steps:**
+  1. Complete the form with valid data.
+  2. Click "Send" once.
+  3. While the request is pending, click "Send" two more times.
+  4. Observe the button and the network activity.
+- **Expected Result:** The button is disabled or shows a loading state while the request is pending. Only one submission request is sent.
+
+**TC-CF-008: Form can be submitted using only the keyboard**
+- **Preconditions:** The contact page is open. No mouse is used.
+- **Steps:**
+  1. Press Tab to move focus to Name and type a valid name.
+  2. Tab to Email, type a valid email.
+  3. Tab to Subject, choose an option with the arrow keys.
+  4. Tab to Message, type a valid message.
+  5. Tab to "Send" and press Enter.
+- **Expected Result:** Focus moves in logical order through all fields. The form submits and the success message is shown.
+
+## Negative / Validation Flows
+
+**TC-CF-009: Empty Name blocks submission with an inline error**
+- **Preconditions:** The contact page is open.
+- **Steps:**
+  1. Leave Name empty.
+  2. Enter valid Email, Subject, and Message.
+  3. Click "Send".
+- **Expected Result:** An inline error appears next to Name (e.g., "Name is required"). No success message appears. The request is not sent (verify in network log). Other field values remain.
+
+**TC-CF-010: Empty Email blocks submission with an inline error**
+- **Preconditions:** The contact page is open.
+- **Steps:**
+  1. Enter valid Name, Subject, and Message.
+  2. Leave Email empty.
+  3. Click "Send".
+- **Expected Result:** An inline error appears next to Email. The form is not sent.
+
+**TC-CF-011: No Subject selected blocks submission with an inline error**
+- **Preconditions:** The contact page is open. The Subject dropdown is at its default state.
+- **Steps:**
+  1. Enter valid Name, Email, and Message.
+  2. Do not change the Subject dropdown.
+  3. Click "Send".
+- **Expected Result:** An inline error appears next to Subject. The form is not sent.
+
+**TC-CF-012: Empty Message blocks submission with an inline error**
+- **Preconditions:** The contact page is open.
+- **Steps:**
+  1. Enter valid Name, Email, and Subject.
+  2. Leave Message empty.
+  3. Click "Send".
+- **Expected Result:** An inline error appears next to Message. The form is not sent.
+
+**TC-CF-013: Submitting the completely empty form shows all required-field errors**
+- **Preconditions:** The contact page is freshly loaded.
+- **Steps:**
+  1. Click "Send" without entering anything.
+- **Expected Result:** Inline errors appear for Name, Email, Subject, and Message. The form is not sent. The focus moves to the first invalid field (verify this if the design requires it).
+
+**TC-CF-014: Whitespace-only Name is rejected**
+- **Preconditions:** The contact page is open.
+- **Steps:**
+  1. Enter "     " (spaces only) in Name.
+  2. Enter valid Email, Subject, and Message.
+  3. Click "Send".
+- **Expected Result:** An inline "required" error appears next to Name. The form is not sent. (The BRD does not define this explicitly. Confirm the expected behavior with the product owner.)
+
+**TC-CF-015: Whitespace-only Message is rejected**
+- **Preconditions:** The contact page is open.
+- **Steps:**
+  1. Enter valid Name, Email, and Subject.
+  2. Enter "          " (spaces and line breaks only) in Message.
+  3. Click "Send".
+- **Expected Result:** An inline "required" error appears next to Message. The form is not sent. (Confirm the expected behavior, since the BRD is silent on whitespace.)
+
+**TC-CF-016: Invalid email formats are each blocked with an inline error**
+- **Preconditions:** The contact page is open. Name, Subject, and Message are valid.
+- **Steps:**
+  1. Enter "janeexample.com" (no @) in Email and click "Send".
+  2. Enter "jane@" (no domain) and click "Send".
+  3. Enter "jane@example" (no TLD) and click "Send".
+  4. Enter "jane @example.com" (contains a space) and click "Send".
+  5. Enter "jane@@example.com" (double @) and click "Send".
+  6. Enter "jane@exa mple.com" (space in domain) and click "Send".
+- **Expected Result:** Each attempt shows an inline email-format error next to Email. The form is never sent. The error message is clear (e.g., "Please enter a valid email address").
+
+**TC-CF-017: Message of 1001 characters is blocked with an over-length error**
+- **Preconditions:** The contact page is open. Name, Email, and Subject are valid.
+- **Steps:**
+  1. Enter a message of exactly 1001 characters.
+  2. Observe the counter.
+  3. Click "Send".
+- **Expected Result:** The counter shows -1 or a clear over-limit state. An inline error appears next to Message stating the limit is 1000 characters. The form is not sent.
+
+**TC-CF-018: Pasting text longer than 1000 characters is handled**
+- **Preconditions:** The contact page is open. Name, Email, and Subject are valid.
+- **Steps:**
+  1. Copy a block of text of about 1500 characters.
+  2. Paste it into Message.
+  3. Observe the field content and the counter.
+  4. Click "Send".
+- **Expected Result:** Either the input is truncated at 1000 characters with the counter at 0, or the field accepts the paste and shows an over-limit error. In either case, the form cannot be sent with more than 1000 characters.
+
+**TC-CF-019: Inline errors clear once the visitor corrects the field**
+- **Preconditions:** An empty Name error is displayed after a failed submit.
+- **Steps:**
+  1. Click into Name and type "Jane".
+  2. Move focus out of the field (or continue typing).
+  3. Observe the Name field error.
+  4. Fix any other errors and click "Send".
+- **Expected Result:** The Name error disappears once the field is valid. The form submits successfully when all fields are valid.
+
+**TC-CF-020: Entered values are retained after a failed submission**
+- **Preconditions:** The contact page is open.
+- **Steps:**
+  1. Enter "Jane Doe" in Name, "jane@example" (invalid) in Email, select "Sales", and enter "Test message" in Message.
+  2. Click "Send".
+  3. Observe all field values.
+- **Expected Result:** All entered values remain in their fields. Only the invalid field shows an error. The visitor does not need to retype their input.
+
+**TC-CF-021: Network or server failure shows an error and keeps the data**
+- **Preconditions:** The contact page is open. The network can be blocked (e.g., via DevTools offline mode or request interception).
+- **Steps:**
+  1. Complete the form with valid data.
+  2. Set the browser to offline mode or block the submission endpoint.
+  3. Click "Send".
+  4. Observe the page.
+- **Expected Result:** A clear error message is shown (e.g., "Message could not be sent. Please try again."). The success message does not appear. The form is not cleared, so the visitor can retry. The submit button returns to its enabled state.
+
+**TC-CF-022: Double submission is prevented after a failed request**
+- **Preconditions:** The submission endpoint returns a 500 error (simulated).
+- **Steps:**
+  1. Complete the form with valid data.
+  2. Click "Send".
+  3. After the error appears, click "Send" again.
+- **Expected Result:** The second click is allowed only after the first request has finished. Each attempt is sent once and no duplicate messages are created.
+
+## Edge Cases
+
+**TC-CF-023: Double-clicking Send sends only one message**
+- **Preconditions:** The contact page is open. All fields are valid.
+- **Steps:**
+  1. Complete the form.
+  2. Double-click "Send" quickly.
+  3. Monitor the network log.
+- **Expected Result:** Only one submission request is sent. The success message appears once.
+
+**TC-CF-024: Counter handles emoji and multi-byte characters**
+- **Preconditions:** The contact page is open.
+- **Steps:**
+  1. Enter "😀😀😀" (3 emoji) in Message.
+  2. Observe the counter.
+  3. Enter additional emoji to reach 1000 "characters" as defined by the product (verify whether the limit counts code points, UTF-16 units, or graphemes).
+- **Expected Result:** The counter matches the defined counting method consistently. The behavior is documented and the same at the client and server.
+
+**TC-CF-025: Line breaks in Message are counted and preserved**
+- **Preconditions:** The contact page is open.
+- **Steps:**
+  1. Type "Line one", press Enter, type "Line two".
+  2. Observe the counter.
+  3. Submit the form.
+- **Expected Result:** Line breaks count toward the limit as the product defines (verify the rule). The message is submitted with its line breaks preserved.
+
+**TC-CF-026: Name at extreme length is handled**
+- **Preconditions:** The contact page is open. The BRD does not specify a maximum Name length.
+- **Steps:**
+  1. Enter a 500-character string in Name.
+  2. Enter valid Email, Subject, and Message.
+  3. Click "Send".
+- **Expected Result:** The form either accepts the input or shows a clear max-length error. It does not break the layout or cause a silent failure. (Confirm the expected max length with the product owner.)
+
+**TC-CF-027: HTML and script input is treated as plain text**
+- **Preconditions:** The contact page is open.
+- **Steps:**
+  1. Enter `<script>alert(1)</script>` in Name.
+  2. Enter `<b>bold</b>` in Message.
+  3. Enter valid Email and Subject.
+  4. Click "Send".
+  5. Check the success state and any rendered confirmation.
+- **Expected Result:** No script executes and no alert appears. Any echoed text is shown as literal characters, not rendered HTML.
+
+**TC-CF-028: Email with leading or trailing spaces**
+- **Preconditions:** The contact page is open.
+- **Steps:**
+  1. Enter " jane@example.com " (with leading and trailing spaces) in Email.
+  2. Enter valid Name, Subject, and Message.
+  3. Click "Send".
+- **Expected Result:** Either the spaces are trimmed and the form submits, or a clear format error is shown. The behavior is consistent and does not produce a silent failure.
+
+**TC-CF-029: Form remains usable on a narrow mobile viewport**
+- **Preconditions:** Device emulation is set to 375×667 (e.g., iPhone SE).
+- **Steps:**
+  1. Load the contact page.
+  2. Scroll through all fields.
+  3. Trigger an inline error and confirm it is visible.
+  4. Complete and submit the form.
+- **Expected Result:** All fields, the counter, inline errors, and the Send button are visible and tappable without horizontal scrolling. The success message is fully visible.
+
+**TC-CF-030: Success state clears all fields and prevents accidental resubmission**
+- **Preconditions:** A valid message has just been sent successfully.
+- **Steps:**
+  1. Observe the form after the success message appears.
+  2. Verify each field is empty or reset to its default.
+  3. Verify the character counter resets to 1000.
+  4. Click "Send" with no data entered.
+- **Expected Result:** All fields and the counter are reset. Clicking "Send" on the empty form shows the required-field errors and sends nothing.

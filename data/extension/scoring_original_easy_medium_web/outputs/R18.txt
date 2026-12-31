@@ -1,0 +1,150 @@
+### UI Test Cases for Password Reset Feature
+
+#### Test Case 1: Request Password Reset with Registered Email (Positive Flow)
+- **Unique ID:** TC001
+- **Title:** Request Password Reset with Registered Email
+- **Preconditions:** User is on the login page.
+- **Steps:**
+  1. Click on "Forgot password?" link.
+  2. Enter a registered email address in the "Email address" field.
+  3. Click on "Send reset link" button.
+- **Expected Result:** A reset link is emailed, and a neutral confirmation message is shown.
+
+#### Test Case 2: Request Password Reset with Unregistered Email (Positive Flow)
+- **Unique ID:** TC002
+- **Title:** Request Password Reset with Unregistered Email
+- **Preconditions:** User is on the login page.
+- **Steps:**
+  1. Click on "Forgot password?" link.
+  2. Enter an unregistered email address in the "Email address" field.
+  3. Click on "Send reset link" button.
+- **Expected Result:** A neutral confirmation message is shown.
+
+#### Test Case 3: Open Reset Link with Valid, Unexpired, Unused Link (Positive Flow)
+- **Unique ID:** TC003
+- **Title:** Open Reset Link with Valid, Unexpired, Unused Link
+- **Preconditions:** User has a valid, unexpired, unused reset link.
+- **Steps:**
+  1. Open the reset link in the email.
+- **Expected Result:** The "Set new password" page is displayed.
+
+#### Test Case 4: Open Reset Link with Expired Link (Negative Flow)
+- **Unique ID:** TC004
+- **Title:** Open Reset Link with Expired Link
+- **Preconditions:** User has an expired reset link.
+- **Steps:**
+  1. Open the expired reset link in the email.
+- **Expected Result:** An error page is displayed with an option to request a new link.
+
+#### Test Case 5: Open Reset Link with Used Link (Negative Flow)
+- **Unique ID:** TC005
+- **Title:** Open Reset Link with Used Link
+- **Preconditions:** User has a used reset link.
+- **Steps:**
+  1. Open the used reset link in the email.
+- **Expected Result:** An error page is displayed with an option to request a new link.
+
+#### Test Case 6: Open Reset Link with Malformed Link (Negative Flow)
+- **Unique ID:** TC006
+- **Title:** Open Reset Link with Malformed Link
+- **Preconditions:** User has a malformed reset link.
+- **Steps:**
+  1. Open the malformed reset link in the email.
+- **Expected Result:** An error page is displayed with an option to request a new link.
+
+#### Test Case 7: Set New Password with Matching Passwords and Valid Policy (Positive Flow)
+- **Unique ID:** TC007
+- **Title:** Set New Password with Matching Passwords and Valid Policy
+- **Preconditions:** User has a valid, unexpired, unused reset link.
+- **Steps:**
+  1. Open the valid reset link.
+  2. Enter a new password that meets the policy requirements in the "New password" field.
+  3. Confirm the new password in the "Confirm password" field.
+  4. Click on "Save".
+- **Expected Result:** Password is updated, link is invalidated, and user is redirected to the login page with a success message.
+
+#### Test Case 8: Set New Password with Non-Matching Passwords (Negative Flow)
+- **Unique ID:** TC008
+- **Title:** Set New Password with Non-Matching Passwords
+- **Preconditions:** User has a valid, unexpired, unused reset link.
+- **Steps:**
+  1. Open the valid reset link.
+  2. Enter a new password in the "New password" field.
+  3. Enter a different password in the "Confirm password" field.
+  4. Click on "Save".
+- **Expected Result:** An error message is displayed indicating that the passwords do not match.
+
+#### Test Case 9: Set New Password with Invalid Policy (Negative Flow)
+- **Unique ID:** TC009
+- **Title:** Set New Password with Invalid Policy
+- **Preconditions:** User has a valid, unexpired, unused reset link.
+- **Steps:**
+  1. Open the valid reset link.
+  2. Enter a new password that does not meet the policy requirements in the "New password" field.
+  3. Confirm the new password in the "Confirm password" field.
+  4. Click on "Save".
+- **Expected Result:** An error message is displayed indicating that the password does not meet the policy requirements.
+
+#### Test Case 10: Set New Password with Same Old Password (Negative Flow)
+- **Unique ID:** TC010
+- **Title:** Set New Password with Same Old Password
+- **Preconditions:** User has a valid, unexpired, unused reset link and knows the old password.
+- **Steps:**
+  1. Open the valid reset link.
+  2. Enter the old password in the "New password" field.
+  3. Confirm the old password in the "Confirm password" field.
+  4. Click on "Save".
+- **Expected Result:** An error message is displayed indicating that the new password cannot be the same as the old password.
+
+#### Test Case 11: Login with New Password (Positive Flow)
+- **Unique ID:** TC011
+- **Title:** Login with New Password
+- **Preconditions:** User has successfully reset the password.
+- **Steps:**
+  1. Navigate to the login page.
+  2. Enter the email used for password reset.
+  3. Enter the new password.
+  4. Click on "Login".
+- **Expected Result:** User is successfully logged in.
+
+#### Test Case 12: Login with Old Password (Negative Flow)
+- **Unique ID:** TC012
+- **Title:** Login with Old Password
+- **Preconditions:** User has successfully reset the password.
+- **Steps:**
+  1. Navigate to the login page.
+  2. Enter the email used for password reset.
+  3. Enter the old password.
+  4. Click on "Login".
+- **Expected Result:** Login fails and an error message is displayed indicating incorrect credentials.
+
+#### Test Case 13: Request Password Reset Rate Limit (Negative Flow)
+- **Unique ID:** TC013
+- **Title:** Request Password Reset Rate Limit
+- **Preconditions:** User is on the login page.
+- **Steps:**
+  1. Click on "Forgot password?" link.
+  2. Enter a registered email address in the "Email address" field.
+  3. Click on "Send reset link" button.
+  4. Repeat the above steps 5 times within an hour.
+- **Expected Result:** After the 5th request, an error message is displayed indicating that the rate limit has been exceeded.
+
+#### Test Case 14: Edge Case - Empty Email Address (Negative Flow)
+- **Unique ID:** TC014
+- **Title:** Edge Case - Empty Email Address
+- **Preconditions:** User is on the request password reset form.
+- **Steps:**
+  1. Click on "Forgot password?" link.
+  2. Leave the "Email address" field empty.
+  3. Click on "Send reset link" button.
+- **Expected Result:** An error message is displayed indicating that the email address is required.
+
+#### Test Case 15: Edge Case - Invalid Email Format (Negative Flow)
+- **Unique ID:** TC015
+- **Title:** Edge Case - Invalid Email Format
+- **Preconditions:** User is on the request password reset form.
+- **Steps:**
+  1. Click on "Forgot password?" link.
+  2. Enter an invalid email address (e.g., "invalidemail") in the "Email address" field.
+  3. Click on "Send reset link" button.
+- **Expected Result:** An error message is displayed indicating that the email address is invalid.

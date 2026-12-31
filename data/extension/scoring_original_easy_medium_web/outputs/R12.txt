@@ -1,0 +1,100 @@
+1.  **Test Case ID:** TC-001  
+    **Title:** Submit valid contact form  
+    **Preconditions:** None  
+    **Steps:**
+    1.  Open the contact form page.
+    2.  Fill in the "Name" field with a valid name.
+    3.  Fill in the "Email" field with a valid email address.
+    4.  Select a subject from the dropdown.
+    5.  Fill in the "Message" field with a valid message (less than 1000 characters).
+    6.  Click the "Send" button.
+    **Expected Result:** The form is submitted successfully, a success message is displayed, and the form fields are cleared.
+
+2.  **Test Case ID:** TC-002  
+    **Title:** Submit contact form with empty required fields  
+    **Preconditions:** None  
+    **Steps:**
+    1.  Open the contact form page.
+    2.  Click the "Send" button without filling in any fields.
+    **Expected Result:** Inline errors appear next to each required field, and the form is not submitted.
+
+3.  **Test Case ID:** TC-003  
+    **Title:** Submit contact form with invalid email  
+    **Preconditions:** None  
+    **Steps:**
+    1.  Open the contact form page.
+    2.  Fill in the "Name" field with a valid name.
+    3.  Fill in the "Email" field with an invalid email address (e.g., "invalidemail").
+    4.  Select a subject from the dropdown.
+    5.  Fill in the "Message" field with a valid message.
+    6.  Click the "Send" button.
+    **Expected Result:** An inline error appears next to the "Email" field, and the form is not submitted.
+
+4.  **Test Case ID:** TC-004  
+    **Title:** Submit contact form with message exceeding 1000 characters  
+    **Preconditions:** None  
+    **Steps:**
+    1.  Open the contact form page.
+    2.  Fill in the "Name" field with a valid name.
+    3.  Fill in the "Email" field with a valid email address.
+    4.  Select a subject from the dropdown.
+    5.  Fill in the "Message" field with a message exceeding 1000 characters.
+    6.  Click the "Send" button.
+    **Expected Result:** An inline error appears next to the "Message" field, and the form is not submitted.
+
+5.  **Test Case ID:** TC-005  
+    **Title:** Verify character counter for message field  
+    **Preconditions:** None  
+    **Steps:**
+    1.  Open the contact form page.
+    2.  Type in the "Message" field and observe the character counter.
+    **Expected Result:** The character counter accurately reflects the remaining characters (1000 - current length).
+
+6.  **Test Case ID:** TC-006  
+    **Title:** Submit contact form while a submission is in progress  
+    **Preconditions:** A submission is already in progress (simulate by holding the "Send" button)  
+    **Steps:**
+    1.  Open the contact form page.
+    2.  Fill in all required fields with valid data.
+    3.  Click the "Send" button and hold it (to simulate ongoing submission).
+    4.  Attempt to click the "Send" button again.
+    **Expected Result:** The second submission is disabled or blocked, and no new submission is initiated.
+
+7.  **Test Case ID:** TC-007  
+    **Title:** Verify form is served over HTTPS  
+    **Preconditions:** None  
+    **Steps:**
+    1.  Open the contact form page.
+    **Expected Result:** The page URL starts with "https://" indicating a secure connection.
+
+8.  **Test Case ID:** TC-008  
+    **Title:** Submit contact form with minimum valid input  
+    **Preconditions:** None  
+    **Steps:**
+    1.  Open the contact form page.
+    2.  Fill in the "Name" field with a single character.
+    3.  Fill in the "Email" field with a valid email address (e.g., "a@a.com").
+    4.  Select a subject from the dropdown.
+    5.  Fill in the "Message" field with a single character.
+    6.  Click the "Send" button.
+    **Expected Result:** The form is submitted successfully, a success message is displayed, and the form fields are cleared.
+
+9.  **Test Case ID:** TC-009  
+    **Title:** Submit contact form with maximum valid input  
+    **Preconditions:** None  
+    **Steps:**
+    1.  Open the contact form page.
+    2.  Fill in the "Name" field with the maximum allowed characters.
+    3.  Fill in the "Email" field with a valid email address.
+    4.  Select a subject from the dropdown.
+    5.  Fill in the "Message" field with exactly 1000 characters.
+    6.  Click the "Send" button.
+    **Expected Result:** The form is submitted successfully, a success message is displayed, and the form fields are cleared.
+
+10. **Test Case ID:** TC-010  
+    **Title:** Verify inline error messages for each required field  
+    **Preconditions:** None  
+    **Steps:**
+    1.  Open the contact form page.
+    2.  Click the "Send" button without filling in any fields.
+    **Expected Result:** Inline error messages appear next to each required field indicating that they are mandatory.

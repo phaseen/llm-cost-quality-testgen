@@ -1,0 +1,93 @@
+{
+  "blind_id": "R21",
+  "brd": "medium_password_reset",
+  "truncated": false,
+  "title_only": true,
+  "total_cases_in_output": 10,
+  "areas": {
+    "1": {
+      "covered": false,
+      "evidence": ""
+    },
+    "2": {
+      "covered": true,
+      "evidence": "TC-001 neutral conf"
+    },
+    "3": {
+      "covered": true,
+      "evidence": "TC-002"
+    },
+    "4": {
+      "covered": true,
+      "evidence": "TC-001 link->set new"
+    },
+    "5": {
+      "covered": true,
+      "evidence": "TC-003"
+    },
+    "6": {
+      "covered": true,
+      "evidence": "TC-004"
+    },
+    "7": {
+      "covered": true,
+      "evidence": "TC-005"
+    },
+    "8": {
+      "covered": true,
+      "evidence": "TC-006/007"
+    },
+    "9": {
+      "covered": true,
+      "evidence": "TC-008"
+    },
+    "10": {
+      "covered": true,
+      "evidence": "TC-009"
+    },
+    "11": {
+      "covered": true,
+      "evidence": "TC-001 new works/old fails"
+    },
+    "12": {
+      "covered": true,
+      "evidence": "TC-010"
+    }
+  },
+  "mapped_cases": 10,
+  "correct_cases": 10,
+  "incorrect_cases": [],
+  "unmapped_case_ids": [],
+  "edges": {
+    "TC-M3": {
+      "found": true,
+      "evidence": "TC-002"
+    },
+    "TC-M5": {
+      "found": true,
+      "evidence": "TC-003"
+    },
+    "TC-M6": {
+      "found": true,
+      "evidence": "TC-004"
+    },
+    "TC-M7": {
+      "found": true,
+      "evidence": "TC-005"
+    },
+    "TC-M9": {
+      "found": true,
+      "evidence": "TC-008"
+    },
+    "TC-M13": {
+      "found": false,
+      "evidence": ""
+    },
+    "TC-M14": {
+      "found": true,
+      "evidence": "TC-010"
+    }
+  },
+  "candidate_gold_additions": [],
+  "notes": "Title-only. E2E TC-001 credited for areas 2/4/11; forgot-password link (area 1) not stated. TC-004 is generic used link, not reopen-after-successful-reset, so M13 not found."
+}

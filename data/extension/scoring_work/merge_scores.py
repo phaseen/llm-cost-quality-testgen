@@ -11,7 +11,12 @@ from pathlib import Path
 
 EXT = Path(__file__).resolve().parent.parent
 RESULTS = EXT / "scoring_work" / "results"
-FOLDERS = ["scoring_original_hard", "scoring_uncapped", "scoring_open"]
+FOLDERS = {
+    "scoring_original_hard": RESULTS,
+    "scoring_uncapped": RESULTS,
+    "scoring_open": RESULTS,
+    "scoring_original_easy_medium_web": EXT / "scoring_work" / "results_web",
+}
 AREA_TOTAL = {"easy_contact_form": 8, "medium_password_reset": 12, "hard_checkout": 16}
 EDGE_TOTAL = {"easy_contact_form": 4, "medium_password_reset": 7, "hard_checkout": 13}
 
@@ -22,7 +27,7 @@ def pct(num, den):
 
 def main():
     summary = []
-    for folder in FOLDERS:
+    for folder, results_dir in FOLDERS.items():
         sheet = EXT / folder / "score_sheet.csv"
         backup = sheet.with_name("score_sheet.blank_backup.csv")
         if not backup.exists():
@@ -32,7 +37,7 @@ def main():
             fields = reader.fieldnames
             rows = list(reader)
         for row in rows:
-            res_path = RESULTS / f"{row['blind_id']}.json"
+            res_path = results_dir / f"{row['blind_id']}.json"
             if not res_path.exists():
                 print(f"missing result: {row['blind_id']}")
                 continue
@@ -44,6 +49,8 @@ def main():
             covered = sum(1 for a in r["areas"].values() if a["covered"])
             edge_ids = [k for k, v in r["edges"].items() if v["found"]]
             notes = []
+            if r.get("title_only"):
+                notes.append("title-only output (no numbered steps)")
             if r.get("truncated"):
                 notes.append("output truncated")
             missed = [k for k, a in r["areas"].items() if not a["covered"]]
@@ -71,6 +78,7 @@ def main():
                 "coverage_pct": cov, "correctness_pct": cor, "edge_pct": edg,
                 "composite_pct": round((cov + cor + edg) / 3, 1),
                 "truncated": r.get("truncated", False),
+                "title_only": r.get("title_only", False),
                 "candidate_gold_additions": " | ".join(r.get("candidate_gold_additions", [])),
             })
         with sheet.open("w", newline="") as f:

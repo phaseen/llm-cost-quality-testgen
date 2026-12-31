@@ -1,0 +1,42 @@
+UI Test Cases -- BRD 2: Password Reset Feature ([MODEL] 40 cases)
+
+TC-PR-001 Forgot-password link displayed, clickable, opens request form over HTTPS
+TC-PR-002 Reset request form elements (Email field + Send reset link button)
+TC-PR-003 Submit reset with REGISTERED email -> neutral confirmation + email with reset link
+TC-PR-004 Submit reset with UNREGISTERED email -> same neutral confirmation, no link issued, no enumeration
+TC-PR-005 Identical confirmation wording for registered vs unregistered (no enumeration)
+TC-PR-006 Empty email on request form -> blocked, required-field error, no email sent
+TC-PR-007 Invalid email "invalid-email" -> rejected with validation message
+TC-PR-008 Email without domain "user@" -> rejected
+TC-PR-009 Recovery from invalid email entry -> correct then accepted
+TC-PR-010 Valid unused <30min link -> opens Set-new-password page over HTTPS
+TC-PR-011 Reset link unique per request
+TC-PR-012 Use valid link before expiry -> password saved, link invalidated, redirect to login + success
+TC-PR-013 Open link after 30-min expiry -> rejected, error, request-new option
+TC-PR-014 Link at expiration boundary (just-before accepted, after rejected)
+TC-PR-015 Reuse a successfully consumed link -> rejected, error, request-new option
+TC-PR-016 Open malformed/truncated-token link -> rejected, error, no sensitive detail leaked, request-new option
+TC-PR-017 Recovery from invalid/expired/malformed link -> request-new flow
+TC-PR-018 New-password form both fields empty -> blocked, required errors
+TC-PR-019 Password < 8 chars ("Abc1234") -> rejected (min length)
+TC-PR-020 Password exactly 8 chars ("Abcd1234") -> accepted if other policy met
+TC-PR-021 Password without a letter ("12345678") -> rejected
+TC-PR-022 Password without a number ("Password") -> rejected
+TC-PR-023 Password violating multiple policy rules ("abcdefg") -> rejected
+TC-PR-024 New vs Confirm mismatch -> blocked, mismatch message
+TC-PR-025 New password equals current/old password -> rejected
+TC-PR-026 Password matching is case-sensitive ("Abcd1234" vs "abcd1234") -> mismatch
+TC-PR-027 Correct a policy error then save successfully
+TC-PR-028 Login succeeds with new password
+TC-PR-029 Login fails with old password (generic error)
+TC-PR-030 Reset link invalidated after successful save (reopen -> error + recovery)
+TC-PR-031 Hourly rate limit: 6th request within hour blocked, neutral messaging
+TC-PR-032 Rate limit scoped per email address
+TC-PR-033 Rate limit resets after the one-hour window
+TC-PR-034 All reset pages served over HTTPS
+TC-PR-035 Neutral messaging after rate limit reached (no enumeration)
+TC-PR-036 Navigation back to login without completing reset
+TC-PR-037 Repeated Save clicks -> no duplicate password update
+TC-PR-038 Password fields masked by default
+TC-PR-039 Reset link cannot reset ANOTHER account's password (token-account binding / IDOR)
+TC-PR-040 Reset works after navigating away and returning (if still valid/unused)

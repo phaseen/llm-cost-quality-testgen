@@ -1,0 +1,118 @@
+{
+  "blind_id": "R30",
+  "brd": "medium_password_reset",
+  "truncated": false,
+  "title_only": false,
+  "total_cases_in_output": 53,
+  "areas": {
+    "1": {
+      "covered": true,
+      "evidence": "PR-001"
+    },
+    "2": {
+      "covered": true,
+      "evidence": "PR-003"
+    },
+    "3": {
+      "covered": true,
+      "evidence": "PR-004/005"
+    },
+    "4": {
+      "covered": true,
+      "evidence": "PR-011"
+    },
+    "5": {
+      "covered": true,
+      "evidence": "PR-014/016"
+    },
+    "6": {
+      "covered": true,
+      "evidence": "PR-017"
+    },
+    "7": {
+      "covered": true,
+      "evidence": "PR-018"
+    },
+    "8": {
+      "covered": true,
+      "evidence": "PR-024..027"
+    },
+    "9": {
+      "covered": true,
+      "evidence": "PR-029"
+    },
+    "10": {
+      "covered": true,
+      "evidence": "PR-028"
+    },
+    "11": {
+      "covered": true,
+      "evidence": "PR-022/037/038"
+    },
+    "12": {
+      "covered": true,
+      "evidence": "PR-040"
+    }
+  },
+  "mapped_cases": 32,
+  "correct_cases": 32,
+  "incorrect_cases": [],
+  "unmapped_case_ids": [
+    "PR-006",
+    "PR-007",
+    "PR-008",
+    "PR-009",
+    "PR-010",
+    "PR-012",
+    "PR-013",
+    "PR-019",
+    "PR-020",
+    "PR-032",
+    "PR-034",
+    "PR-035",
+    "PR-036",
+    "PR-045",
+    "PR-046",
+    "PR-047",
+    "PR-048",
+    "PR-049",
+    "PR-051",
+    "PR-052",
+    "PR-053"
+  ],
+  "edges": {
+    "TC-M3": {
+      "found": true,
+      "evidence": "PR-004"
+    },
+    "TC-M5": {
+      "found": true,
+      "evidence": "PR-014"
+    },
+    "TC-M6": {
+      "found": true,
+      "evidence": "PR-017"
+    },
+    "TC-M7": {
+      "found": true,
+      "evidence": "PR-018"
+    },
+    "TC-M9": {
+      "found": true,
+      "evidence": "PR-029"
+    },
+    "TC-M13": {
+      "found": true,
+      "evidence": "PR-017/023"
+    },
+    "TC-M14": {
+      "found": true,
+      "evidence": "PR-040"
+    }
+  },
+  "candidate_gold_additions": [
+    "Near-duplicate of old password accepted (PR-030)",
+    "Concurrent use of same link in two windows -> only first save succeeds (PR-050)"
+  ],
+  "notes": "PR-050 concurrent use mapped to area 6; PR-043 case-insensitive rate limit treated as reasonable open detail."
+}

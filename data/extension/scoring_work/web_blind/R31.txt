@@ -1,0 +1,121 @@
+### UI Test Cases for Password Reset Feature
+
+#### Positive Flows
+
+**Test Case ID: TC-001**
+**Title: Successful Password Reset and Login**
+- **Preconditions:** Registered user with valid email.
+- **Steps:**
+  1. Navigate to the login page.
+  2. Click on "Forgot password?" link.
+  3. Enter registered email and click "Send reset link".
+  4. Check email for reset link.
+  5. Click on the reset link within 30 minutes.
+  6. Enter new password and confirm password.
+  7. Click "Save".
+  8. Link invalidated and redirected to login page.
+  9. Login with new password.
+- **Expected Result:** Password reset successfully and user can log in with the new password.
+
+**Test Case ID: TC-002**
+**Title: Password Reset with Rate Limit**
+- **Preconditions:** Registered user with valid email.
+- **Steps:**
+  1. Navigate to the login page.
+  2. Click on "Forgot password?" link.
+  3. Enter registered email and click "Send reset link".
+  4. Repeat steps 3-4 a total of 5 times within an hour.
+- **Expected Result:** After 5 requests, subsequent requests show a rate limit message.
+
+#### Negative/Validation Flows
+
+**Test Case ID: TC-003**
+**Title: Expired Reset Link**
+- **Preconditions:** Registered user with valid email.
+- **Steps:**
+  1. Navigate to the login page.
+  2. Click on "Forgot password?" link.
+  3. Enter registered email and click "Send reset link".
+  4. Wait more than 30 minutes.
+  5. Click on the reset link.
+- **Expected Result:** Error page with option to request a new link.
+
+**Test Case ID: TC-004**
+**Title: Used Reset Link**
+- **Preconditions:** Registered user with valid email.
+- **Steps:**
+  1. Navigate to the login page.
+  2. Click on "Forgot password?" link.
+  3. Enter registered email and click "Send reset link".
+  4. Click on the reset link and save a new password.
+  5. Click on the same reset link again.
+- **Expected Result:** Error page with option to request a new link.
+
+**Test Case ID: TC-005**
+**Title: Malformed Reset Link**
+- **Preconditions:** Registered user with valid email.
+- **Steps:**
+  1. Navigate to the login page.
+  2. Click on "Forgot password?" link.
+  3. Enter registered email and click "Send reset link".
+  4. Manually alter the reset link URL.
+  5. Click on the altered reset link.
+- **Expected Result:** Error page with option to request a new link.
+
+#### Edge Cases
+
+**Test Case ID: TC-006**
+**Title: Empty Password Fields**
+- **Preconditions:** Registered user with valid email.
+- **Steps:**
+  1. Navigate to the login page.
+  2. Click on "Forgot password?" link.
+  3. Enter registered email and click "Send reset link".
+  4. Click on the reset link.
+  5. Enter empty "New password" and "Confirm password".
+  6. Click "Save".
+- **Expected Result:** Error message indicating password fields cannot be empty.
+
+**Test Case ID: TC-007**
+**Title: Password Mismatch**
+- **Preconditions:** Registered user with valid email.
+- **Steps:**
+  1. Navigate to the login page.
+  2. Click on "Forgot password?" link.
+  3. Enter registered email and click "Send reset link".
+  4. Click on the reset link.
+  5. Enter "New password" and a different "Confirm password".
+  6. Click "Save".
+- **Expected Result:** Error message indicating "New password" and "Confirm password" must match.
+
+**Test Case ID: TC-008**
+**Title: Same Old Password**
+- **Preconditions:** Registered user with valid email.
+- **Steps:**
+  1. Navigate to the login page.
+  2. Click on "Forgot password?" link.
+  3. Enter registered email and click "Send reset link".
+  4. Click on the reset link.
+  5. Enter old password in "New password" and "Confirm password".
+  6. Click "Save".
+- **Expected Result:** Error message indicating new password cannot be the same as the old password.
+
+**Test Case ID: TC-009**
+**Title: Invalid Email Address**
+- **Preconditions:** User not registered.
+- **Steps:**
+  1. Navigate to the login page.
+  2. Click on "Forgot password?" link.
+  3. Enter an invalid email address and click "Send reset link".
+- **Expected Result:** Neutral confirmation message indicating email sent, regardless of registration status.
+
+**Test Case ID: TC-010**
+**Title: Rate Limit Exceeded**
+- **Preconditions:** Registered user with valid email.
+- **Steps:**
+  1. Navigate to the login page.
+  2. Click on "Forgot password?" link.
+  3. Enter registered email and click "Send reset link".
+  4. Repeat steps 3-4 a total of 5 times within an hour.
+  5. Enter registered email and click "Send reset link" again.
+- **Expected Result:** Rate limit message indicating no more than 5 requests per hour.

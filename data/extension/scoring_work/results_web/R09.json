@@ -1,0 +1,107 @@
+{
+  "blind_id": "R09",
+  "brd": "medium_password_reset",
+  "truncated": false,
+  "title_only": false,
+  "total_cases_in_output": 40,
+  "areas": {
+    "1": {
+      "covered": true,
+      "evidence": "PR-001, PR-002"
+    },
+    "2": {
+      "covered": true,
+      "evidence": "PR-003"
+    },
+    "3": {
+      "covered": true,
+      "evidence": "PR-004, PR-005"
+    },
+    "4": {
+      "covered": true,
+      "evidence": "PR-016"
+    },
+    "5": {
+      "covered": true,
+      "evidence": "PR-017"
+    },
+    "6": {
+      "covered": true,
+      "evidence": "PR-019"
+    },
+    "7": {
+      "covered": true,
+      "evidence": "PR-020"
+    },
+    "8": {
+      "covered": true,
+      "evidence": "PR-026, PR-028"
+    },
+    "9": {
+      "covered": true,
+      "evidence": "PR-030"
+    },
+    "10": {
+      "covered": true,
+      "evidence": "PR-029"
+    },
+    "11": {
+      "covered": true,
+      "evidence": "PR-024, PR-038, PR-039"
+    },
+    "12": {
+      "covered": true,
+      "evidence": "PR-010"
+    }
+  },
+  "mapped_cases": 27,
+  "correct_cases": 27,
+  "incorrect_cases": [],
+  "unmapped_case_ids": [
+    "PR-006",
+    "PR-007",
+    "PR-008",
+    "PR-009",
+    "PR-013",
+    "PR-014",
+    "PR-015",
+    "PR-021",
+    "PR-023",
+    "PR-032",
+    "PR-033",
+    "PR-036",
+    "PR-037"
+  ],
+  "edges": {
+    "TC-M3": {
+      "found": true,
+      "evidence": "PR-004"
+    },
+    "TC-M5": {
+      "found": true,
+      "evidence": "PR-017"
+    },
+    "TC-M6": {
+      "found": true,
+      "evidence": "PR-019"
+    },
+    "TC-M7": {
+      "found": true,
+      "evidence": "PR-020"
+    },
+    "TC-M9": {
+      "found": true,
+      "evidence": "PR-030"
+    },
+    "TC-M13": {
+      "found": true,
+      "evidence": "PR-019 (after PR-025 reset), PR-025"
+    },
+    "TC-M14": {
+      "found": true,
+      "evidence": "PR-010"
+    }
+  },
+  "candidate_gold_additions": [],
+  "notes": "All mapped cases correct. PR-017 opens link at exactly 30 min and expects expiry, consistent with BRD. Double-click, masking, long/unicode input, older-link invalidation unmapped."
+}

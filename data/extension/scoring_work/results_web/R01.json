@@ -1,0 +1,77 @@
+{
+  "blind_id": "R01",
+  "brd": "easy_contact_form",
+  "truncated": false,
+  "title_only": false,
+  "total_cases_in_output": 38,
+  "areas": {
+    "1": {
+      "covered": true,
+      "evidence": "TC-05/TC-06 success + clears"
+    },
+    "2": {
+      "covered": true,
+      "evidence": "TC-12 empty Name"
+    },
+    "3": {
+      "covered": true,
+      "evidence": "TC-13 empty Email"
+    },
+    "4": {
+      "covered": true,
+      "evidence": "TC-14 Subject unselected"
+    },
+    "5": {
+      "covered": true,
+      "evidence": "TC-15 empty Message"
+    },
+    "6": {
+      "covered": true,
+      "evidence": "TC-19 invalid formats"
+    },
+    "7": {
+      "covered": true,
+      "evidence": "TC-25/27 1000/1001, TC-22 counter"
+    },
+    "8": {
+      "covered": true,
+      "evidence": "TC-30/31 single submission"
+    }
+  },
+  "mapped_cases": 30,
+  "correct_cases": 30,
+  "incorrect_cases": [],
+  "unmapped_case_ids": [
+    "TC-01",
+    "TC-02",
+    "TC-03",
+    "TC-04",
+    "TC-10",
+    "TC-33",
+    "TC-34",
+    "TC-35"
+  ],
+  "edges": {
+    "TC-E6": {
+      "found": true,
+      "evidence": "TC-19 plainaddress, user@ etc."
+    },
+    "TC-E7": {
+      "found": true,
+      "evidence": "TC-25 exactly 1000, TC-27 1001"
+    },
+    "TC-E8": {
+      "found": true,
+      "evidence": "TC-30/TC-31 one request"
+    },
+    "TC-E10": {
+      "found": true,
+      "evidence": "TC-16 spaces-only Name/Message"
+    }
+  },
+  "candidate_gold_additions": [
+    "Inline errors clear once fields are corrected (TC-18)",
+    "Entered values retained after failed validation (TC-36)"
+  ],
+  "notes": "Thorough set; counter arithmetic in TC-22/23/24/29/36 checked and correct. Display, HTTPS, login, keyboard, XSS, unicode and long-Name cases unmapped."
+}

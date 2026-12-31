@@ -1,0 +1,109 @@
+{
+  "blind_id": "R20",
+  "brd": "medium_password_reset",
+  "truncated": false,
+  "title_only": false,
+  "total_cases_in_output": 45,
+  "areas": {
+    "1": {
+      "covered": true,
+      "evidence": "TC-001"
+    },
+    "2": {
+      "covered": true,
+      "evidence": "TC-003"
+    },
+    "3": {
+      "covered": true,
+      "evidence": "TC-004/005"
+    },
+    "4": {
+      "covered": true,
+      "evidence": "TC-013"
+    },
+    "5": {
+      "covered": true,
+      "evidence": "TC-015"
+    },
+    "6": {
+      "covered": true,
+      "evidence": "TC-016"
+    },
+    "7": {
+      "covered": true,
+      "evidence": "TC-017"
+    },
+    "8": {
+      "covered": true,
+      "evidence": "TC-023..026"
+    },
+    "9": {
+      "covered": true,
+      "evidence": "TC-029"
+    },
+    "10": {
+      "covered": true,
+      "evidence": "TC-027"
+    },
+    "11": {
+      "covered": true,
+      "evidence": "TC-022/039/040"
+    },
+    "12": {
+      "covered": true,
+      "evidence": "TC-009"
+    }
+  },
+  "mapped_cases": 33,
+  "correct_cases": 33,
+  "incorrect_cases": [],
+  "unmapped_case_ids": [
+    "TC-006",
+    "TC-007",
+    "TC-008",
+    "TC-019",
+    "TC-020",
+    "TC-033",
+    "TC-036",
+    "TC-037",
+    "TC-038",
+    "TC-043",
+    "TC-044",
+    "TC-045"
+  ],
+  "edges": {
+    "TC-M3": {
+      "found": true,
+      "evidence": "TC-004"
+    },
+    "TC-M5": {
+      "found": true,
+      "evidence": "TC-015"
+    },
+    "TC-M6": {
+      "found": true,
+      "evidence": "TC-016"
+    },
+    "TC-M7": {
+      "found": true,
+      "evidence": "TC-017"
+    },
+    "TC-M9": {
+      "found": true,
+      "evidence": "TC-029 OldPass1"
+    },
+    "TC-M13": {
+      "found": true,
+      "evidence": "TC-016/035 reopen after reset"
+    },
+    "TC-M14": {
+      "found": true,
+      "evidence": "TC-009 6th request"
+    }
+  },
+  "candidate_gold_additions": [
+    "Link expires while Set-new-password page is open -> save rejected (TC-021)",
+    "Rate limit is per email (TC-011)"
+  ],
+  "notes": "All password test data checked against policy. Empty-field cases on set-password page mapped to area 8."
+}

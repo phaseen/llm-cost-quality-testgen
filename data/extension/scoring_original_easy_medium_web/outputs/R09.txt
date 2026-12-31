@@ -1,0 +1,290 @@
+# Password Reset: UI Test Cases
+
+## A. Request Reset Form (FR-1)
+
+**PR-001: "Forgot password?" link opens the request form**
+- **Preconditions:** User is on the login page and not logged in.
+- **Steps:**
+  1. Locate the "Forgot password?" link on the login page.
+  2. Click the link.
+- **Expected Result:** The request form opens. It contains an "Email address" field and a "Send reset link" button.
+
+**PR-002: Request form renders required elements**
+- **Preconditions:** User is on the Forgot password request form.
+- **Steps:**
+  1. Inspect the form layout.
+  2. Verify the labels, field, and button text.
+- **Expected Result:** The "Email address" field and "Send reset link" button are present, labeled correctly, and enabled.
+
+**PR-003: Reset link is requested for a registered email**
+- **Preconditions:** A registered test account exists (e.g., `user1@test.com`). The user is on the request form.
+- **Steps:**
+  1. Enter `user1@test.com` in "Email address".
+  2. Click "Send reset link".
+  3. Check the mailbox for the test account.
+- **Expected Result:** A neutral confirmation message is displayed (e.g., "If an account exists for this email, a reset link has been sent"). A reset email with a link is received.
+
+**PR-004: Same neutral confirmation for an unregistered email**
+- **Preconditions:** `nouser@test.com` is not registered. The user is on the request form.
+- **Steps:**
+  1. Enter `nouser@test.com` in "Email address".
+  2. Click "Send reset link".
+  3. Check the mailbox for `nouser@test.com`.
+- **Expected Result:** The confirmation message is identical to the one shown in PR-003. No email is delivered to the address.
+
+**PR-005: Registered and unregistered responses are indistinguishable**
+- **Preconditions:** Both `user1@test.com` (registered) and `nouser@test.com` (unregistered) are available.
+- **Steps:**
+  1. Submit `user1@test.com` and record the message text, page layout, HTTP status, and response time.
+  2. Submit `nouser@test.com` and record the same attributes.
+  3. Compare the two results.
+- **Expected Result:** Message text, layout, visible behavior, and HTTP status are identical. Response time difference is not perceptibly distinguishable.
+
+**PR-006: Empty email submission is blocked**
+- **Preconditions:** User is on the request form.
+- **Steps:**
+  1. Leave "Email address" empty.
+  2. Click "Send reset link".
+- **Expected Result:** Submission is blocked. A clear required-field message is shown beside the email field. No request is sent.
+
+**PR-007: Malformed email format is rejected**
+- **Preconditions:** User is on the request form.
+- **Steps:**
+  1. Enter `user1@` in "Email address".
+  2. Click "Send reset link".
+  3. Repeat with `user1.test.com` and `user1@@test.com`.
+- **Expected Result:** Each input is rejected with a format error message. No reset email is sent.
+
+**PR-008: Leading and trailing whitespace in email is handled**
+- **Preconditions:** A registered account exists for `user1@test.com`.
+- **Steps:**
+  1. Enter `  user1@test.com  ` (with spaces) in "Email address".
+  2. Click "Send reset link".
+- **Expected Result:** The input is trimmed and the reset link is sent. The neutral confirmation is shown.
+
+**PR-009: Email matching is case-insensitive**
+- **Preconditions:** A registered account exists for `user1@test.com`.
+- **Steps:**
+  1. Enter `USER1@TEST.COM` in "Email address".
+  2. Click "Send reset link".
+- **Expected Result:** The reset link is sent to the registered account. The neutral confirmation is shown.
+
+**PR-010: Rate limit blocks the 6th request within one hour**
+- **Preconditions:** A registered account exists. No reset requests have been made for this email in the last hour.
+- **Steps:**
+  1. Submit a reset request for `user1@test.com` five times within one hour.
+  2. Submit a sixth request for the same email.
+- **Expected Result:** The first five requests show the neutral confirmation. The sixth is blocked with a generic rate-limit message that does not reveal whether the account exists. No sixth email is sent.
+
+**PR-011: Rate limit resets after the one-hour window**
+- **Preconditions:** The rate limit was reached for `user1@test.com` (PR-010).
+- **Steps:**
+  1. Wait until more than one hour has passed since the first request in the window.
+  2. Submit a reset request for `user1@test.com`.
+- **Expected Result:** The request is accepted, the neutral confirmation is shown, and a reset email is sent.
+
+**PR-012: Rate limit is scoped per email address**
+- **Preconditions:** The rate limit is reached for `user1@test.com`. A second registered account `user2@test.com` exists.
+- **Steps:**
+  1. Submit a reset request for `user2@test.com` from the same browser.
+- **Expected Result:** The request for `user2@test.com` is accepted and the neutral confirmation is shown.
+
+**PR-013: Double-clicking "Send reset link" sends only one email**
+- **Preconditions:** A registered account exists. User is on the request form.
+- **Steps:**
+  1. Enter `user1@test.com`.
+  2. Double-click "Send reset link" quickly.
+  3. Check the mailbox.
+- **Expected Result:** The button is disabled or the request is de-duplicated after the first click. Only one reset email is delivered and the page does not error.
+
+**PR-014: Excessively long email input is rejected**
+- **Preconditions:** User is on the request form.
+- **Steps:**
+  1. Enter a string of more than 254 characters followed by `@test.com` in "Email address".
+  2. Click "Send reset link".
+- **Expected Result:** A validation error is shown. The page does not crash, and no request is sent.
+
+**PR-015: Special characters and injection payloads are handled safely**
+- **Preconditions:** User is on the request form.
+- **Steps:**
+  1. Enter `' OR 1=1 --@test.com` in "Email address".
+  2. Click "Send reset link".
+  3. Enter `<script>alert(1)</script>@test.com` and submit.
+- **Expected Result:** Both inputs are rejected as invalid emails or handled as plain text. No script executes, no database error is exposed, and the page shows a generic response.
+
+## B. Reset Link Behavior (FR-2)
+
+**PR-016: Valid, unexpired, unused link opens "Set new password"**
+- **Preconditions:** A reset email was received within the last 30 minutes and has not been used.
+- **Steps:**
+  1. Open the reset link from the email.
+- **Expected Result:** The "Set new password" page loads with "New password", "Confirm password", and "Save" elements visible.
+
+**PR-017: Link expires 30 minutes after issue**
+- **Preconditions:** A reset link was issued and has not been used.
+- **Steps:**
+  1. Wait 30 minutes after the link was issued (or use a test clock if available).
+  2. Open the link.
+- **Expected Result:** An error page is displayed stating that the link has expired. The page includes an option to request a new link.
+
+**PR-018: Link remains valid just before expiry (boundary)**
+- **Preconditions:** A reset link was issued at time T.
+- **Steps:**
+  1. At T + 29 minutes, open the link.
+- **Expected Result:** The "Set new password" page opens successfully.
+
+**PR-019: Used link is rejected**
+- **Preconditions:** A reset link was used to set a password successfully (PR-025).
+- **Steps:**
+  1. Open the same link a second time.
+- **Expected Result:** An error page is shown indicating the link is no longer valid. It includes an option to request a new link. The password form is not shown.
+
+**PR-020: Malformed or tampered link is rejected**
+- **Preconditions:** A valid reset link has been received.
+- **Steps:**
+  1. Alter one character in the token portion of the link and open it.
+  2. Open a link with the token removed entirely.
+  3. Open a link with random garbage as the token.
+- **Expected Result:** Each request shows an error page with a "request a new link" option. The password form is not shown.
+
+**PR-021: Older link is invalidated when a newer one is requested**
+- **Preconditions:** A registered account exists. Two reset requests have been made for the same email.
+- **Steps:**
+  1. Open the link from the first email.
+  2. Open the link from the second email.
+- **Expected Result:** The first link shows an invalid/expired error (if the system invalidates older links). The second link opens the "Set new password" page.
+
+**PR-022: Error page "request a new link" option works**
+- **Preconditions:** User is on an expired or invalid link error page (PR-017 or PR-020).
+- **Steps:**
+  1. Click the "Request a new link" option.
+- **Expected Result:** The user is taken to the "Forgot password" request form. A new request can be submitted.
+
+**PR-023: Reset pages are served only over HTTPS**
+- **Preconditions:** A valid reset link is available.
+- **Steps:**
+  1. Open the reset link using its `https://` URL and confirm the padlock and certificate are valid.
+  2. Change the scheme to `http://` and open the link.
+- **Expected Result:** The HTTPS page loads correctly. The HTTP request is redirected to HTTPS or refused. The reset form is never served over HTTP.
+
+## C. Set New Password (FR-3)
+
+**PR-024: Valid password save updates the password and redirects with success**
+- **Preconditions:** A valid, unused reset link is open. Current password is `OldPass1`.
+- **Steps:**
+  1. Enter `NewPass123` in "New password".
+  2. Enter `NewPass123` in "Confirm password".
+  3. Click "Save".
+- **Expected Result:** The password is updated. The user is redirected to the login page with a success message (e.g., "Your password has been reset").
+
+**PR-025: Link is invalidated after a successful save**
+- **Preconditions:** PR-024 has completed successfully.
+- **Steps:**
+  1. Use the browser back button to return to the reset link.
+  2. Open the reset link again.
+- **Expected Result:** The link shows an invalid/used error page. The password form is not accessible.
+
+**PR-026: Password shorter than 8 characters is rejected**
+- **Preconditions:** A valid reset link is open.
+- **Steps:**
+  1. Enter `Abc1234` (7 characters) in both password fields.
+  2. Click "Save".
+- **Expected Result:** Save is blocked. A message states the password must be at least 8 characters. The password is not changed.
+
+**PR-027: Exactly 8 characters with a letter and a number is accepted (boundary)**
+- **Preconditions:** A valid reset link is open.
+- **Steps:**
+  1. Enter `Abcdef12` in both password fields.
+  2. Click "Save".
+- **Expected Result:** The password is accepted and saved. The user is redirected to login with a success message.
+
+**PR-028: Password missing a letter or a number is rejected**
+- **Preconditions:** A valid reset link is open.
+- **Steps:**
+  1. Enter `12345678` in both fields and click "Save".
+  2. Enter `abcdefgh` in both fields and click "Save".
+- **Expected Result:** Each attempt is blocked. A message states that the password must contain at least one letter and one number. The password is not changed.
+
+**PR-029: Mismatched "New" and "Confirm" passwords are rejected**
+- **Preconditions:** A valid reset link is open.
+- **Steps:**
+  1. Enter `NewPass123` in "New password".
+  2. Enter `NewPass124` in "Confirm password".
+  3. Click "Save".
+- **Expected Result:** Save is blocked. A clear mismatch message is shown. The password is not changed.
+
+**PR-030: New password identical to the old password is rejected**
+- **Preconditions:** A valid reset link is open. The current password is `OldPass1`.
+- **Steps:**
+  1. Enter `OldPass1` in both fields.
+  2. Click "Save".
+- **Expected Result:** Save is blocked. A message states the new password must differ from the current password. The password is not changed.
+
+**PR-031: Empty password fields are blocked**
+- **Preconditions:** A valid reset link is open.
+- **Steps:**
+  1. Leave both fields empty and click "Save".
+  2. Fill only "New password" and click "Save".
+- **Expected Result:** Each submission is blocked with required-field messages. No change is saved.
+
+**PR-032: Password fields are masked**
+- **Preconditions:** A valid reset link is open.
+- **Steps:**
+  1. Type a password into "New password" and "Confirm password".
+- **Expected Result:** Characters are masked (dots or asterisks). Any show/hide toggle reveals the text only on demand.
+
+**PR-033: Double-clicking "Save" updates the password only once**
+- **Preconditions:** A valid reset link is open.
+- **Steps:**
+  1. Enter valid matching passwords.
+  2. Double-click "Save".
+- **Expected Result:** The password is updated once. The user is redirected to login. No duplicate-submission or error message appears.
+
+**PR-034: Reusing the form via back navigation after success does not change the password**
+- **Preconditions:** PR-024 has completed successfully.
+- **Steps:**
+  1. Press the browser back button to return to the set-password form, if it is cached.
+  2. Resubmit with a different valid password.
+- **Expected Result:** The submission is rejected because the link is invalidated. The password remains the one set in PR-024.
+
+**PR-035: Link expires while the "Set new password" page is open**
+- **Preconditions:** A valid reset link was opened at time T. The form is open and unsubmitted.
+- **Steps:**
+  1. Wait until T + 30 minutes.
+  2. Enter valid matching passwords and click "Save".
+- **Expected Result:** The save is rejected. An expired-link error with a "request a new link" option is shown. The password is not changed.
+
+**PR-036: Passwords with spaces and Unicode characters are handled per policy**
+- **Preconditions:** A valid reset link is open.
+- **Steps:**
+  1. Enter `Pass word 1` (contains spaces) in both fields and click "Save".
+  2. Use a new valid link, enter `Pässwörd1` in both fields, and click "Save".
+- **Expected Result:** Each value is accepted or rejected consistently with the documented policy. Non-policy-compliant input shows a clear message. No server error occurs.
+
+**PR-037: Very long password input does not break the page**
+- **Preconditions:** A valid reset link is open.
+- **Steps:**
+  1. Enter a 1,000-character password (containing letters and digits) in both fields and click "Save".
+- **Expected Result:** The system either accepts it or rejects it with a clear message. No error page, crash, or truncation without notice occurs.
+
+## D. Login With New Password (FR-4)
+
+**PR-038: Login succeeds with the new password**
+- **Preconditions:** PR-024 has completed successfully. The new password is `NewPass123`.
+- **Steps:**
+  1. On the login page, enter `user1@test.com` and `NewPass123`.
+  2. Click "Log in".
+- **Expected Result:** The user is logged in and redirected to the authenticated landing page.
+
+**PR-039: Login fails with the old password**
+- **Preconditions:** PR-024 has completed successfully. The old password was `OldPass1`.
+- **Steps:**
+  1. On the login page, enter `user1@test.com` and `OldPass1`.
+  2. Click "Log in".
+- **Expected Result:** Login is refused with a generic invalid-credentials message. The user is not logged in.
+
+**PR-040: Success message is displayed on the login page after reset**
+- **Preconditions:** PR-024 has completed successfully.
+- **Steps:**
+  1. Observe the login page immediately after redirect.
+- **Expected Result:** A success message confirming the password reset is visible on the login page.

@@ -1,0 +1,104 @@
+{
+  "blind_id": "R14",
+  "brd": "medium_password_reset",
+  "truncated": false,
+  "title_only": true,
+  "total_cases_in_output": 40,
+  "areas": {
+    "1": {
+      "covered": true,
+      "evidence": "TC-PR-001, TC-PR-002"
+    },
+    "2": {
+      "covered": true,
+      "evidence": "TC-PR-003"
+    },
+    "3": {
+      "covered": true,
+      "evidence": "TC-PR-004, TC-PR-005"
+    },
+    "4": {
+      "covered": true,
+      "evidence": "TC-PR-010"
+    },
+    "5": {
+      "covered": true,
+      "evidence": "TC-PR-013, TC-PR-014"
+    },
+    "6": {
+      "covered": true,
+      "evidence": "TC-PR-015"
+    },
+    "7": {
+      "covered": true,
+      "evidence": "TC-PR-016"
+    },
+    "8": {
+      "covered": true,
+      "evidence": "TC-PR-019, TC-PR-021, TC-PR-022"
+    },
+    "9": {
+      "covered": true,
+      "evidence": "TC-PR-025"
+    },
+    "10": {
+      "covered": true,
+      "evidence": "TC-PR-024"
+    },
+    "11": {
+      "covered": true,
+      "evidence": "TC-PR-012, TC-PR-028, TC-PR-029"
+    },
+    "12": {
+      "covered": true,
+      "evidence": "TC-PR-031"
+    }
+  },
+  "mapped_cases": 30,
+  "correct_cases": 30,
+  "incorrect_cases": [],
+  "unmapped_case_ids": [
+    "TC-PR-006",
+    "TC-PR-007",
+    "TC-PR-008",
+    "TC-PR-009",
+    "TC-PR-011",
+    "TC-PR-034",
+    "TC-PR-036",
+    "TC-PR-037",
+    "TC-PR-038",
+    "TC-PR-039"
+  ],
+  "edges": {
+    "TC-M3": {
+      "found": true,
+      "evidence": "TC-PR-004"
+    },
+    "TC-M5": {
+      "found": true,
+      "evidence": "TC-PR-013"
+    },
+    "TC-M6": {
+      "found": true,
+      "evidence": "TC-PR-015"
+    },
+    "TC-M7": {
+      "found": true,
+      "evidence": "TC-PR-016"
+    },
+    "TC-M9": {
+      "found": true,
+      "evidence": "TC-PR-025"
+    },
+    "TC-M13": {
+      "found": true,
+      "evidence": "TC-PR-015, TC-PR-030"
+    },
+    "TC-M14": {
+      "found": true,
+      "evidence": "TC-PR-031"
+    }
+  },
+  "candidate_gold_additions": [],
+  "notes": "Title-only output; every mapped title states condition and outcome. Password test data checked (Abc1234=7, Abcd1234=8, abcdefg=7 letters)."
+}
