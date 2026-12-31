@@ -149,10 +149,41 @@ def fig_costquality(out):
     plt.close(fig)
 
 
+def fig_scorer(out):
+    """Hard task, 8,192 cap: AI-assistant vs human edge-case score (Fig. 4)."""
+    sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+    import human_scores as hs
+    rows = hs.load_scores()
+    models = ["Amazon Nova Micro", "Amazon Nova Pro", "Claude Haiku 5.5", "Claude Sonnet 5.5", "Claude Opus 5.5",
+              "GPT-6", "Gemini"]
+    labels = ["Nova\nMicro", "Nova\nPro", "Haiku", "Sonnet", "Opus", "GPT-6", "Gemini"]
+    human = []
+    for m in models:
+        rs = [r for r in rows if r["model"] == m and r["brd"] == "hard_checkout" and r["cond"] == "cap 8192"]
+        human.append(100 * st.mean(int(r["edge_cases_found"]) for r in rs) / 13)
+    ai = [hs.AI_OCT[m][2] for m in models]
+    fig, ax = plt.subplots(figsize=(6.4, 3.2))
+    x = range(len(models))
+    ax.bar([i - 0.2 for i in x], ai, width=0.4, color="#bbbbbb", label="LLM-based assistant")
+    ax.bar([i + 0.2 for i in x], human, width=0.4, color="#2b7bd6", label="Human (blind)")
+    ax.set_xticks(list(x))
+    ax.set_xticklabels(labels, fontsize=10)
+    ax.set_ylabel("Hard-task edge cases found (%)")
+    ax.set_ylim(0, 110)
+    ax.legend(frameon=False, fontsize=10, loc="upper center", bbox_to_anchor=(0.5, 1.14), ncol=2)
+    ax.spines[["top", "right"]].set_visible(False)
+    ax.yaxis.grid(True, color="#dddddd")
+    ax.set_axisbelow(True)
+    fig.tight_layout()
+    fig.savefig(out / "fig4.png", dpi=220)
+    plt.close(fig)
+
+
 if __name__ == "__main__":
     target = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else ".")
     target.mkdir(parents=True, exist_ok=True)
     fig_truncation(target)
     fig_pipeline(target)
     fig_costquality(target)
+    fig_scorer(target)
     print("wrote", target / "fig1.png", "and", target / "fig3.png")
