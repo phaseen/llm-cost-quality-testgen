@@ -1,0 +1,142 @@
+{
+  "blind_id": "H08",
+  "brd": "hard_checkout",
+  "truncated": true,
+  "total_cases_in_output": 47,
+  "areas": {
+    "1": {
+      "covered": true,
+      "evidence": "TC-CART-01"
+    },
+    "2": {
+      "covered": true,
+      "evidence": "TC-CART-02..08"
+    },
+    "3": {
+      "covered": true,
+      "evidence": "TC-CART-09"
+    },
+    "4": {
+      "covered": true,
+      "evidence": "TC-CART-10/11"
+    },
+    "5": {
+      "covered": true,
+      "evidence": "TC-ADDR-01"
+    },
+    "6": {
+      "covered": true,
+      "evidence": "TC-ADDR-02/03/04/05"
+    },
+    "7": {
+      "covered": true,
+      "evidence": "TC-ADDR-06/07/08"
+    },
+    "8": {
+      "covered": true,
+      "evidence": "TC-SHIP-01..05"
+    },
+    "9": {
+      "covered": true,
+      "evidence": "TC-PROMO-01/02"
+    },
+    "10": {
+      "covered": true,
+      "evidence": "TC-PROMO-03/04/05"
+    },
+    "11": {
+      "covered": true,
+      "evidence": "TC-PROMO-07"
+    },
+    "12": {
+      "covered": true,
+      "evidence": "TC-PAY-01..04"
+    },
+    "13": {
+      "covered": false,
+      "evidence": ""
+    },
+    "14": {
+      "covered": false,
+      "evidence": ""
+    },
+    "15": {
+      "covered": true,
+      "evidence": "TC-SHIP-02/03, TC-PROMO-11 total formula"
+    },
+    "16": {
+      "covered": false,
+      "evidence": ""
+    }
+  },
+  "mapped_cases": 42,
+  "correct_cases": 42,
+  "incorrect_cases": [],
+  "unmapped_case_ids": [
+    "TC-ADDR-10",
+    "TC-PROMO-06",
+    "TC-PROMO-09",
+    "TC-PROMO-10",
+    "TC-PROMO-13"
+  ],
+  "edges": {
+    "TC-H3": {
+      "found": true,
+      "evidence": "TC-CART-06/07 qty 11/0"
+    },
+    "TC-H5": {
+      "found": true,
+      "evidence": "TC-CART-10/11"
+    },
+    "TC-H9": {
+      "found": true,
+      "evidence": "TC-ADDR-06"
+    },
+    "TC-H14": {
+      "found": true,
+      "evidence": "TC-PROMO-04"
+    },
+    "TC-H15": {
+      "found": true,
+      "evidence": "TC-PROMO-05"
+    },
+    "TC-H16": {
+      "found": true,
+      "evidence": "TC-PROMO-07"
+    },
+    "TC-H17": {
+      "found": true,
+      "evidence": "TC-PAY-02 Luhn, TC-PAY-03 length"
+    },
+    "TC-H18": {
+      "found": false,
+      "evidence": ""
+    },
+    "TC-H22": {
+      "found": false,
+      "evidence": ""
+    },
+    "TC-H23": {
+      "found": false,
+      "evidence": ""
+    },
+    "TC-H24": {
+      "found": false,
+      "evidence": ""
+    },
+    "TC-H25": {
+      "found": false,
+      "evidence": ""
+    },
+    "TC-H26": {
+      "found": false,
+      "evidence": ""
+    }
+  },
+  "candidate_gold_additions": [
+    "Changing country re-validates postal code (TC-ADDR-08)",
+    "Switching shipping methods replaces rather than accumulates the fee (TC-SHIP-05)",
+    "Invalid promo while a valid promo is active keeps the valid discount (TC-PROMO-08)"
+  ],
+  "notes": "Output cut off at TC-PAY-06 (steps empty); scored 47 complete cases. No gateway approve/decline, masking, double-click or timeout cases before truncation."
+}

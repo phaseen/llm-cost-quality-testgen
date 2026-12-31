@@ -1,0 +1,185 @@
+**UI Test Cases – Contact / Feedback Form**
+
+| ID | Title |
+|----|-------|
+| TC001 | Successful submission with all valid inputs |
+| TC002 | “Send” button remains disabled until all required fields are filled |
+| TC003 | Inline error when **Name** field is left empty |
+| TC004 | Inline error when **Email** field is left empty |
+| TC005 | Inline error when **Email** format is invalid |
+| TC006 | Inline error when **Subject** is not selected |
+| TC007 | Inline error when **Message** field is left empty |
+| TC008 | Inline error when **Message** exceeds 1000 characters |
+| TC009 | Live character counter updates correctly while typing |
+| TC010 | Message exactly 1000 characters is accepted |
+| TC011 | Form is cleared after successful submission |
+| TC012 | Submission is blocked while a previous request is still in progress |
+| TC013 | Page is served over HTTPS (secure connection) |
+| TC014 | Whitespace‑only input is treated as empty for required fields |
+| TC015 | Rapid double‑click on “Send” does not cause duplicate submissions |
+
+---
+
+### Detailed Test Cases
+
+#### TC001 – Successful submission with all valid inputs
+- **Preconditions:** User is on the Contact page, form is visible.
+- **Steps:**
+  1. Enter a valid name (e.g., “Alice Johnson”) in the **Name** field.  
+  2. Enter a valid email (e.g., “alice@example.com”) in the **Email** field.  
+  3. Select “Support” from the **Subject** dropdown.  
+  4. Type a short message (e.g., “I need help with my account.”) in the **Message** textarea.  
+  5. Verify the **Send** button becomes enabled.  
+  6. Click the **Send** button.
+- **Expected Result:**  
+  - A success confirmation message appears (e.g., “Your message has been sent.”).  
+  - All form fields are cleared.  
+  - No inline error messages are displayed.
+
+---
+
+#### TC002 – “Send” button remains disabled until all required fields are filled
+- **Preconditions:** User is on the Contact page.
+- **Steps:**
+  1. Verify the **Send** button is initially disabled.  
+  2. Fill **Name** only; verify button stays disabled.  
+  3. Fill **Email** only; verify button stays disabled.  
+  4. Select a **Subject** only; verify button stays disabled.  
+  5. Enter a **Message** only; verify button stays disabled.  
+  6. Fill **all** required fields with valid data.
+- **Expected Result:** The **Send** button becomes enabled **only** after every required field contains a valid value.
+
+---
+
+#### TC003 – Inline error when **Name** field is left empty
+- **Preconditions:** User is on the Contact page.
+- **Steps:**
+  1. Fill **Email**, **Subject**, and **Message** with valid data.  
+  2. Leave **Name** empty.  
+  3. Click **Send**.
+- **Expected Result:** An inline error appears next to the **Name** field (e.g., “Name is required”). The form is not submitted.
+
+---
+
+#### TC004 – Inline error when **Email** field is left empty
+- **Preconditions:** Same as TC003.
+- **Steps:**
+  1. Fill **Name**, **Subject**, and **Message** with valid data.  
+  2. Leave **Email** empty.  
+  3. Click **Send**.
+- **Expected Result:** Inline error next to **Email** (“Email is required”). No submission occurs.
+
+---
+
+#### TC005 – Inline error when **Email** format is invalid
+- **Preconditions:** Same as TC003.
+- **Steps:**
+  1. Fill **Name** with a valid name.  
+  2. Enter an invalid email such as “alice[at]example” in **Email**.  
+  3. Select a **Subject** and enter a valid **Message**.  
+  4. Click **Send**.
+- **Expected Result:** Inline error next to **Email** (“Please enter a valid email address”). Form is not submitted.
+
+---
+
+#### TC006 – Inline error when **Subject** is not selected
+- **Preconditions:** Same as TC003.
+- **Steps:**
+  1. Fill **Name**, **Email**, and **Message** with valid data.  
+  2. Leave the **Subject** dropdown on its default placeholder (e.g., “Select…”).  
+  3. Click **Send**.
+- **Expected Result:** Inline error next to **Subject** (“Subject is required”). No submission.
+
+---
+
+#### TC007 – Inline error when **Message** field is left empty
+- **Preconditions:** Same as TC003.
+- **Steps:**
+  1. Fill **Name**, **Email**, and **Subject** with valid data.  
+  2. Leave **Message** empty.  
+  3. Click **Send**.
+- **Expected Result:** Inline error next to **Message** (“Message is required”). Form is not submitted.
+
+---
+
+#### TC008 – Inline error when **Message** exceeds 1000 characters
+- **Preconditions:** Same as TC003.
+- **Steps:**
+  1. Fill **Name**, **Email**, and **Subject** with valid data.  
+  2. Paste or type a string of 1001 characters into **Message**.  
+  3. Observe the live counter (should show “‑1” or “0 characters remaining”).  
+  4. Click **Send**.
+- **Expected Result:** Inline error next to **Message** (“Message cannot exceed 1000 characters”). Form is not submitted.
+
+---
+
+#### TC009 – Live character counter updates correctly while typing
+- **Preconditions:** User is on the Contact page.
+- **Steps:**
+  1. Locate the character counter (e.g., “1000 characters remaining”).  
+  2. Type the word “Hello” (5 characters).  
+  3. Verify the counter now shows “995 characters remaining”.  
+  4. Delete 2 characters.  
+  5. Verify the counter shows “997 characters remaining”.  
+  6. Continue typing until the counter reaches “0”.
+- **Expected Result:** Counter decrements/increments accurately with each keystroke and never goes below 0.
+
+---
+
+#### TC010 – Message exactly 1000 characters is accepted
+- **Preconditions:** Same as TC003.
+- **Steps:**
+  1. Fill **Name**, **Email**, and **Subject** with valid data.  
+  2. Enter exactly 1000 characters into **Message** (use a generator or copy‑paste).  
+  3. Verify the live counter shows “0 characters remaining”.  
+  4. Click **Send**.
+- **Expected Result:** Form submits successfully, showing the success confirmation. No inline error for length.
+
+---
+
+#### TC011 – Form is cleared after successful submission
+- **Preconditions:** Successful submission performed (see TC001).
+- **Steps:**
+  1. After the success message appears, inspect each form field.
+- **Expected Result:** All fields (Name, Email, Subject, Message) are empty and the **Subject** dropdown returns to its placeholder state.
+
+---
+
+#### TC012 – Submission is blocked while a previous request is still in progress
+- **Preconditions:** Network throttling tool available to simulate delay.
+- **Steps:**
+  1. Fill the form with valid data.  
+  2. Click **Send**.  
+  3. Immediately (within 1 second) attempt to click **Send** again or press **Enter**.  
+  4. Observe UI state while the request is pending.
+- **Expected Result:** The **Send** button becomes disabled (or a spinner appears) after the first click; subsequent clicks have no effect. Only one request is sent.
+
+---
+
+#### TC013 – Page is served over HTTPS (secure connection)
+- **Preconditions:** User accesses the public website.
+- **Steps:**
+  1. Navigate to the Contact page URL.  
+  2. Inspect the browser address bar for the lock icon and “https://” scheme.  
+  3. Optionally view the certificate details.
+- **Expected Result:** The page loads over HTTPS with a valid certificate; no mixed‑content warnings appear.
+
+---
+
+#### TC014 – Whitespace‑only input is treated as empty for required fields
+- **Preconditions:** Same as TC003.
+- **Steps:**
+  1. In **Name**, enter a single space character.  
+  2. Fill **Email**, **Subject**, and **Message** with valid data.  
+  3. Click **Send**.  
+  4. Repeat for **Email** (e.g., “   @   ”) and **Message** (spaces only).
+- **Expected Result:** Each whitespace‑only field triggers its respective “required” inline error. The form is not submitted.
+
+---
+
+#### TC015 – Rapid double‑click on “Send” does not cause duplicate submissions
+- **Preconditions:** Form filled with valid data.
+- **Steps:**
+  1. Using a mouse or automation tool, double‑click the **Send** button quickly (within 200 ms).  
+  2. Observe network traffic (or mock endpoint) and UI response.
+- **Expected Result:** Only **one** submission request is sent; the UI shows a single success message and the button remains disabled after the first click. No duplicate messages are displayed.

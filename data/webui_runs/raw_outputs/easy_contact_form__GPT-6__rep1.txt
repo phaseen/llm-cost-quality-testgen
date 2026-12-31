@@ -1,0 +1,132 @@
+UI Test Cases -- BRD 1: Contact / Feedback Form
+
+TC-CF-001: Verify contact form loads over HTTPS
+Preconditions
+- The contact form is publicly accessible.
+- The visitor is not logged in.
+Steps
+1. Open the contact form URL in a browser.
+2. Verify the URL uses HTTPS.
+3. Inspect the form fields and the Send button.
+Expected Result
+- The page loads successfully over HTTPS without browser security warnings.
+- Name, Email, Subject, Message, and Send controls are displayed.
+- No login is required.
+
+TC-CF-002: Submit the form with valid data
+Preconditions
+- The contact form is open.
+Steps
+1. Enter John Smith in Name.
+2. Enter john.smith@example.com in Email.
+3. Select General from Subject.
+4. Enter I have a question about your services. in Message.
+5. Click Send.
+Expected Result
+- The form is submitted successfully.
+- A success confirmation is displayed.
+- All form fields are cleared.
+- No validation errors are displayed.
+
+TC-CF-003: Verify each required field is mandatory
+Steps: Leave all fields empty; click Send; inspect each field.
+Expected: Submission blocked; inline errors next to Name, Email, Subject, Message; no request submitted.
+
+TC-CF-004: Submit with Name missing
+Expected: Submission blocked; inline required-field error next to Name; other valid values intact; no request submitted.
+
+TC-CF-005: Submit with Email missing
+Expected: Submission blocked; inline required-field error next to Email; no request submitted.
+
+TC-CF-006: Submit without selecting Subject
+Expected: Submission blocked; inline required-field error next to Subject; no request submitted.
+
+TC-CF-007: Submit with Message missing
+Expected: Submission blocked; inline required-field error next to Message; no request submitted.
+
+TC-CF-008: Verify invalid email formats are rejected (john.smith)
+Expected: Submission blocked; inline invalid-email error; no request submitted.
+
+TC-CF-009: Verify email without domain is rejected (john@)
+Expected: Submission blocked; inline invalid-email error; no request submitted.
+
+TC-CF-010: Verify email without local part is rejected (@example.com)
+Expected: Submission blocked; inline invalid-email error; no request submitted.
+
+TC-CF-011: Accept a valid email with a subdomain (john@mail.example.com)
+Expected: Email accepted; form submitted; success confirmation; form clears.
+
+TC-CF-012: Accept a valid email containing a plus sign (john+feedback@example.com)
+Expected: Email accepted; form submitted; success confirmation; form clears.
+
+TC-CF-013: Verify the initial character counter
+Expected: Counter displays 1000 remaining characters.
+
+TC-CF-014: Verify the character counter updates while typing
+Steps: Enter Hello (995 remaining); append " World" (989 remaining).
+Expected: Counter updates accurately.
+
+TC-CF-015: Submit a message containing exactly 1000 characters
+Expected: Counter shows 0 remaining; message accepted (max 1000); form submitted; success; form clears.
+
+TC-CF-016: Prevent entering more than 1000 characters
+Steps: Attempt to enter 1001 characters.
+Expected: Message cannot exceed 1000 or over-length rejected with inline error; invalid message cannot be submitted.
+
+TC-CF-017: Verify the counter after deleting characters
+Steps: Enter 100 chars (900 remaining); delete 25 (925 remaining).
+Expected: Counter reflects current length accurately.
+
+TC-CF-018: Verify validation when multiple fields are invalid
+Steps: Name empty, Email invalid-email, Subject unselected, Message empty; click Send.
+Expected: Submission blocked; inline errors identify every invalid field; feedback associated with correct fields; no request submitted.
+
+TC-CF-019: Verify invalid submission does not clear entered values
+Expected: Submission blocked due to invalid email; Name, Subject, Message retain values; no request submitted.
+
+TC-CF-020: Correct validation errors and resubmit
+Expected: First submission blocked (email error); corrected email accepted; second submission succeeds; success; form clears.
+
+TC-CF-021: Verify each allowed Subject option
+Expected: Dropdown offers General, Support, Sales; each selectable; selected option displayed; no unsupported option in normal UI.
+
+TC-CF-022: Prevent duplicate submission while processing
+Steps: Click Send once; while processing, attempt Send again.
+Expected: Send disabled or subsequent attempts blocked while processing; only one submission initiated; no duplicate requests.
+
+TC-CF-023: Verify the form after successful submission
+Expected: Success confirmation; Name/Email/Subject/Message cleared; counter resets to 1000; form ready for another submission.
+
+TC-CF-024: Submit a second message after a successful submission
+Expected: Second message submits successfully; success confirmation; form clears; not prevented by first completed submission.
+
+TC-CF-025: Verify Name accepts a single character (J)
+Expected: Single-char Name accepted (no minimum specified); form submitted; success; form clears.
+
+TC-CF-026: Verify Name with leading and trailing spaces
+Expected: UI handles leading/trailing spaces consistently; Name not treated as missing if trimmed; if accepted, submission succeeds; whitespace-normalization behavior documented (not specified in BRD).
+
+TC-CF-027: Verify whitespace-only required fields
+Expected: Whitespace-only Name/Message rejected as empty if UI trims; clear inline errors; no request submitted; trimming behavior confirmed with product owner (not defined in BRD).
+
+TC-CF-028: Verify counter behavior for multiline messages
+Expected: Counter updates consistently; newline handling causes no incorrect/negative counts; line-break treatment matches app's counting convention.
+
+TC-CF-029: Verify the message counter after clearing the text area
+Steps: Enter 250 chars (750 remaining); delete all.
+Expected: Counter returns to 1000; Message empty; field still subject to required-field validation.
+
+TC-CF-030: Verify Send is blocked when the message exceeds the limit through paste
+Steps: Paste 1001-char string into Message; attempt to submit.
+Expected: UI prevents exceeding 1000 or shows inline error; invalid message not submitted; counter consistent with accepted text.
+
+---
+PROVENANCE (not part of model output):
+Model label shown by UI: GPT-6
+Platform: ChatGPT web UI (chatgpt.com), free tier, Haseena P account
+BRD: easy_contact_form (BRD 1)
+Repetition: 1
+Observed wall-clock latency: ~30 seconds (external, human-timed)
+Tokens: NOT AVAILABLE (web UI does not report; model self-report declined, correctly)
+Prompt: identical fixed wrapper + BRD 1 body (same input as all other models)
+Captured: 2026-10-18

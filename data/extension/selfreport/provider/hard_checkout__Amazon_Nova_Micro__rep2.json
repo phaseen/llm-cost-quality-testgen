@@ -1,0 +1,33 @@
+{
+ "ResponseMetadata": {
+  "RequestId": "b33ff621-ea56-44bc-95dd-88f413179c68",
+  "HTTPStatusCode": 200,
+  "HTTPHeaders": {
+   "date": "Thu, 31 Dec 2026 02:57:10 GMT",
+   "content-type": "application/json",
+   "content-length": "4794",
+   "connection": "keep-alive",
+   "x-amzn-requestid": "b33ff621-ea56-44bc-95dd-88f413179c68"
+  },
+  "RetryAttempts": 0
+ },
+ "output": {
+  "message": {
+   "role": "assistant",
+   "content": [
+    {
+     "text": "### UI Test Cases for Shopping-Cart Checkout with Payment\n\n#### Test Case 1: Successful Checkout with Valid Payment\n- **ID**: TC001\n- **Title**: Checkout with valid payment details\n- **Preconditions**:\n  - A signed-in customer with items in the cart.\n- **Steps**:\n  1. Navigate to the cart review step.\n  2. Verify item details and subtotal.\n  3. Proceed to the shipping address step.\n  4. Enter a valid shipping address.\n  5. Proceed to the shipping method step.\n  6. Select a shipping method.\n  7. Proceed to the promo code step.\n  8. Enter a valid promo code (if applicable).\n  9. Proceed to the payment step.\n  10. Enter valid payment details.\n  11. Click \"Place order\".\n- **Expected Result**:\n  - The confirmation page is displayed with the correct order number and final total.\n\n#### Test Case 2: Checkout with Invalid Payment Details\n- **ID**: TC002\n- **Title**: Checkout with invalid payment details\n- **Preconditions**:\n  - A signed-in customer with items in the cart.\n- **Steps**:\n  1. Navigate to the cart review step.\n  2. Verify item details and subtotal.\n  3. Proceed to the shipping address step.\n  4. Enter a valid shipping address.\n  5. Proceed to the shipping method step.\n  6. Select a shipping method.\n  7. Proceed to the promo code step.\n  8. Enter a valid promo code (if applicable).\n  9. Proceed to the payment step.\n  10. Enter invalid payment details (e.g., incorrect card number, expired date, incorrect CVV).\n  11. Click \"Place order\".\n- **Expected Result**:\n  - An error message is displayed without creating an order or clearing the cart.\n\n#### Test Case 3: Empty Cart Checkout\n- **ID**: TC003\n- **Title**: Checkout with empty cart\n- **Preconditions**:\n  - A signed-in customer with an empty cart.\n- **Steps**:\n  1. Navigate to the cart review step.\n- **Expected Result**:\n  - An error message is displayed preventing checkout.\n\n#### Test Case 4: Invalid Promo Code\n- **ID**: TC004\n- **Title**: Apply invalid promo code\n- **Preconditions**:\n  - A signed-in customer with items in the cart.\n- **Steps**:\n  1. Navigate to the cart review step.\n  2. Verify item details and subtotal.\n  3. Proceed to the shipping address step.\n  4. Enter a valid shipping address.\n  5. Proceed to the shipping method step.\n  6. Select a shipping method.\n  7. Proceed to the promo code step.\n  8. Enter an invalid promo code.\n  9. Proceed to the payment step.\n  10. Enter valid payment details.\n  11. Click \"Place order\".\n- **Expected Result**:\n  - An error message is displayed without changing the total or creating an order.\n\n#### Test Case 5: Valid Promo Code\n- **ID**: TC005\n- **Title**: Apply valid promo code\n- **Preconditions**:\n  - A signed-in customer with items in the cart.\n- **Steps**:\n  1. Navigate to the cart review step.\n  2. Verify item details and subtotal.\n  3. Proceed to the shipping address step.\n  4. Enter a valid shipping address.\n  5. Proceed to the shipping method step.\n  6. Select a shipping method.\n  7. Proceed to the promo code step.\n  8. Enter a valid promo code.\n  9. Proceed to the payment step.\n  10. Enter valid payment details.\n  11. Click \"Place order\".\n- **Expected Result**:\n  - The total is updated with the discount applied, and the confirmation page displays the correct total.\n\n#### Test Case 6: Payment Validation\n- **ID**: TC006\n- **Title**: Payment field validation\n- **Preconditions**:\n  - A signed-in customer with items in the cart.\n- **Steps**:\n  1. Navigate to the cart review step.\n  2. Verify item details and subtotal.\n  3. Proceed to the shipping address step.\n  4. Enter a valid shipping address.\n  5. Proceed to the shipping method step.\n  6. Select a shipping method.\n  7. Proceed to the promo code step.\n  8. Enter a valid promo code (if applicable).\n  9. Proceed to the payment step.\n  10. Enter invalid payment details (e.g., incorrect card number, expired date, incorrect CVV).\n- **Expected Result**:\n  - Validation errors are displayed for each invalid field.\n\n#### Test Case 7: Session Timeout Mid-Checkout\n- **ID**: TC007\n- **Title**: Session timeout during checkout\n- **Preconditions**:\n  - A signed-in customer in the middle of the checkout process.\n- **Steps**:\n  1. Initiate checkout process.\n  2. Allow session to timeout.\n  3. Attempt to continue checkout.\n- **Expected Result**:\n  - The customer is redirected back to the cart with items intact.\n\n---\n\n### MEASUREMENT RECORD\nInput tokens: <number>\nOutput tokens: <number>\nLatency seconds: <number>\nCost USD: <number>"
+    }
+   ]
+  }
+ },
+ "stopReason": "end_turn",
+ "usage": {
+  "inputTokens": 874,
+  "outputTokens": 1154,
+  "totalTokens": 2028
+ },
+ "metrics": {
+  "latencyMs": 2638
+ }
+}

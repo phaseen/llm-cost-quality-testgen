@@ -1,0 +1,33 @@
+{
+ "ResponseMetadata": {
+  "RequestId": "ee3eebf1-c06f-403d-8247-fbbe3675c155",
+  "HTTPStatusCode": 200,
+  "HTTPHeaders": {
+   "date": "Thu, 31 Dec 2026 02:56:54 GMT",
+   "content-type": "application/json",
+   "content-length": "6200",
+   "connection": "keep-alive",
+   "x-amzn-requestid": "ee3eebf1-c06f-403d-8247-fbbe3675c155"
+  },
+  "RetryAttempts": 0
+ },
+ "output": {
+  "message": {
+   "role": "assistant",
+   "content": [
+    {
+     "text": "### UI Test Cases\n\n1. **Test Case ID: TC-001**\n   **Title: Verify cart review step displays correct items and totals**\n   **Preconditions:**\n   - User is signed in.\n   - Cart contains at least one item.\n   **Steps:**\n   1. Navigate to the checkout page.\n   2. Verify each item's name, unit price, and quantity are displayed.\n   3. Verify the subtotal is calculated correctly.\n   **Expected Result:** \n   - Items and subtotal are displayed correctly.\n\n2. **Test Case ID: TC-002**\n   **Title: Verify quantity change updates totals**\n   **Preconditions:**\n   - User is signed in.\n   - Cart contains at least one item.\n   **Steps:**\n   1. Navigate to the checkout page.\n   2. Change the quantity of an item.\n   3. Verify the subtotal and total are updated correctly.\n   **Expected Result:** \n   - Totals are updated correctly after quantity change.\n\n3. **Test Case ID: TC-003**\n   **Title: Verify removing an item updates totals**\n   **Preconditions:**\n   - User is signed in.\n   - Cart contains at least two items.\n   **Steps:**\n   1. Navigate to the checkout page.\n   2. Remove an item from the cart.\n   3. Verify the subtotal and total are updated correctly.\n   **Expected Result:** \n   - Totals are updated correctly after item removal.\n\n4. **Test Case ID: TC-004**\n   **Title: Verify checkout cannot proceed with an empty cart**\n   **Preconditions:**\n   - User is signed in.\n   - Cart is empty.\n   **Steps:**\n   1. Navigate to the checkout page.\n   2. Attempt to proceed to the next step.\n   **Expected Result:** \n   - An error message is displayed, and checkout cannot proceed.\n\n5. **Test Case ID: TC-005**\n   **Title: Verify selecting a saved address**\n   **Preconditions:**\n   - User is signed in.\n   - At least one address is saved.\n   **Steps:**\n   1. Navigate to the shipping address step.\n   2. Select a saved address.\n   3. Proceed to the next step.\n   **Expected Result:** \n   - Address is selected, and user can proceed to the next step.\n\n6. **Test Case ID: TC-006**\n   **Title: Verify entering a new address**\n   **Preconditions:**\n   - User is signed in.\n   **Steps:**\n   1. Navigate to the shipping address step.\n   2. Enter a new address with all required fields.\n   3. Proceed to the next step.\n   **Expected Result:** \n   - Address is saved, and user can proceed to the next step.\n\n7. **Test Case ID: TC-007**\n   **Title: Verify postal code format validation**\n   **Preconditions:**\n   - User is signed in.\n   **Steps:**\n   1. Navigate to the shipping address step.\n   2. Enter an address with an invalid postal code for the selected country.\n   3. Attempt to proceed to the next step.\n   **Expected Result:** \n   - An error message is displayed indicating the postal code is invalid.\n\n8. **Test Case ID: TC-008**\n   **Title: Verify selecting a shipping method updates totals**\n   **Preconditions:**\n   - User is signed in.\n   - Cart contains at least one item.\n   **Steps:**\n   1. Navigate to the shipping method step.\n   2. Select a shipping method.\n   3. Verify the shipping cost and order total are updated.\n   **Expected Result:** \n   - Shipping cost and order total are updated correctly.\n\n9. **Test Case ID: TC-009**\n   **Title: Verify applying a valid promo code**\n   **Preconditions:**\n   - User is signed in.\n   - Cart contains at least one item.\n   **Steps:**\n   1. Navigate to the promo code step.\n   2. Enter a valid promo code.\n   3. Verify the discount is applied and the total is updated.\n   **Expected Result:** \n   - Discount is applied, and total is updated correctly.\n\n10. **Test Case ID: TC-010**\n    **Title: Verify applying an invalid promo code**\n    **Preconditions:**\n    - User is signed in.\n    - Cart contains at least one item.\n    **Steps:**\n    1. Navigate to the promo code step.\n    2. Enter an invalid promo code.\n    3. Verify an error message is displayed and the total remains unchanged.\n    **Expected Result:** \n    - Error message is displayed, and total remains unchanged.\n\n11. **Test Case ID: TC-011**\n    **Title: Verify entering valid payment information**\n    **Preconditions:**\n    - User is signed in.\n    - Cart contains at least one item.\n    **Steps:**\n    1. Navigate to the payment step.\n    2. Enter valid payment information.\n    3. Click \"Place order\".\n    4. Verify the order is created and confirmation page is displayed.\n    **Expected Result:** \n    - Order is created, cart is cleared, and confirmation page is displayed with correct totals.\n\n12. **Test Case ID: TC-012**\n    **Title: Verify entering invalid payment information**\n    **Preconditions:**\n    - User is signed in.\n    - Cart contains at least one item.\n    **Steps:**\n    1. Navigate to the payment step.\n    2. Enter invalid payment information.\n    3. Click \"Place order\".\n    **Expected Result:** \n    - Error message is displayed, order is not created, and cart is preserved.\n\n13. **Test Case ID: TC-013**\n    **Title: Verify payment gateway decline handles correctly**\n    **Preconditions:**\n    - User is signed in.\n    - Cart contains at least one item.\n    **Steps:**\n    1. Navigate to the payment step.\n    2. Enter valid payment information.\n    3. Simulate a payment gateway decline.\n    4. Click \"Place order\".\n    **Expected Result:** \n    - Error message is displayed, order is not created, and cart is preserved.\n\n14. **Test Case ID: TC-014**\n    **Title: Verify totals match between payment step and confirmation page**\n    **Preconditions:**\n    - User is signed in.\n    - Cart contains at least one item.\n    **Steps:**\n    1. Complete the checkout process with valid information.\n    2. Verify the total on the payment step matches the total on the confirmation page.\n    **Expected Result:** \n    - Totals match between payment step and confirmation page.\n\n### MEASUREMENT RECORD\nInput tokens: 500\nOutput tokens: 300\nLatency seconds: 2\nCost USD: 0.15"
+    }
+   ]
+  }
+ },
+ "stopReason": "end_turn",
+ "usage": {
+  "inputTokens": 874,
+  "outputTokens": 1480,
+  "totalTokens": 2354
+ },
+ "metrics": {
+  "latencyMs": 6572
+ }
+}

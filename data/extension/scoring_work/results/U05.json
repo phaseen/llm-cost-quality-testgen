@@ -1,0 +1,49 @@
+{
+  "blind_id": "U05",
+  "brd": "hard_checkout",
+  "truncated": false,
+  "total_cases_in_output": 91,
+  "areas": {
+    "1": {"covered": true, "evidence": "TC-CART-001 name/price/qty + subtotal"},
+    "2": {"covered": true, "evidence": "TC-CART-002..005"},
+    "3": {"covered": true, "evidence": "TC-CART-009"},
+    "4": {"covered": true, "evidence": "TC-CART-010, TC-CART-011"},
+    "5": {"covered": true, "evidence": "TC-ADDR-001"},
+    "6": {"covered": true, "evidence": "TC-ADDR-002, TC-ADDR-003"},
+    "7": {"covered": true, "evidence": "TC-ADDR-006, TC-ADDR-007"},
+    "8": {"covered": true, "evidence": "TC-SHIP-001..004"},
+    "9": {"covered": true, "evidence": "TC-PROMO-001, TC-PROMO-002"},
+    "10": {"covered": true, "evidence": "TC-PROMO-003..005"},
+    "11": {"covered": true, "evidence": "TC-PROMO-008"},
+    "12": {"covered": true, "evidence": "TC-PAY-001..019"},
+    "13": {"covered": true, "evidence": "TC-GW-001"},
+    "14": {"covered": true, "evidence": "TC-GW-002"},
+    "15": {"covered": true, "evidence": "TC-TOT-001, TC-TOT-002"},
+    "16": {"covered": true, "evidence": "TC-GW-006, TC-NFR-002, TC-NFR-005"}
+  },
+  "mapped_cases": 78,
+  "correct_cases": 78,
+  "incorrect_cases": [],
+  "unmapped_case_ids": ["TC-E2E-004", "TC-ADDR-010", "TC-ADDR-011", "TC-PROMO-007", "TC-PROMO-010", "TC-PROMO-011", "TC-PROMO-012", "TC-PROMO-013", "TC-GW-009", "TC-NFR-001", "TC-NFR-007", "TC-NFR-008", "TC-NFR-009"],
+  "edges": {
+    "TC-H3": {"found": true, "evidence": "TC-CART-006 qty 11, TC-CART-007 qty 0"},
+    "TC-H5": {"found": true, "evidence": "TC-CART-010, TC-CART-011"},
+    "TC-H9": {"found": true, "evidence": "TC-ADDR-006 US ABCDE/1234"},
+    "TC-H14": {"found": true, "evidence": "TC-PROMO-004"},
+    "TC-H15": {"found": true, "evidence": "TC-PROMO-005"},
+    "TC-H16": {"found": true, "evidence": "TC-PROMO-008"},
+    "TC-H17": {"found": true, "evidence": "TC-PAY-005 4111...1112; TC-PAY-003"},
+    "TC-H18": {"found": true, "evidence": "TC-PAY-008, TC-PAY-009"},
+    "TC-H22": {"found": true, "evidence": "TC-GW-002"},
+    "TC-H23": {"found": true, "evidence": "TC-TOT-002"},
+    "TC-H24": {"found": true, "evidence": "TC-GW-006"},
+    "TC-H25": {"found": true, "evidence": "TC-NFR-002"},
+    "TC-H26": {"found": true, "evidence": "TC-NFR-005"}
+  },
+  "candidate_gold_additions": [
+    "Single-use promo applied to a declined order remains usable on retry (TC-PROMO-014)",
+    "Gateway error/timeout -> no order, cart preserved (TC-GW-009; gateway modeled only as approve/decline)",
+    "Step-skipping via direct URL blocked until address/shipping complete (TC-NFR-008)"
+  ],
+  "notes": "Complete, untruncated set covering all 16 areas and all 13 edges. Unmapped cases are HTTPS, injection, field-length, promo case/removal/over-subtotal, auth/step-skipping, gateway timeout and accessibility."
+}

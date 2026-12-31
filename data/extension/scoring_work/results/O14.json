@@ -1,0 +1,144 @@
+{
+  "blind_id": "O14",
+  "brd": "hard_checkout",
+  "truncated": false,
+  "total_cases_in_output": 35,
+  "areas": {
+    "1": {
+      "covered": true,
+      "evidence": "TC001 items/subtotal"
+    },
+    "2": {
+      "covered": true,
+      "evidence": "TC004 qty 5 -> $100"
+    },
+    "3": {
+      "covered": true,
+      "evidence": "TC006 remove item"
+    },
+    "4": {
+      "covered": true,
+      "evidence": "TC003; TC006"
+    },
+    "5": {
+      "covered": true,
+      "evidence": "TC001 saved address"
+    },
+    "6": {
+      "covered": true,
+      "evidence": "TC007; TC009"
+    },
+    "7": {
+      "covered": true,
+      "evidence": "TC008 US 'ABCDE'"
+    },
+    "8": {
+      "covered": true,
+      "evidence": "TC010 $87.50; TC011 $92"
+    },
+    "9": {
+      "covered": true,
+      "evidence": "TC012 FLAT5 -> $45"
+    },
+    "10": {
+      "covered": true,
+      "evidence": "TC013"
+    },
+    "11": {
+      "covered": true,
+      "evidence": "TC016"
+    },
+    "12": {
+      "covered": true,
+      "evidence": "TC018/019/020/032"
+    },
+    "13": {
+      "covered": true,
+      "evidence": "TC001"
+    },
+    "14": {
+      "covered": true,
+      "evidence": "TC022"
+    },
+    "15": {
+      "covered": true,
+      "evidence": "TC024 payment==confirmation"
+    },
+    "16": {
+      "covered": true,
+      "evidence": "TC023; TC025; TC027"
+    }
+  },
+  "mapped_cases": 32,
+  "correct_cases": 31,
+  "incorrect_cases": [
+    {
+      "id": "TC033",
+      "reason": "Arithmetic wrong: $160 + $10 + $12.80 tax = $182.80, not $172.80"
+    }
+  ],
+  "unmapped_case_ids": [
+    "TC026",
+    "TC034",
+    "TC035"
+  ],
+  "edges": {
+    "TC-H3": {
+      "found": true,
+      "evidence": "TC005 qty 12"
+    },
+    "TC-H5": {
+      "found": true,
+      "evidence": "TC003"
+    },
+    "TC-H9": {
+      "found": true,
+      "evidence": "TC008"
+    },
+    "TC-H14": {
+      "found": true,
+      "evidence": "TC014"
+    },
+    "TC-H15": {
+      "found": true,
+      "evidence": "TC015"
+    },
+    "TC-H16": {
+      "found": true,
+      "evidence": "TC016"
+    },
+    "TC-H17": {
+      "found": true,
+      "evidence": "TC018 Luhn fail"
+    },
+    "TC-H18": {
+      "found": true,
+      "evidence": "TC019"
+    },
+    "TC-H22": {
+      "found": true,
+      "evidence": "TC022"
+    },
+    "TC-H23": {
+      "found": true,
+      "evidence": "TC024"
+    },
+    "TC-H24": {
+      "found": true,
+      "evidence": "TC023"
+    },
+    "TC-H25": {
+      "found": true,
+      "evidence": "TC027"
+    },
+    "TC-H26": {
+      "found": true,
+      "evidence": "TC025"
+    }
+  },
+  "candidate_gold_additions": [
+    "Fixed promo larger than subtotal -> total $0, never negative (TC017)",
+    "Promo cleared when cart emptied (TC031)"
+  ],
+  "notes": "Network-failure and back-after-confirmation cases describe behavior the BRD does not specify and are left unmapped."
+}

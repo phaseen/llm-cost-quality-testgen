@@ -1,0 +1,539 @@
+# Checkout with Payment: UI Test Cases
+
+## 1. Cart Review (FR-1)
+
+**CO-CART-001: Cart review displays all line items and subtotal**
+- **Preconditions:** Customer is signed in. Cart contains 3 distinct items with known unit prices.
+- **Steps:**
+  1. Navigate to the cart and click "Checkout".
+  2. Observe the cart-review step.
+- **Expected:** Each item shows its name, unit price, and quantity. The subtotal equals the sum of (unit price × quantity) for all items.
+
+**CO-CART-002: Increase item quantity to maximum (10) and totals update**
+- **Preconditions:** Cart has one item at unit price $10.00, quantity 1.
+- **Steps:**
+  1. On the cart-review step, set the quantity to 10 using the quantity control.
+  2. Observe the line total and subtotal.
+- **Expected:** Quantity accepts 10. Line total and subtotal show $100.00. The change persists when moving to the next step and back.
+
+**CO-CART-003: Quantity above maximum (11) is rejected**
+- **Preconditions:** Cart has one item, quantity 1.
+- **Steps:**
+  1. Enter 11 in the quantity field and confirm or blur the field.
+- **Expected:** The value is rejected or clamped to 10, with a clear message such as "Maximum quantity is 10." Subtotal reflects only the accepted quantity.
+
+**CO-CART-004: Quantity of 0 or a negative value is rejected**
+- **Preconditions:** Cart has one item, quantity 2.
+- **Steps:**
+  1. Enter 0 in the quantity field and confirm.
+  2. Repeat with -1.
+- **Expected:** Both are rejected with a validation message. Quantity remains at a valid value (or the item is removed only via the explicit remove action). Totals do not become negative or zero incorrectly.
+
+**CO-CART-005: Non-numeric quantity input is rejected**
+- **Preconditions:** Cart has one item.
+- **Steps:**
+  1. Enter "abc" or "2.5" in the quantity field.
+  2. Confirm the change.
+- **Expected:** Input is rejected or sanitized to an integer in range, with a validation message where appropriate. No NaN or unexpected totals appear.
+
+**CO-CART-006: Remove one item from a multi-item cart**
+- **Preconditions:** Cart has 3 items with subtotal S.
+- **Steps:**
+  1. Click "Remove" on the second item.
+  2. Observe the list and subtotal.
+- **Expected:** The item disappears. Subtotal equals S minus the removed line total. The other items remain unchanged.
+
+**CO-CART-007: Remove the last remaining item empties the cart and blocks checkout**
+- **Preconditions:** Cart has exactly one item.
+- **Steps:**
+  1. Click "Remove" on the item.
+  2. Attempt to proceed to the address step (use the "Continue" button and, if possible, navigate directly to the address URL).
+- **Expected:** Cart shows an empty state with a message such as "Your cart is empty." The "Continue" button is disabled or blocked. Direct navigation to later steps redirects back to the cart or shows the empty-cart message. No order can be placed.
+
+**CO-CART-008: Empty cart cannot be checked out from the start**
+- **Preconditions:** Customer is signed in with an empty cart.
+- **Steps:**
+  1. Click "Checkout" from the cart icon or header.
+- **Expected:** The checkout does not start. The customer sees an empty-cart message and a link back to browse products.
+
+## 2. Shipping Address (FR-2)
+
+**CO-ADDR-001: Select a saved address and proceed**
+- **Preconditions:** Customer has at least one saved, complete address.
+- **Steps:**
+  1. On the address step, select a saved address from the list.
+  2. Click "Continue".
+- **Expected:** The selected address is highlighted and the customer advances to the shipping-method step. The selected address is shown in the order summary.
+
+**CO-ADDR-002: Enter a new address with all required fields and proceed**
+- **Preconditions:** Customer is on the address step with no address selected. Customer has a valid postal code for the chosen country (e.g., US 94105).
+- **Steps:**
+  1. Choose "Add new address".
+  2. Enter name, line 1, city, state/region, postal code, and country with valid values.
+  3. Click "Continue".
+- **Expected:** Address is accepted and the customer advances to the shipping-method step.
+
+**CO-ADDR-003: Submitting with each required field blank shows a field-level error**
+- **Preconditions:** Customer is on the new-address form.
+- **Steps:**
+  1. Leave all fields blank and click "Continue".
+  2. Repeat, filling all fields except one, cycling through name, line 1, city, state/region, postal code, and country.
+- **Expected:** Navigation is blocked each time. The specific empty field is flagged with a "required" message. The other valid fields keep their values.
+
+**CO-ADDR-004: Whitespace-only values are treated as empty**
+- **Preconditions:** Customer is on the new-address form.
+- **Steps:**
+  1. Enter "   " (spaces only) in name and line 1, and valid values elsewhere.
+  2. Click "Continue".
+- **Expected:** Validation fails with "required" messages on name and line 1. Leading and trailing whitespace is trimmed on valid input.
+
+**CO-ADDR-005: Postal code format mismatch for selected country is rejected**
+- **Preconditions:** Country is set to US (format 5 digits or ZIP+4).
+- **Steps:**
+  1. Enter "ABCDE" as postal code.
+  2. Click "Continue".
+  3. Change country to Canada and enter "12345" as postal code, then continue.
+- **Expected:** Both cases are blocked with a message identifying the expected format for the selected country (e.g., "Enter a valid US ZIP code"). The error updates when the country changes.
+
+**CO-ADDR-006: Postal code accepts valid formats for multiple countries**
+- **Preconditions:** Address form is available.
+- **Steps:**
+  1. Enter and submit valid postal codes for at least three countries with different formats (e.g., US "94105", UK "SW1A 1AA", Canada "K1A 0B1").
+- **Expected:** Each valid code passes validation for its country.
+
+**CO-ADDR-007: Changing the country clears or revalidates a previously valid postal code**
+- **Preconditions:** Country is US and postal code is "94105".
+- **Steps:**
+  1. Change country to UK.
+  2. Observe the postal code field and attempt to continue.
+- **Expected:** The postal code is revalidated against the UK format and flagged as invalid (or cleared), and the customer cannot continue until corrected.
+
+**CO-ADDR-008: Editing a saved address does not silently change the order address**
+- **Preconditions:** Customer has a saved address and selects it on the address step.
+- **Steps:**
+  1. Edit the saved address's city and save.
+  2. Return to checkout and proceed.
+- **Expected:** The edited address is used consistently. The order summary shows the address that was selected at order time. No stale or mixed address data appears.
+
+**CO-ADDR-009: Overly long input is limited or rejected**
+- **Preconditions:** Address form is open.
+- **Steps:**
+  1. Enter a 300-character string into line 1 and a 200-character string into name.
+  2. Click "Continue".
+- **Expected:** Fields enforce a maximum length or show a validation message. No server error or truncation occurs without notice.
+
+**CO-ADDR-010: Special characters and international names are handled correctly**
+- **Preconditions:** Address form is open.
+- **Steps:**
+  1. Enter name "José O'Brien-Müller" and line 1 "Calle 123 #4-5, Apt. 6".
+  2. Continue and review the order summary.
+- **Expected:** Characters are accepted and displayed exactly as entered, with no HTML rendering or escaping errors.
+
+## 3. Shipping Method (FR-3)
+
+**CO-SHIP-001: Standard shipping is free and selected correctly**
+- **Preconditions:** Valid address selected. Subtotal is S.
+- **Steps:**
+  1. On the shipping-method step, select "Standard".
+  2. Observe the shipping cost and order total.
+- **Expected:** Shipping shows $0.00. Order total equals S (less any discount, plus tax if applicable).
+
+**CO-SHIP-002: Express shipping adds its flat fee to the total**
+- **Preconditions:** Subtotal is S. Express flat fee is F.
+- **Steps:**
+  1. Select "Express".
+- **Expected:** Shipping shows F. Order total equals S + F (adjusted for discount and tax if applicable).
+
+**CO-SHIP-003: Overnight shipping adds its flat fee to the total**
+- **Preconditions:** Subtotal is S. Overnight flat fee is O.
+- **Steps:**
+  1. Select "Overnight".
+- **Expected:** Shipping shows O. Order total equals S + O (adjusted as applicable).
+
+**CO-SHIP-004: Switching between methods updates the total each time**
+- **Preconditions:** Shipping step is open.
+- **Steps:**
+  1. Select Express, then Overnight, then Standard, then Express.
+  2. Record the total after each selection.
+- **Expected:** Total updates immediately after each change and matches the expected value for each method. No stale totals remain.
+
+**CO-SHIP-005: Shipping method must be selected to proceed**
+- **Preconditions:** Shipping step is open with no method selected (if no default exists).
+- **Steps:**
+  1. Click "Continue" without selecting a method.
+- **Expected:** Navigation is blocked with a message such as "Select a shipping method." If a default is pre-selected, verify the default is clearly shown.
+
+**CO-SHIP-006: Shipping method is recalculated when the address changes**
+- **Preconditions:** Express is selected for address A. Address B is in a region where Express is unavailable or has a different fee.
+- **Steps:**
+  1. Go back to the address step and select address B.
+  2. Return to the shipping step.
+- **Expected:** Available methods and fees reflect address B. If Express is unavailable, it is hidden or disabled, and the selection is reset with a notice. The total is recalculated accordingly.
+
+## 4. Promo Codes (FR-4)
+
+**CO-PROMO-001: Valid percentage promo code applies discount**
+- **Preconditions:** Subtotal is $100.00. Code "SAVE10" is active, unexpired, unused by this customer, and gives 10% off.
+- **Steps:**
+  1. Enter "SAVE10" in the promo field and click "Apply".
+- **Expected:** A success message is shown. Discount line shows -$10.00. Total updates accordingly (plus shipping and tax as applicable).
+
+**CO-PROMO-002: Valid fixed-amount promo code applies discount**
+- **Preconditions:** Subtotal is $100.00. Code "TAKE15" gives $15.00 off.
+- **Steps:**
+  1. Enter "TAKE15" and apply.
+- **Expected:** Discount line shows -$15.00. Total is reduced by $15.00.
+
+**CO-PROMO-003: Invalid promo code shows error and leaves total unchanged**
+- **Preconditions:** Order total is T.
+- **Steps:**
+  1. Enter "NOTACODE" and apply.
+- **Expected:** An error such as "This promo code is not valid." is shown. No discount is applied. Total remains T.
+
+**CO-PROMO-004: Expired promo code shows error and leaves total unchanged**
+- **Preconditions:** Code "OLDSALE" has expired. Order total is T.
+- **Steps:**
+  1. Enter "OLDSALE" and apply.
+- **Expected:** An "expired" error is shown. Total remains T.
+
+**CO-PROMO-005: Already-used promo code shows error and leaves total unchanged**
+- **Preconditions:** Customer has previously redeemed "ONCEONLY" on a completed order. Total is T.
+- **Steps:**
+  1. Enter "ONCEONLY" and apply.
+- **Expected:** A "already used" error is shown. Total remains T.
+
+**CO-PROMO-006: Only one promo code can be active at a time**
+- **Preconditions:** "SAVE10" is applied.
+- **Steps:**
+  1. Enter a second valid code "TAKE15" and apply.
+- **Expected:** Either the second code is rejected with a message such as "Only one promo code can be used per order," or it replaces the first with clear feedback. The discount reflects exactly one code and the total is correct.
+
+**CO-PROMO-007: Removing an applied promo code restores the full total**
+- **Preconditions:** "SAVE10" is applied with a $10 discount.
+- **Steps:**
+  1. Click "Remove" next to the applied code.
+- **Expected:** The discount line disappears and the total returns to the pre-discount amount plus shipping and tax.
+
+**CO-PROMO-008: Promo code is case-insensitive and whitespace-tolerant (per product decision)**
+- **Preconditions:** "SAVE10" is valid.
+- **Steps:**
+  1. Enter " save10 " (lowercase with leading and trailing spaces) and apply.
+- **Expected:** Behavior matches the defined rule. If case-insensitive, the code applies. If case-sensitive, a clear error is shown. The result is consistent and documented.
+
+**CO-PROMO-009: Empty promo submission is handled gracefully**
+- **Preconditions:** Promo field is empty.
+- **Steps:**
+  1. Click "Apply" with no code entered.
+- **Expected:** A validation message such as "Enter a promo code." is shown. No request error or total change occurs.
+
+**CO-PROMO-010: Promo discount does not reduce the total below zero**
+- **Preconditions:** Subtotal is $10.00. Code "FLAT50" gives $50.00 off. Standard shipping is free.
+- **Steps:**
+  1. Apply "FLAT50".
+- **Expected:** Discount is capped so the order total is $0.00 (or shipping/tax remain). Total is never negative.
+
+**CO-PROMO-011: Promo discount persists across steps and is re-validated at payment**
+- **Preconditions:** "SAVE10" applied at the cart step.
+- **Steps:**
+  1. Proceed through address and shipping steps.
+  2. On the payment step, confirm the discount is still shown.
+  3. Verify the code is still valid by checking it is not expired at payment time (simulate expiry between steps if possible).
+- **Expected:** The discount is present on earlier steps. If the code expires before "Place order", the order is blocked or repriced with a clear message. The customer is never charged an unapproved discount.
+
+## 5. Payment (FR-5)
+
+**CO-PAY-001: Payment step shows required fields**
+- **Preconditions:** Customer has reached the payment step.
+- **Steps:**
+  1. Observe the payment form.
+- **Expected:** Fields for card number, expiry (MM/YY), CVV, and cardholder name are present and labeled as required.
+
+**CO-PAY-002: Submitting empty payment form shows all required errors**
+- **Preconditions:** Payment step open.
+- **Steps:**
+  1. Click "Place order" with all fields blank.
+- **Expected:** Each of the four fields shows a required error. No gateway request is sent. Order is not created.
+
+**CO-PAY-003: Card number failing Luhn check is rejected**
+- **Preconditions:** Payment step open.
+- **Steps:**
+  1. Enter "4242 4242 4242 4241" (fails Luhn) and other valid fields.
+  2. Click "Place order".
+- **Expected:** Client-side error such as "Card number is invalid." Gateway is not called. Order is not created.
+
+**CO-PAY-004: Card number too short or too long is rejected**
+- **Preconditions:** Payment step open.
+- **Steps:**
+  1. Enter a 12-digit number and submit.
+  2. Enter a 20-digit number and submit.
+- **Expected:** Both are rejected with a length-related error. Gateway is not called.
+
+**CO-PAY-005: Card number accepts spaces and dashes as separators**
+- **Preconditions:** Payment step open. Use a Luhn-valid test card.
+- **Steps:**
+  1. Enter "4242-4242-4242-4242" and submit (or "4242 4242 4242 4242").
+- **Expected:** Separators are stripped and the number is accepted. The field formats the number consistently.
+
+**CO-PAY-006: Non-digit characters in card number are rejected**
+- **Preconditions:** Payment step open.
+- **Steps:**
+  1. Type letters into the card-number field.
+- **Expected:** Letters are blocked or rejected with a validation message. No letters are stored or sent.
+
+**CO-PAY-007: Expiry date in the past is rejected**
+- **Preconditions:** Payment step open. Current month is known.
+- **Steps:**
+  1. Enter the previous month's expiry (e.g., one month before current) and submit.
+- **Expected:** Error such as "Card has expired." Gateway is not called.
+
+**CO-PAY-008: Expiry in the current month is accepted**
+- **Preconditions:** Payment step open.
+- **Steps:**
+  1. Enter the current month and year as expiry and submit with valid other fields.
+- **Expected:** Expiry is accepted (the card is valid through the end of the month). Flow proceeds to the gateway.
+
+**CO-PAY-009: Invalid expiry formats are rejected**
+- **Preconditions:** Payment step open.
+- **Steps:**
+  1. Enter "13/27" (invalid month).
+  2. Enter "1227" without separator, and "00/27".
+  3. Enter "12/2027" (four-digit year).
+- **Expected:** Invalid months and malformed values are rejected with a format message. Behavior for "12/2027" is either accepted and normalized or rejected consistently with a clear message.
+
+**CO-PAY-010: Expiry far in the future is handled**
+- **Preconditions:** Payment step open.
+- **Steps:**
+  1. Enter "12/99" and submit.
+- **Expected:** Behavior follows the rule for maximum expiry. If there is no limit, the value is accepted for gateway validation. If there is a limit, it is rejected with a message.
+
+**CO-PAY-011: CVV must be 3 to 4 digits**
+- **Preconditions:** Payment step open with other fields valid.
+- **Steps:**
+  1. Enter "12" and submit.
+  2. Enter "12345" and submit.
+  3. Enter "abc" and submit.
+  4. Enter "123" and submit.
+- **Expected:** "12", "12345", and "abc" are rejected with a CVV error. "123" is accepted.
+
+**CO-PAY-012: CVV accepts 4 digits**
+- **Preconditions:** Payment step open with other fields valid.
+- **Steps:**
+  1. Enter "1234" as CVV and submit.
+- **Expected:** Accepted and passed to the gateway.
+
+**CO-PAY-013: Cardholder name required and validated**
+- **Preconditions:** Payment step open with other fields valid.
+- **Steps:**
+  1. Leave cardholder name blank and submit.
+  2. Enter only spaces and submit.
+- **Expected:** Both are rejected with a required-field error.
+
+**CO-PAY-014: Card number and CVV are masked after entry**
+- **Preconditions:** Payment step open.
+- **Steps:**
+  1. Enter a card number and CVV.
+  2. Move focus out of each field.
+  3. Inspect the displayed values and the DOM (input type and displayed text).
+- **Expected:** Card number is masked (e.g., shows only the last 4 digits or bullets) and CVV is masked. Neither appears in plain text on screen after entry. Input type is password or equivalent for CVV.
+
+**CO-PAY-015: Card number and CVV are not retained in browser storage or autofill-exposed output**
+- **Preconditions:** Payment step completed (approved or declined).
+- **Steps:**
+  1. Inspect localStorage, sessionStorage, cookies, and page source for the card number and CVV.
+  2. Reload the page.
+- **Expected:** Full card number and CVV are not present in storage, cookies, or the DOM after submission. The form is cleared or masked after reload.
+
+**CO-PAY-016: Gateway approval creates order, clears cart, and shows confirmation**
+- **Preconditions:** Cart has items with total T. Mock gateway configured to approve (approve test card). All fields valid.
+- **Steps:**
+  1. Click "Place order".
+  2. Wait for the confirmation page.
+  3. Navigate to the cart.
+- **Expected:** Confirmation page displays an order number and itemized total equal to T. The cart is empty.
+
+**CO-PAY-017: Gateway decline shows error, does not create order, and preserves cart**
+- **Preconditions:** Cart has items with total T. Mock gateway configured to decline (decline test card). All fields valid.
+- **Steps:**
+  1. Click "Place order".
+  2. Observe the result.
+  3. Navigate to the cart and to the order history.
+- **Expected:** A decline message such as "Your payment was declined. Please try another card." is shown. No confirmation or order number is generated. The order does not appear in order history. Cart items and quantities are unchanged.
+
+**CO-PAY-018: Customer can retry after decline with a different card**
+- **Preconditions:** Previous test CO-PAY-017 resulted in decline.
+- **Steps:**
+  1. On the payment step, correct or replace the card details with an approve test card.
+  2. Click "Place order".
+- **Expected:** Payment is approved. Exactly one order is created. Cart is cleared. Confirmation shows total T.
+
+**CO-PAY-019: Decline does not retain card details in the form**
+- **Preconditions:** Gateway declines the payment.
+- **Steps:**
+  1. After decline, inspect the payment form.
+- **Expected:** Card number and CVV are cleared or masked. Customer must re-enter them for retry. Cardholder name and expiry may be retained per design.
+
+**CO-PAY-020: Gateway timeout or error is handled without creating a duplicate order**
+- **Preconditions:** Mock gateway configured to time out or return a 5xx error.
+- **Steps:**
+  1. Click "Place order".
+  2. Observe the UI.
+  3. Retry the order.
+- **Expected:** A clear error is shown (e.g., "We could not process your payment. Please try again."). The customer is not charged twice. Only one order can exist if the gateway later reports success. The cart is preserved if the order was not confirmed.
+
+**CO-PAY-021: Double-click on "Place order" does not double-charge**
+- **Preconditions:** Cart has items. Mock gateway configured to approve with a deliberate 2-second delay.
+- **Steps:**
+  1. Double-click (or rapidly click three times) "Place order".
+  2. Observe button state and the gateway call count.
+- **Expected:** After the first click, the button is disabled and shows a processing state. Only one gateway charge request is made and only one order is created.
+
+**CO-PAY-022: "Place order" is disabled while payment is in progress and re-enabled on completion**
+- **Preconditions:** Mock gateway has a 3-second delay.
+- **Steps:**
+  1. Click "Place order".
+  2. Attempt to click again during processing.
+  3. Wait for the response.
+- **Expected:** Button is disabled during processing. It is re-enabled only if the payment was declined or an error occurred (not after approval, when the page moves to confirmation).
+
+**CO-PAY-023: Pressing Enter in a payment field does not bypass the disabled state**
+- **Preconditions:** Payment in progress.
+- **Steps:**
+  1. While processing, press Enter in a payment field.
+- **Expected:** No second submission occurs.
+
+**CO-PAY-024: Payment fields reject paste of invalid content**
+- **Preconditions:** Payment step open.
+- **Steps:**
+  1. Paste "4242424242424242 extra text" into the card-number field.
+- **Expected:** Non-digit content is stripped or rejected. The field shows a clear error if the result is invalid.
+
+## 6. Totals and Consistency (FR-6)
+
+**CO-TOT-001: Total equals subtotal minus discount plus shipping**
+- **Preconditions:** Subtotal $100.00, promo SAVE10 (10%), Express fee $12.00, no tax.
+- **Steps:**
+  1. Apply promo and select Express.
+  2. Observe the total on the payment step.
+- **Expected:** Total is $102.00 (100 − 10 + 12).
+
+**CO-TOT-002: Total includes tax when tax applies**
+- **Preconditions:** Address is in a taxable region with 8% tax. Subtotal $100.00, Standard shipping, no promo.
+- **Steps:**
+  1. Proceed to the payment step.
+- **Expected:** Tax line shows $8.00. Total is $108.00. Tax is calculated on the correct base (after discount, per policy).
+
+**CO-TOT-003: Payment-step total matches confirmation total exactly**
+- **Preconditions:** Order with multiple items, quantity change, promo code, Express shipping, and tax.
+- **Steps:**
+  1. Record every line and the total on the payment step.
+  2. Place the order (approved).
+  3. Compare each line and the total on the confirmation page.
+- **Expected:** Every line item, discount, shipping, tax, and total on the confirmation page matches the payment step exactly.
+
+**CO-TOT-004: Totals display correct rounding to two decimal places**
+- **Preconditions:** Items priced so that percentage discount produces a fractional cent (e.g., subtotal $33.33 with 15% discount, tax 7.25%).
+- **Steps:**
+  1. Apply the discount and proceed to the payment step.
+  2. Place the order.
+- **Expected:** Amounts are rounded consistently to cents using the defined rounding rule. The same rounding appears on the payment step and the confirmation page. The gateway charge equals the displayed total.
+
+**CO-TOT-005: Total is recalculated after each change before payment**
+- **Preconditions:** Cart with items.
+- **Steps:**
+  1. Change a quantity on the cart step, then go forward.
+  2. Change the shipping method on the shipping step.
+  3. Apply a promo on the cart or shipping step.
+  4. Check the total on the payment step each time.
+- **Expected:** The payment-step total always reflects every change. No stale totals appear.
+
+**CO-TOT-006: Changing cart contents after returning from payment step updates payment total**
+- **Preconditions:** Customer is on the payment step.
+- **Steps:**
+  1. Use browser Back to return to the cart and change quantity.
+  2. Return to payment.
+- **Expected:** Payment step shows the updated total. The displayed total never reflects the old cart.
+
+**CO-TOT-007: Gateway charge amount equals displayed total**
+- **Preconditions:** Mock gateway logs the amount received.
+- **Steps:**
+  1. Place an order with a discount, shipping, and tax.
+  2. Compare the gateway-logged amount with the displayed total.
+- **Expected:** Gateway amount equals the displayed total exactly, in the correct currency and minor units.
+
+## 7. Non-Functional and Session Rules
+
+**CO-NFR-001: All checkout pages are served over HTTPS**
+- **Preconditions:** None.
+- **Steps:**
+  1. Navigate to each checkout step URL (cart, address, shipping, payment, confirmation) using HTTP.
+- **Expected:** Each request redirects to HTTPS. No checkout page loads over plain HTTP. No mixed-content warnings appear on checkout pages.
+
+**CO-NFR-002: Session timeout mid-checkout returns customer to cart with items intact**
+- **Preconditions:** Cart has items. Customer is on the shipping step. Session timeout is set low for testing or simulated by clearing the session cookie.
+- **Steps:**
+  1. Wait for the session to expire (or clear the session token).
+  2. Attempt to continue the checkout.
+- **Expected:** Customer is redirected to the sign-in page or cart with a message such as "Your session expired." After signing back in, the cart contains all items with the same quantities. Checkout can resume.
+
+**CO-NFR-003: Session timeout during payment entry does not create an order**
+- **Preconditions:** Customer has entered payment details. Session expires before submit.
+- **Steps:**
+  1. Let the session expire.
+  2. Click "Place order".
+- **Expected:** Customer is prompted to sign in again. No payment is charged and no order is created. Cart remains intact.
+
+**CO-NFR-004: Unauthenticated access to checkout is redirected to sign-in**
+- **Preconditions:** Customer is signed out with items in a guest cart.
+- **Steps:**
+  1. Navigate directly to the checkout URL.
+- **Expected:** Customer is redirected to sign-in. After sign-in, the customer returns to checkout (or the cart) with items intact.
+
+**CO-NFR-005: Checkout page is usable on mobile viewport**
+- **Preconditions:** Browser set to a 375px-wide viewport.
+- **Steps:**
+  1. Complete the full checkout flow.
+- **Expected:** All fields, buttons, and totals are visible and operable without horizontal scrolling. Error messages are readable.
+
+**CO-NFR-006: Browser Back button during checkout does not duplicate an order**
+- **Preconditions:** Order has been placed and confirmation is displayed.
+- **Steps:**
+  1. Press the browser Back button.
+  2. Press Forward or reload the confirmation.
+- **Expected:** No second order is created. Going back does not resubmit payment. The customer is not charged twice.
+
+**CO-NFR-007: Refreshing the payment page after approval does not resubmit payment**
+- **Preconditions:** Order approved and confirmation displayed.
+- **Steps:**
+  1. Refresh the confirmation page.
+  2. Check order history.
+- **Expected:** Page shows the same confirmation without a new charge. Exactly one order exists.
+
+## 8. End-to-End
+
+**CO-E2E-001: Full happy path with every step and an approved payment**
+- **Preconditions:** Signed-in customer with a saved address. Cart has 2 items. Promo "SAVE10" is valid. Mock gateway approves.
+- **Steps:**
+  1. Review the cart and change one quantity to 2.
+  2. Select the saved address and continue.
+  3. Select Express shipping.
+  4. Apply "SAVE10".
+  5. Enter a valid Luhn card, a future expiry, a 3-digit CVV, and a cardholder name.
+  6. Click "Place order" once.
+  7. Review the confirmation page.
+- **Expected:** Order is created with an order number. Confirmation shows itemized lines (including updated quantity), discount, shipping, and total. Total matches the payment-step total. Cart is empty.
+
+**CO-E2E-002: Decline then successful retry end to end**
+- **Preconditions:** Same as CO-E2E-001, mock gateway declines the first card and approves the second.
+- **Steps:**
+  1. Complete steps 1 to 5 of CO-E2E-001 using the decline card.
+  2. Click "Place order" and observe the decline.
+  3. Enter the approve card and click "Place order".
+  4. Review the confirmation.
+- **Expected:** Decline shows an error and preserves the cart. The retry creates exactly one order. Confirmation total matches the payment-step total. Cart is cleared only after approval.
+
+**CO-E2E-003: Customer edits cart after a decline and the retry reflects the change**
+- **Preconditions:** Customer has had one decline (CO-PAY-017).
+- **Steps:**
+  1. Return to the cart and remove one item.
+  2. Proceed through checkout to payment and place the order with an approve card.
+- **Expected:** Order and confirmation reflect only the remaining items. The total is correct for the updated cart.

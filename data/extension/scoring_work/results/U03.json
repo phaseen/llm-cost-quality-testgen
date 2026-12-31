@@ -1,0 +1,48 @@
+{
+  "blind_id": "U03",
+  "brd": "hard_checkout",
+  "truncated": false,
+  "total_cases_in_output": 69,
+  "areas": {
+    "1": {"covered": true, "evidence": "TC-CART-001 items + subtotal $25"},
+    "2": {"covered": true, "evidence": "TC-CART-002/003"},
+    "3": {"covered": true, "evidence": "TC-CART-007 -> $20"},
+    "4": {"covered": true, "evidence": "TC-CART-008, TC-CART-009"},
+    "5": {"covered": true, "evidence": "TC-ADDR-001"},
+    "6": {"covered": true, "evidence": "TC-ADDR-002, TC-ADDR-003"},
+    "7": {"covered": true, "evidence": "TC-ADDR-005, TC-ADDR-007"},
+    "8": {"covered": true, "evidence": "TC-SHIP-002/003/004"},
+    "9": {"covered": true, "evidence": "TC-PROMO-001, TC-PROMO-002"},
+    "10": {"covered": true, "evidence": "TC-PROMO-003/004/005"},
+    "11": {"covered": true, "evidence": "TC-PROMO-006"},
+    "12": {"covered": true, "evidence": "TC-PAY-002/003/006/009"},
+    "13": {"covered": true, "evidence": "TC-PAY-001, TC-TOT-002"},
+    "14": {"covered": true, "evidence": "TC-PAY-013"},
+    "15": {"covered": true, "evidence": "TC-TOT-001, TC-TOT-003"},
+    "16": {"covered": true, "evidence": "TC-PAY-015, TC-PAY-017, TC-PAY-019"}
+  },
+  "mapped_cases": 54,
+  "correct_cases": 54,
+  "incorrect_cases": [],
+  "unmapped_case_ids": ["TC-CART-010", "TC-ADDR-008", "TC-ADDR-009", "TC-ADDR-011", "TC-SHIP-005", "TC-PROMO-007", "TC-PROMO-008", "TC-PROMO-009", "TC-PROMO-010", "TC-PROMO-012", "TC-TOT-007", "TC-SEC-001", "TC-SEC-002", "TC-UI-001", "TC-UI-002"],
+  "edges": {
+    "TC-H3": {"found": true, "evidence": "TC-CART-004 (11), TC-CART-005 (0/-1)"},
+    "TC-H5": {"found": true, "evidence": "TC-CART-008, TC-CART-009"},
+    "TC-H9": {"found": true, "evidence": "TC-ADDR-005, TC-ADDR-007"},
+    "TC-H14": {"found": true, "evidence": "TC-PROMO-004"},
+    "TC-H15": {"found": true, "evidence": "TC-PROMO-005"},
+    "TC-H16": {"found": true, "evidence": "TC-PROMO-006"},
+    "TC-H17": {"found": true, "evidence": "TC-PAY-002 Luhn, TC-PAY-003 length"},
+    "TC-H18": {"found": true, "evidence": "TC-PAY-006"},
+    "TC-H22": {"found": true, "evidence": "TC-PAY-013"},
+    "TC-H23": {"found": true, "evidence": "TC-TOT-001 ($99.99 both)"},
+    "TC-H24": {"found": true, "evidence": "TC-PAY-015"},
+    "TC-H25": {"found": true, "evidence": "TC-PAY-017"},
+    "TC-H26": {"found": true, "evidence": "TC-PAY-019"}
+  },
+  "candidate_gold_additions": [
+    "Discount cannot make the order total negative (TC-PROMO-012)",
+    "Browser Back after a successful order does not resubmit payment (TC-TOT-007)"
+  ],
+  "notes": "Complete output covering all 16 areas and 13 edges; arithmetic checked and correct. Unmapped cases cover BRD-undefined behavior (refresh persistence, field trimming/case rules, promo removal, HTTPS, responsive/accessibility)."
+}

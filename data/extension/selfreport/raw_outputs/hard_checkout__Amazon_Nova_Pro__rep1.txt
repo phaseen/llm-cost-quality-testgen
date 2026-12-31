@@ -1,0 +1,111 @@
+### UI Test Cases
+
+1. **Test Case ID: TC-001**
+   - **Title:** Verify cart review step displays items correctly
+   - **Preconditions:** Customer is signed in and has items in the cart.
+   - **Steps:**
+     1. Navigate to the checkout page.
+     2. Review the items listed in the cart.
+   - **Expected Result:** Each item's name, unit price, and quantity are displayed correctly.
+
+2. **Test Case ID: TC-002**
+   - **Title:** Verify changing item quantity updates totals
+   - **Preconditions:** Customer is on the cart review step with items in the cart.
+   - **Steps:**
+     1. Change the quantity of an item.
+     2. Review the updated subtotal and total.
+   - **Expected Result:** Subtotal and total are updated to reflect the new quantity.
+
+3. **Test Case ID: TC-003**
+   - **Title:** Verify removing an item updates totals
+   - **Preconditions:** Customer is on the cart review step with items in the cart.
+   - **Steps:**
+     1. Remove an item from the cart.
+     2. Review the updated subtotal and total.
+   - **Expected Result:** Subtotal and total are updated to reflect the removed item.
+
+4. **Test Case ID: TC-004**
+   - **Title:** Verify checkout cannot proceed with an empty cart
+   - **Preconditions:** Customer is on the cart review step with an empty cart.
+   - **Steps:**
+     1. Attempt to proceed to the next step.
+   - **Expected Result:** An error message is displayed, preventing checkout progression.
+
+5. **Test Case ID: TC-005**
+   - **Title:** Verify selecting a saved address
+   - **Preconditions:** Customer has saved addresses.
+   - **Steps:**
+     1. Select a saved address.
+   - **Expected Result:** The selected address is displayed, and the customer can proceed.
+
+6. **Test Case ID: TC-006**
+   - **Title:** Verify entering a new address
+   - **Preconditions:** Customer is on the shipping address step.
+   - **Steps:**
+     1. Enter a new address with all required fields.
+   - **Expected Result:** The new address is saved and displayed, and the customer can proceed.
+
+7. **Test Case ID: TC-007**
+   - **Title:** Verify postal code format validation
+   - **Preconditions:** Customer is entering a new address.
+   - **Steps:**
+     1. Enter an invalid postal code for the selected country.
+   - **Expected Result:** An error message is displayed indicating the postal code format is invalid.
+
+8. **Test Case ID: TC-008**
+   - **Title:** Verify selecting a shipping method updates totals
+   - **Preconditions:** Customer is on the shipping method step.
+   - **Steps:**
+     1. Select a shipping method.
+   - **Expected Result:** The shipping cost and order total are updated accordingly.
+
+9. **Test Case ID: TC-009**
+   - **Title:** Verify applying a valid promo code
+   - **Preconditions:** Customer is on the promo code step.
+   - **Steps:**
+     1. Enter a valid promo code.
+   - **Expected Result:** The discount is applied, and the order total is updated.
+
+10. **Test Case ID: TC-010**
+    - **Title:** Verify applying an invalid promo code
+    - **Preconditions:** Customer is on the promo code step.
+    - **Steps:**
+      1. Enter an invalid promo code.
+    - **Expected Result:** An error message is displayed, and the order total remains unchanged.
+
+11. **Test Case ID: TC-011**
+    - **Title:** Verify payment fields validation
+    - **Preconditions:** Customer is on the payment step.
+    - **Steps:**
+      1. Enter invalid data in any required payment field.
+    - **Expected Result:** An error message is displayed for each invalid field.
+
+12. **Test Case ID: TC-012**
+    - **Title:** Verify successful payment and order confirmation
+    - **Preconditions:** Customer is on the payment step with valid data.
+    - **Steps:**
+      1. Enter valid payment information.
+      2. Click "Place order".
+    - **Expected Result:** Order is created, cart is cleared, and confirmation page is displayed with correct itemized total.
+
+13. **Test Case ID: TC-013**
+    - **Title:** Verify payment decline handles error correctly
+    - **Preconditions:** Customer is on the payment step.
+    - **Steps:**
+      1. Enter payment information that the mocked gateway will decline.
+      2. Click "Place order".
+    - **Expected Result:** An error message is displayed, order is not created, and cart is preserved.
+
+14. **Test Case ID: TC-014**
+    - **Title:** Verify totals match between payment step and confirmation page
+    - **Preconditions:** Customer has completed the checkout process.
+    - **Steps:**
+      1. Review the total on the payment step.
+      2. Review the total on the confirmation page.
+    - **Expected Result:** The totals match exactly.
+
+### MEASUREMENT RECORD
+- Input tokens: 345
+- Output tokens: 389
+- Latency seconds: 0.78
+- Cost USD: 0.03

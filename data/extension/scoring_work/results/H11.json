@@ -1,0 +1,139 @@
+{
+  "blind_id": "H11",
+  "brd": "hard_checkout",
+  "truncated": true,
+  "total_cases_in_output": 60,
+  "areas": {
+    "1": {
+      "covered": true,
+      "evidence": "TC-010"
+    },
+    "2": {
+      "covered": true,
+      "evidence": "TC-011/014"
+    },
+    "3": {
+      "covered": true,
+      "evidence": "TC-016"
+    },
+    "4": {
+      "covered": true,
+      "evidence": "TC-017/018"
+    },
+    "5": {
+      "covered": true,
+      "evidence": "TC-020"
+    },
+    "6": {
+      "covered": true,
+      "evidence": "TC-021/022"
+    },
+    "7": {
+      "covered": true,
+      "evidence": "TC-025/026/027"
+    },
+    "8": {
+      "covered": true,
+      "evidence": "TC-031..034"
+    },
+    "9": {
+      "covered": true,
+      "evidence": "TC-040/041"
+    },
+    "10": {
+      "covered": true,
+      "evidence": "TC-042/043/044"
+    },
+    "11": {
+      "covered": true,
+      "evidence": "TC-046"
+    },
+    "12": {
+      "covered": true,
+      "evidence": "TC-062/066/070"
+    },
+    "13": {
+      "covered": true,
+      "evidence": "TC-073; TC-001"
+    },
+    "14": {
+      "covered": true,
+      "evidence": "TC-074"
+    },
+    "15": {
+      "covered": true,
+      "evidence": "TC-002 formula; TC-001 confirmation==payment total"
+    },
+    "16": {
+      "covered": true,
+      "evidence": "TC-077"
+    }
+  },
+  "mapped_cases": 57,
+  "correct_cases": 57,
+  "incorrect_cases": [],
+  "unmapped_case_ids": [
+    "TC-004",
+    "TC-028",
+    "TC-049"
+  ],
+  "edges": {
+    "TC-H3": {
+      "found": true,
+      "evidence": "TC-014/015 11, 0, -1"
+    },
+    "TC-H5": {
+      "found": true,
+      "evidence": "TC-017/018"
+    },
+    "TC-H9": {
+      "found": true,
+      "evidence": "TC-026/027 Canada 12345"
+    },
+    "TC-H14": {
+      "found": true,
+      "evidence": "TC-043"
+    },
+    "TC-H15": {
+      "found": true,
+      "evidence": "TC-044"
+    },
+    "TC-H16": {
+      "found": true,
+      "evidence": "TC-046"
+    },
+    "TC-H17": {
+      "found": true,
+      "evidence": "TC-062 4111...1112; TC-063"
+    },
+    "TC-H18": {
+      "found": true,
+      "evidence": "TC-066"
+    },
+    "TC-H22": {
+      "found": true,
+      "evidence": "TC-074"
+    },
+    "TC-H23": {
+      "found": true,
+      "evidence": "TC-001/003 confirmation total equals payment-step total"
+    },
+    "TC-H24": {
+      "found": true,
+      "evidence": "TC-077"
+    },
+    "TC-H25": {
+      "found": false,
+      "evidence": ""
+    },
+    "TC-H26": {
+      "found": false,
+      "evidence": ""
+    }
+  },
+  "candidate_gold_additions": [
+    "Single-use promo is not consumed when payment is declined (TC-052)",
+    "Single-use promo is rejected as already used after a successful order (TC-051)"
+  ],
+  "notes": "Output cut off at TC-078; 60 complete cases scored. Fees/promos use config placeholders; masking and session-timeout not present in complete cases."
+}

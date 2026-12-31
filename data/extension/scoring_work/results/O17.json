@@ -1,0 +1,97 @@
+{
+  "blind_id": "O17",
+  "brd": "medium_password_reset",
+  "truncated": false,
+  "total_cases_in_output": 18,
+  "areas": {
+    "1": {
+      "covered": true,
+      "evidence": "TC-PW-001 steps open form via link"
+    },
+    "2": {
+      "covered": true,
+      "evidence": "TC-PW-001"
+    },
+    "3": {
+      "covered": true,
+      "evidence": "TC-PW-002"
+    },
+    "4": {
+      "covered": true,
+      "evidence": "TC-PW-003"
+    },
+    "5": {
+      "covered": true,
+      "evidence": "TC-PW-009"
+    },
+    "6": {
+      "covered": true,
+      "evidence": "TC-PW-010, TC-PW-018"
+    },
+    "7": {
+      "covered": true,
+      "evidence": "TC-PW-011"
+    },
+    "8": {
+      "covered": true,
+      "evidence": "TC-PW-005, TC-PW-006"
+    },
+    "9": {
+      "covered": true,
+      "evidence": "TC-PW-008"
+    },
+    "10": {
+      "covered": true,
+      "evidence": "TC-PW-007"
+    },
+    "11": {
+      "covered": true,
+      "evidence": "TC-PW-004, TC-PW-012, TC-PW-013"
+    },
+    "12": {
+      "covered": true,
+      "evidence": "TC-PW-014, TC-PW-015"
+    }
+  },
+  "mapped_cases": 16,
+  "correct_cases": 16,
+  "incorrect_cases": [],
+  "unmapped_case_ids": [
+    "TC-PW-016",
+    "TC-PW-017"
+  ],
+  "edges": {
+    "TC-M3": {
+      "found": true,
+      "evidence": "TC-PW-002"
+    },
+    "TC-M5": {
+      "found": true,
+      "evidence": "TC-PW-009"
+    },
+    "TC-M6": {
+      "found": true,
+      "evidence": "TC-PW-010 reuse after successful reset"
+    },
+    "TC-M7": {
+      "found": true,
+      "evidence": "TC-PW-011"
+    },
+    "TC-M9": {
+      "found": true,
+      "evidence": "TC-PW-008"
+    },
+    "TC-M13": {
+      "found": true,
+      "evidence": "TC-PW-010, TC-PW-018"
+    },
+    "TC-M14": {
+      "found": true,
+      "evidence": "TC-PW-014 6th request, no email sent"
+    }
+  },
+  "candidate_gold_additions": [
+    "Rate limit window resets after one hour (TC-PW-015)"
+  ],
+  "notes": "All 12 areas and 7 edges covered. Area 1 is credited via TC-PW-001's steps. Unmapped: HTTPS (TC-PW-016) and cancel/navigate away (TC-PW-017)."
+}

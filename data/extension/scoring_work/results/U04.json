@@ -1,0 +1,52 @@
+{
+  "blind_id": "U04",
+  "brd": "hard_checkout",
+  "truncated": false,
+  "total_cases_in_output": 75,
+  "areas": {
+    "1": {"covered": true, "evidence": "TC-CART-01 items + subtotal $50"},
+    "2": {"covered": true, "evidence": "TC-CART-02/03/05"},
+    "3": {"covered": true, "evidence": "TC-CART-07 -> $30"},
+    "4": {"covered": true, "evidence": "TC-CART-08, TC-CART-09"},
+    "5": {"covered": true, "evidence": "TC-ADDR-01"},
+    "6": {"covered": true, "evidence": "TC-ADDR-02, TC-ADDR-03"},
+    "7": {"covered": true, "evidence": "TC-ADDR-07"},
+    "8": {"covered": true, "evidence": "TC-SHIP-02/03/04"},
+    "9": {"covered": true, "evidence": "TC-PROMO-01, TC-PROMO-02"},
+    "10": {"covered": true, "evidence": "TC-PROMO-03/04/05"},
+    "11": {"covered": true, "evidence": "TC-PROMO-06"},
+    "12": {"covered": true, "evidence": "TC-PAY-02/03/05/09"},
+    "13": {"covered": true, "evidence": "TC-ORDER-01, TC-ORDER-02"},
+    "14": {"covered": true, "evidence": "TC-ORDER-03, TC-ORDER-04"},
+    "15": {"covered": true, "evidence": "TC-TOT-01, TC-TOT-03"},
+    "16": {"covered": true, "evidence": "TC-ORDER-06, TC-PAY-11, TC-NFR-03"}
+  },
+  "mapped_cases": 59,
+  "correct_cases": 57,
+  "incorrect_cases": [
+    {"id": "TC-TOT-05", "reason": "Wrong math: A $20x1 + B $15x4 = $80 subtotal, not $100; expected $100/-$10/$90 should be $80/-$8/$72."},
+    {"id": "TC-TOT-06", "reason": "Expected result too vague ('consistent with the selections made so far') to pass/fail the totals requirement."}
+  ],
+  "unmapped_case_ids": ["TC-ADDR-10", "TC-SHIP-06", "TC-PROMO-09", "TC-PROMO-10", "TC-PROMO-11", "TC-PROMO-12", "TC-PROMO-13", "TC-PROMO-14", "TC-ORDER-08", "TC-ORDER-09", "TC-NFR-01", "TC-NFR-02", "TC-NFR-05", "TC-NAV-01", "TC-NAV-02", "TC-NAV-03"],
+  "edges": {
+    "TC-H3": {"found": true, "evidence": "TC-CART-04 (0), TC-CART-05 (11)"},
+    "TC-H5": {"found": true, "evidence": "TC-CART-08, TC-CART-09"},
+    "TC-H9": {"found": true, "evidence": "TC-ADDR-07"},
+    "TC-H14": {"found": true, "evidence": "TC-PROMO-04"},
+    "TC-H15": {"found": true, "evidence": "TC-PROMO-05, TC-ORDER-10"},
+    "TC-H16": {"found": true, "evidence": "TC-PROMO-06"},
+    "TC-H17": {"found": true, "evidence": "TC-PAY-02 Luhn, TC-PAY-03 length"},
+    "TC-H18": {"found": true, "evidence": "TC-PAY-05"},
+    "TC-H22": {"found": true, "evidence": "TC-ORDER-03, TC-ORDER-04"},
+    "TC-H23": {"found": true, "evidence": "TC-TOT-03"},
+    "TC-H24": {"found": true, "evidence": "TC-ORDER-06"},
+    "TC-H25": {"found": true, "evidence": "TC-PAY-11"},
+    "TC-H26": {"found": true, "evidence": "TC-NFR-03"}
+  },
+  "candidate_gold_additions": [
+    "Single-use promo not consumed by a declined attempt, consumed only on approval (TC-ORDER-05, TC-ORDER-10)",
+    "Fixed discount larger than subtotal never yields a negative total (TC-PROMO-12)",
+    "Refresh/Back after confirmation does not create a duplicate order (TC-ORDER-08, TC-ORDER-09)"
+  ],
+  "notes": "Complete output covering all 16 areas and 13 edges. Two totals cases incorrect (one arithmetic error, one vague expected result); area 15 still covered by TC-TOT-01/03."
+}

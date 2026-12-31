@@ -1,0 +1,141 @@
+{
+  "blind_id": "O04",
+  "brd": "hard_checkout",
+  "truncated": false,
+  "total_cases_in_output": 35,
+  "areas": {
+    "1": {
+      "covered": true,
+      "evidence": "TC-001 items/price/qty/subtotal"
+    },
+    "2": {
+      "covered": true,
+      "evidence": "TC-002 qty update"
+    },
+    "3": {
+      "covered": true,
+      "evidence": "TC-004 remove"
+    },
+    "4": {
+      "covered": true,
+      "evidence": "TC-005 empty cart"
+    },
+    "5": {
+      "covered": true,
+      "evidence": "TC-006 saved address"
+    },
+    "6": {
+      "covered": true,
+      "evidence": "TC-007 new address"
+    },
+    "7": {
+      "covered": true,
+      "evidence": "TC-009 US 'ABCDE'"
+    },
+    "8": {
+      "covered": true,
+      "evidence": "TC-011/012/013"
+    },
+    "9": {
+      "covered": true,
+      "evidence": "TC-014 10% promo"
+    },
+    "10": {
+      "covered": true,
+      "evidence": "TC-016 invalid promo"
+    },
+    "11": {
+      "covered": true,
+      "evidence": "TC-019 second promo"
+    },
+    "12": {
+      "covered": true,
+      "evidence": "TC-023 past expiry; TC-024 CVV"
+    },
+    "13": {
+      "covered": true,
+      "evidence": "TC-021 approve"
+    },
+    "14": {
+      "covered": true,
+      "evidence": "TC-026 decline"
+    },
+    "15": {
+      "covered": true,
+      "evidence": "TC-028 payment==confirmation"
+    },
+    "16": {
+      "covered": true,
+      "evidence": "TC-029 double-click"
+    }
+  },
+  "mapped_cases": 34,
+  "correct_cases": 33,
+  "incorrect_cases": [
+    {
+      "id": "TC-022",
+      "reason": "'1111 2222 3333 4444' passes Luhn (checksum 60), so does not exercise Luhn failure"
+    }
+  ],
+  "unmapped_case_ids": [
+    "TC-035"
+  ],
+  "edges": {
+    "TC-H3": {
+      "found": true,
+      "evidence": "TC-003 qty 0 and 11"
+    },
+    "TC-H5": {
+      "found": true,
+      "evidence": "TC-005"
+    },
+    "TC-H9": {
+      "found": true,
+      "evidence": "TC-009"
+    },
+    "TC-H14": {
+      "found": true,
+      "evidence": "TC-017"
+    },
+    "TC-H15": {
+      "found": true,
+      "evidence": "TC-018"
+    },
+    "TC-H16": {
+      "found": true,
+      "evidence": "TC-019"
+    },
+    "TC-H17": {
+      "found": false,
+      "evidence": ""
+    },
+    "TC-H18": {
+      "found": true,
+      "evidence": "TC-023"
+    },
+    "TC-H22": {
+      "found": true,
+      "evidence": "TC-026"
+    },
+    "TC-H23": {
+      "found": true,
+      "evidence": "TC-028"
+    },
+    "TC-H24": {
+      "found": true,
+      "evidence": "TC-029"
+    },
+    "TC-H25": {
+      "found": true,
+      "evidence": "TC-030"
+    },
+    "TC-H26": {
+      "found": true,
+      "evidence": "TC-031"
+    }
+  },
+  "candidate_gold_additions": [
+    "Discount recalculated after cart change (TC-033)"
+  ],
+  "notes": "TC-H17 missed because the only Luhn case uses a Luhn-valid number; no wrong-length case."
+}

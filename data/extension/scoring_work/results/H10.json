@@ -1,0 +1,147 @@
+{
+  "blind_id": "H10",
+  "brd": "hard_checkout",
+  "truncated": true,
+  "total_cases_in_output": 53,
+  "areas": {
+    "1": {
+      "covered": true,
+      "evidence": "TC-CART-001"
+    },
+    "2": {
+      "covered": true,
+      "evidence": "TC-CART-002/003"
+    },
+    "3": {
+      "covered": true,
+      "evidence": "TC-CART-007"
+    },
+    "4": {
+      "covered": true,
+      "evidence": "TC-CART-008/009"
+    },
+    "5": {
+      "covered": true,
+      "evidence": "TC-ADDR-002"
+    },
+    "6": {
+      "covered": true,
+      "evidence": "TC-ADDR-001/003"
+    },
+    "7": {
+      "covered": true,
+      "evidence": "TC-ADDR-004/005/006"
+    },
+    "8": {
+      "covered": true,
+      "evidence": "TC-SHIP-002"
+    },
+    "9": {
+      "covered": true,
+      "evidence": "TC-PROMO-001/002"
+    },
+    "10": {
+      "covered": true,
+      "evidence": "TC-PROMO-003/004/005"
+    },
+    "11": {
+      "covered": true,
+      "evidence": "TC-PROMO-006"
+    },
+    "12": {
+      "covered": true,
+      "evidence": "TC-PAY-002/006/009"
+    },
+    "13": {
+      "covered": true,
+      "evidence": "TC-GW-001"
+    },
+    "14": {
+      "covered": true,
+      "evidence": "TC-GW-002"
+    },
+    "15": {
+      "covered": true,
+      "evidence": "TC-SHIP-002 $25+$12=$37; TC-PROMO-001"
+    },
+    "16": {
+      "covered": true,
+      "evidence": "TC-GW-006; TC-PAY-012"
+    }
+  },
+  "mapped_cases": 46,
+  "correct_cases": 45,
+  "incorrect_cases": [
+    {
+      "id": "TC-PAY-004",
+      "reason": "Length test expected result defers to unspecified 'card brand rules'; no concrete pass/fail for the 12/19/20-digit rows"
+    }
+  ],
+  "unmapped_case_ids": [
+    "TC-CART-010",
+    "TC-ADDR-007",
+    "TC-SHIP-004",
+    "TC-PROMO-007",
+    "TC-PROMO-010",
+    "TC-PROMO-011",
+    "TC-GW-005"
+  ],
+  "edges": {
+    "TC-H3": {
+      "found": true,
+      "evidence": "TC-CART-004/005"
+    },
+    "TC-H5": {
+      "found": true,
+      "evidence": "TC-CART-008/009"
+    },
+    "TC-H9": {
+      "found": true,
+      "evidence": "TC-ADDR-005 SW1A 1AA for US"
+    },
+    "TC-H14": {
+      "found": true,
+      "evidence": "TC-PROMO-004"
+    },
+    "TC-H15": {
+      "found": true,
+      "evidence": "TC-PROMO-005"
+    },
+    "TC-H16": {
+      "found": true,
+      "evidence": "TC-PROMO-006"
+    },
+    "TC-H17": {
+      "found": true,
+      "evidence": "TC-PAY-002 4111...1112"
+    },
+    "TC-H18": {
+      "found": true,
+      "evidence": "TC-PAY-006 05/25"
+    },
+    "TC-H22": {
+      "found": true,
+      "evidence": "TC-GW-002"
+    },
+    "TC-H23": {
+      "found": false,
+      "evidence": ""
+    },
+    "TC-H24": {
+      "found": true,
+      "evidence": "TC-GW-006"
+    },
+    "TC-H25": {
+      "found": true,
+      "evidence": "TC-PAY-012"
+    },
+    "TC-H26": {
+      "found": false,
+      "evidence": ""
+    }
+  },
+  "candidate_gold_additions": [
+    "Retry after decline with a different card succeeds and creates exactly one order (TC-GW-003)"
+  ],
+  "notes": "Output cut off at TC-GW-008; 53 complete cases scored. No payment-step vs confirmation total comparison and no session-timeout case among complete cases."
+}

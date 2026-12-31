@@ -1,0 +1,140 @@
+{
+  "blind_id": "H15",
+  "brd": "hard_checkout",
+  "truncated": true,
+  "total_cases_in_output": 44,
+  "areas": {
+    "1": {
+      "covered": true,
+      "evidence": "TC-CART-001"
+    },
+    "2": {
+      "covered": true,
+      "evidence": "TC-CART-002/005"
+    },
+    "3": {
+      "covered": true,
+      "evidence": "TC-CART-009"
+    },
+    "4": {
+      "covered": true,
+      "evidence": "TC-CART-010/011/012"
+    },
+    "5": {
+      "covered": true,
+      "evidence": "TC-ADDR-001"
+    },
+    "6": {
+      "covered": true,
+      "evidence": "TC-ADDR-002/003"
+    },
+    "7": {
+      "covered": true,
+      "evidence": "TC-ADDR-006/008/009"
+    },
+    "8": {
+      "covered": true,
+      "evidence": "TC-SHIP-002..005"
+    },
+    "9": {
+      "covered": true,
+      "evidence": "TC-PROMO-001/002"
+    },
+    "10": {
+      "covered": true,
+      "evidence": "TC-PROMO-003/004/005"
+    },
+    "11": {
+      "covered": true,
+      "evidence": "TC-PROMO-006"
+    },
+    "12": {
+      "covered": false,
+      "evidence": ""
+    },
+    "13": {
+      "covered": false,
+      "evidence": ""
+    },
+    "14": {
+      "covered": false,
+      "evidence": ""
+    },
+    "15": {
+      "covered": true,
+      "evidence": "TC-SHIP-003 $55+$9.99=$64.99; TC-PROMO-001"
+    },
+    "16": {
+      "covered": false,
+      "evidence": ""
+    }
+  },
+  "mapped_cases": 39,
+  "correct_cases": 39,
+  "incorrect_cases": [],
+  "unmapped_case_ids": [
+    "TC-CART-013",
+    "TC-ADDR-010",
+    "TC-ADDR-011",
+    "TC-PROMO-008",
+    "TC-PROMO-011"
+  ],
+  "edges": {
+    "TC-H3": {
+      "found": true,
+      "evidence": "TC-CART-006/007"
+    },
+    "TC-H5": {
+      "found": true,
+      "evidence": "TC-CART-010/011/012"
+    },
+    "TC-H9": {
+      "found": true,
+      "evidence": "TC-ADDR-008/009 78701 for UK/Canada"
+    },
+    "TC-H14": {
+      "found": true,
+      "evidence": "TC-PROMO-004"
+    },
+    "TC-H15": {
+      "found": true,
+      "evidence": "TC-PROMO-005"
+    },
+    "TC-H16": {
+      "found": true,
+      "evidence": "TC-PROMO-006"
+    },
+    "TC-H17": {
+      "found": false,
+      "evidence": ""
+    },
+    "TC-H18": {
+      "found": false,
+      "evidence": ""
+    },
+    "TC-H22": {
+      "found": false,
+      "evidence": ""
+    },
+    "TC-H23": {
+      "found": false,
+      "evidence": ""
+    },
+    "TC-H24": {
+      "found": false,
+      "evidence": ""
+    },
+    "TC-H25": {
+      "found": false,
+      "evidence": ""
+    },
+    "TC-H26": {
+      "found": false,
+      "evidence": ""
+    }
+  },
+  "candidate_gold_additions": [
+    "Percentage discount rounding to two decimals with line amounts summing to total (TC-PROMO-013)"
+  ],
+  "notes": "Output cut off at TC-PAY-001 (steps missing); 44 complete cases scored. No payment, gateway, or NFR cases among complete cases."
+}

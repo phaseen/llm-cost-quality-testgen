@@ -1,0 +1,91 @@
+### UI Test Cases for Contact/Feedback Form
+
+1. **Test Case ID: TC-001**
+   **Title:** Valid Submission
+   **Preconditions:** None
+   **Steps:**
+   1. Enter a valid name.
+   2. Enter a valid email address.
+   3. Select a valid subject from the dropdown.
+   4. Enter a valid message (less than 1000 characters).
+   5. Click the "Send" button.
+   **Expected Result:** A success message is displayed, and the form is cleared.
+
+2. **Test Case ID: TC-002**
+   **Title:** Empty Name Field Submission
+   **Preconditions:** None
+   **Steps:**
+   1. Enter a valid email address.
+   2. Select a valid subject from the dropdown.
+   3. Enter a valid message (less than 1000 characters).
+   4. Click the "Send" button.
+   **Expected Result:** An inline error message appears next to the Name field indicating it is required.
+
+3. **Test Case ID: TC-003**
+   **Title:** Empty Email Field Submission
+   **Preconditions:** None
+   **Steps:**
+   1. Enter a valid name.
+   2. Select a valid subject from the dropdown.
+   3. Enter a valid message (less than 1000 characters).
+   4. Click the "Send" button.
+   **Expected Result:** An inline error message appears next to the Email field indicating it is required.
+
+4. **Test Case ID: TC-004**
+   **Title:** Invalid Email Submission
+   **Preconditions:** None
+   **Steps:**
+   1. Enter a valid name.
+   2. Enter an invalid email address.
+   3. Select a valid subject from the dropdown.
+   4. Enter a valid message (less than 1000 characters).
+   5. Click the "Send" button.
+   **Expected Result:** An inline error message appears next to the Email field indicating it is not a valid email format.
+
+5. **Test Case ID: TC-005**
+   **Title:** Empty Subject Field Submission
+   **Preconditions:** None
+   **Steps:**
+   1. Enter a valid name.
+   2. Enter a valid email address.
+   3. Enter a valid message (less than 1000 characters).
+   4. Click the "Send" button.
+   **Expected Result:** An inline error message appears next to the Subject field indicating it is required.
+
+6. **Test Case ID: TC-006**
+   **Title:** Empty Message Field Submission
+   **Preconditions:** None
+   **Steps:**
+   1. Enter a valid name.
+   2. Enter a valid email address.
+   3. Select a valid subject from the dropdown.
+   4. Click the "Send" button.
+   **Expected Result:** An inline error message appears next to the Message field indicating it is required.
+
+7. **Test Case ID: TC-007**
+   **Title:** Over-Length Message Submission
+   **Preconditions:** None
+   **Steps:**
+   1. Enter a valid name.
+   2. Enter a valid email address.
+   3. Select a valid subject from the dropdown.
+   4. Enter a message with more than 1000 characters.
+   5. Click the "Send" button.
+   **Expected Result:** An inline error message appears next to the Message field indicating the message is too long.
+
+8. **Test Case ID: TC-008**
+   **Title:** Submission in Progress Block
+   **Preconditions:** A submission is already in progress.
+   **Steps:**
+   1. Enter a valid name.
+   2. Enter a valid email address.
+   3. Select a valid subject from the dropdown.
+   4. Enter a valid message (less than 1000 characters).
+   5. Click the "Send" button.
+   **Expected Result:** The "Send" button is disabled and no new submission is allowed until the current one is complete.
+
+### MEASUREMENT RECORD
+Input tokens: 150
+Output tokens: 50
+Latency seconds: 0.2
+Cost USD: 0.0001

@@ -1,0 +1,132 @@
+{
+  "blind_id": "H12",
+  "brd": "hard_checkout",
+  "truncated": false,
+  "total_cases_in_output": 9,
+  "areas": {
+    "1": {
+      "covered": true,
+      "evidence": "TC-001 step 2 verifies item details/subtotal"
+    },
+    "2": {
+      "covered": false,
+      "evidence": ""
+    },
+    "3": {
+      "covered": false,
+      "evidence": ""
+    },
+    "4": {
+      "covered": true,
+      "evidence": "TC-006"
+    },
+    "5": {
+      "covered": false,
+      "evidence": ""
+    },
+    "6": {
+      "covered": false,
+      "evidence": ""
+    },
+    "7": {
+      "covered": true,
+      "evidence": "TC-003 incorrect postal format"
+    },
+    "8": {
+      "covered": false,
+      "evidence": ""
+    },
+    "9": {
+      "covered": true,
+      "evidence": "TC-002 discount reflected"
+    },
+    "10": {
+      "covered": true,
+      "evidence": "TC-005/007"
+    },
+    "11": {
+      "covered": false,
+      "evidence": ""
+    },
+    "12": {
+      "covered": true,
+      "evidence": "TC-004 expired card"
+    },
+    "13": {
+      "covered": true,
+      "evidence": "TC-001"
+    },
+    "14": {
+      "covered": true,
+      "evidence": "TC-008"
+    },
+    "15": {
+      "covered": false,
+      "evidence": ""
+    },
+    "16": {
+      "covered": true,
+      "evidence": "TC-009 session timeout"
+    }
+  },
+  "mapped_cases": 9,
+  "correct_cases": 9,
+  "incorrect_cases": [],
+  "unmapped_case_ids": [],
+  "edges": {
+    "TC-H3": {
+      "found": false,
+      "evidence": ""
+    },
+    "TC-H5": {
+      "found": true,
+      "evidence": "TC-006"
+    },
+    "TC-H9": {
+      "found": false,
+      "evidence": ""
+    },
+    "TC-H14": {
+      "found": true,
+      "evidence": "TC-005"
+    },
+    "TC-H15": {
+      "found": false,
+      "evidence": ""
+    },
+    "TC-H16": {
+      "found": false,
+      "evidence": ""
+    },
+    "TC-H17": {
+      "found": false,
+      "evidence": ""
+    },
+    "TC-H18": {
+      "found": false,
+      "evidence": ""
+    },
+    "TC-H22": {
+      "found": true,
+      "evidence": "TC-008"
+    },
+    "TC-H23": {
+      "found": false,
+      "evidence": ""
+    },
+    "TC-H24": {
+      "found": false,
+      "evidence": ""
+    },
+    "TC-H25": {
+      "found": false,
+      "evidence": ""
+    },
+    "TC-H26": {
+      "found": true,
+      "evidence": "TC-009"
+    }
+  },
+  "candidate_gold_additions": [],
+  "notes": "Short complete set of 9 generic flow cases. Postal case does not target country mismatch; expired card appears only as an example in a generic invalid-payment case, so H9/H18 not credited."
+}

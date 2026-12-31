@@ -1,0 +1,107 @@
+{
+  "blind_id": "O10",
+  "brd": "medium_password_reset",
+  "truncated": false,
+  "total_cases_in_output": 30,
+  "areas": {
+    "1": {
+      "covered": true,
+      "evidence": "TC001, TC002"
+    },
+    "2": {
+      "covered": true,
+      "evidence": "TC003"
+    },
+    "3": {
+      "covered": true,
+      "evidence": "TC004, TC020"
+    },
+    "4": {
+      "covered": true,
+      "evidence": "TC022, TC029"
+    },
+    "5": {
+      "covered": true,
+      "evidence": "TC007"
+    },
+    "6": {
+      "covered": true,
+      "evidence": "TC006, TC009, TC024"
+    },
+    "7": {
+      "covered": true,
+      "evidence": "TC008"
+    },
+    "8": {
+      "covered": true,
+      "evidence": "TC011, TC012, TC013"
+    },
+    "9": {
+      "covered": true,
+      "evidence": "TC014"
+    },
+    "10": {
+      "covered": true,
+      "evidence": "TC015"
+    },
+    "11": {
+      "covered": true,
+      "evidence": "TC006, TC010, TC018, TC019"
+    },
+    "12": {
+      "covered": true,
+      "evidence": "TC005, TC021"
+    }
+  },
+  "mapped_cases": 25,
+  "correct_cases": 24,
+  "incorrect_cases": [
+    {
+      "id": "TC016",
+      "reason": "'abc' contains letters yet expects a missing-letter error; data does not exercise that condition"
+    }
+  ],
+  "unmapped_case_ids": [
+    "TC017",
+    "TC025",
+    "TC026",
+    "TC027",
+    "TC030"
+  ],
+  "edges": {
+    "TC-M3": {
+      "found": true,
+      "evidence": "TC004, TC020"
+    },
+    "TC-M5": {
+      "found": true,
+      "evidence": "TC007 31 min"
+    },
+    "TC-M6": {
+      "found": true,
+      "evidence": "TC006 reuse after reset, TC009"
+    },
+    "TC-M7": {
+      "found": true,
+      "evidence": "TC008"
+    },
+    "TC-M9": {
+      "found": true,
+      "evidence": "TC014"
+    },
+    "TC-M13": {
+      "found": true,
+      "evidence": "TC006 step 4"
+    },
+    "TC-M14": {
+      "found": true,
+      "evidence": "TC005 6th attempt error"
+    }
+  },
+  "candidate_gold_additions": [
+    "Rate limit window resets after one hour (TC021)",
+    "Same link in two tabs: second save rejected (TC024)",
+    "Error page recovery link returns to request form (TC028)"
+  ],
+  "notes": "All 12 areas and 7 edges covered. TC005 precondition/steps are loosely worded (6th attempt only in expected result) but intent is clear; judged correct. Unmapped: HTTPS, email case/trim, password masking, admin-change invalidation."
+}

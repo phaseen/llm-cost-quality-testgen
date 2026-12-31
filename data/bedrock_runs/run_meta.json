@@ -1,0 +1,18 @@
+{
+  "run_utc": "2026-10-19T03:38:26.179011+00:00",
+  "repetitions": 3,
+  "temperature": 0.0,
+  "price_snapshot_date": "FILL-ME e.g. 2026-10-16",
+  "models": [
+    "Claude Opus 5.5",
+    "Claude Sonnet 5.5",
+    "Claude Haiku 5.5",
+    "Amazon Nova Pro",
+    "Amazon Nova Micro"
+  ],
+  "brds": [
+    "easy_contact_form",
+    "medium_password_reset",
+    "hard_checkout"
+  ]
+}

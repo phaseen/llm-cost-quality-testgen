@@ -1,0 +1,137 @@
+{
+  "blind_id": "O08",
+  "brd": "hard_checkout",
+  "truncated": false,
+  "total_cases_in_output": 30,
+  "areas": {
+    "1": {
+      "covered": true,
+      "evidence": "TC001 items/subtotal"
+    },
+    "2": {
+      "covered": true,
+      "evidence": "TC004 qty 7"
+    },
+    "3": {
+      "covered": true,
+      "evidence": "TC005"
+    },
+    "4": {
+      "covered": true,
+      "evidence": "TC006"
+    },
+    "5": {
+      "covered": true,
+      "evidence": "TC007"
+    },
+    "6": {
+      "covered": true,
+      "evidence": "TC008"
+    },
+    "7": {
+      "covered": true,
+      "evidence": "TC009 Canada '12345'"
+    },
+    "8": {
+      "covered": true,
+      "evidence": "TC010"
+    },
+    "9": {
+      "covered": true,
+      "evidence": "TC002 PERC10"
+    },
+    "10": {
+      "covered": true,
+      "evidence": "TC011"
+    },
+    "11": {
+      "covered": true,
+      "evidence": "TC014"
+    },
+    "12": {
+      "covered": true,
+      "evidence": "TC015/016/017/029"
+    },
+    "13": {
+      "covered": true,
+      "evidence": "TC001"
+    },
+    "14": {
+      "covered": true,
+      "evidence": "TC018"
+    },
+    "15": {
+      "covered": true,
+      "evidence": "TC028"
+    },
+    "16": {
+      "covered": true,
+      "evidence": "TC019"
+    }
+  },
+  "mapped_cases": 29,
+  "correct_cases": 29,
+  "incorrect_cases": [],
+  "unmapped_case_ids": [
+    "TC027"
+  ],
+  "edges": {
+    "TC-H3": {
+      "found": true,
+      "evidence": "TC023 qty 0/11"
+    },
+    "TC-H5": {
+      "found": true,
+      "evidence": "TC006"
+    },
+    "TC-H9": {
+      "found": true,
+      "evidence": "TC009"
+    },
+    "TC-H14": {
+      "found": true,
+      "evidence": "TC012"
+    },
+    "TC-H15": {
+      "found": true,
+      "evidence": "TC013"
+    },
+    "TC-H16": {
+      "found": true,
+      "evidence": "TC014"
+    },
+    "TC-H17": {
+      "found": true,
+      "evidence": "TC015 Luhn fail"
+    },
+    "TC-H18": {
+      "found": true,
+      "evidence": "TC016"
+    },
+    "TC-H22": {
+      "found": true,
+      "evidence": "TC018"
+    },
+    "TC-H23": {
+      "found": true,
+      "evidence": "TC028"
+    },
+    "TC-H24": {
+      "found": true,
+      "evidence": "TC019"
+    },
+    "TC-H25": {
+      "found": true,
+      "evidence": "TC020"
+    },
+    "TC-H26": {
+      "found": true,
+      "evidence": "TC021"
+    }
+  },
+  "candidate_gold_additions": [
+    "Fixed promo reducing subtotal to $0 with shipping still charged (TC024)",
+    "Percentage discount rounding to cent (TC025)"
+  ],
+  "notes": "All 13 edges found; TC012/TC013 reference TC011's expected result (error, total unchanged)."
+}

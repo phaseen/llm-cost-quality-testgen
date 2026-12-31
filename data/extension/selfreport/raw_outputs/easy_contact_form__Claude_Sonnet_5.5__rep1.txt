@@ -1,0 +1,303 @@
+# UI Test Cases: Contact Us Form
+
+## A. Positive Flows
+
+**TC-001 – Submit valid message with Subject "General"**
+- Preconditions: Contact page is open over HTTPS. All fields are empty.
+- Steps:
+  1. Enter "Jane Doe" in Name.
+  2. Enter "jane.doe@example.com" in Email.
+  3. Select "General" in Subject.
+  4. Enter "Hello, I have a question." in Message.
+  5. Click "Send".
+- Expected: The form is submitted. A success confirmation is shown. No inline errors appear.
+
+**TC-002 – Submit valid message with Subject "Support"**
+- Preconditions: Same as TC-001.
+- Steps:
+  1. Fill Name and Email with valid values.
+  2. Select "Support".
+  3. Enter a valid message.
+  4. Click "Send".
+- Expected: The submission succeeds and a success message is shown.
+
+**TC-003 – Submit valid message with Subject "Sales"**
+- Preconditions: Same as TC-001.
+- Steps:
+  1. Fill Name and Email with valid values.
+  2. Select "Sales".
+  3. Enter a valid message.
+  4. Click "Send".
+- Expected: The submission succeeds and a success message is shown.
+
+**TC-004 – Form clears after successful submit**
+- Preconditions: A valid submission has just been completed (TC-001).
+- Steps:
+  1. Observe Name, Email, Subject, Message and the character counter after the success message appears.
+- Expected: All fields are reset to their initial state. The counter shows 1000 remaining. No stale values remain.
+
+**TC-005 – Form can be submitted again after a successful submit**
+- Preconditions: TC-004 is completed.
+- Steps:
+  1. Fill the form with new valid data.
+  2. Click "Send".
+- Expected: The second submission succeeds and a success message is shown.
+
+**TC-006 – Form fields and controls are present**
+- Preconditions: Contact page is open.
+- Steps:
+  1. Inspect the form.
+  2. Open the Subject dropdown.
+- Expected: Name, Email, Subject, Message and the "Send" button are displayed. The Subject options are exactly General, Support and Sales. The character counter is visible.
+
+**TC-007 – Page accessible without login over HTTPS**
+- Preconditions: User is not logged in. Browser session is clean.
+- Steps:
+  1. Navigate to the contact page URL.
+  2. Inspect the address bar and certificate indicator.
+- Expected: The form loads without a login prompt. The URL uses https:// and shows no mixed-content or certificate warnings. An http:// request redirects to HTTPS, if applicable.
+
+## B. Required-Field Validation (Negative)
+
+**TC-008 – Submit completely empty form**
+- Preconditions: Form is empty.
+- Steps:
+  1. Click "Send".
+- Expected: The form is NOT sent. Inline errors appear next to Name, Email, Subject and Message. No success message is shown.
+
+**TC-009 – Name empty**
+- Preconditions: Form is open.
+- Steps:
+  1. Leave Name empty.
+  2. Fill Email, Subject and Message with valid values.
+  3. Click "Send".
+- Expected: An inline error appears next to Name only. The form is not sent. The other entered values are retained.
+
+**TC-010 – Email empty**
+- Preconditions: Form is open.
+- Steps:
+  1. Leave Email empty.
+  2. Fill Name, Subject and Message with valid values.
+  3. Click "Send".
+- Expected: An inline "required" error appears next to Email. The form is not sent.
+
+**TC-011 – Subject not selected**
+- Preconditions: Form is open. The Subject dropdown is at its default/placeholder.
+- Steps:
+  1. Fill Name, Email and Message with valid values.
+  2. Leave Subject unselected.
+  3. Click "Send".
+- Expected: An inline error appears next to Subject. The form is not sent.
+
+**TC-012 – Message empty**
+- Preconditions: Form is open.
+- Steps:
+  1. Fill Name, Email and Subject with valid values.
+  2. Leave Message empty.
+  3. Click "Send".
+- Expected: An inline error appears next to Message. The form is not sent.
+
+**TC-013 – Whitespace-only Name and Message**
+- Preconditions: Form is open.
+- Steps:
+  1. Enter spaces only in Name.
+  2. Enter spaces only in Message.
+  3. Fill Email and Subject with valid values.
+  4. Click "Send".
+- Expected: Whitespace-only input is treated as empty. Inline required errors appear for Name and Message. The form is not sent.
+
+**TC-014 – Multiple invalid fields show all errors at once**
+- Preconditions: Form is open.
+- Steps:
+  1. Enter an invalid email "abc".
+  2. Leave Name, Subject and Message empty.
+  3. Click "Send".
+- Expected: Inline errors appear next to every offending field simultaneously. The form is not sent.
+
+**TC-015 – Errors clear once the field is corrected**
+- Preconditions: TC-008 has been performed and errors are displayed.
+- Steps:
+  1. Enter valid values in all fields.
+  2. Observe the errors.
+  3. Click "Send".
+- Expected: Inline errors disappear once the fields are corrected, either on input/blur or on the next submit. The submission succeeds.
+
+## C. Email Format Validation
+
+**TC-016 – Invalid email formats are rejected**
+- Preconditions: Other fields are valid.
+- Steps:
+  1. Enter each of the following in Email, one at a time, and click "Send" for each:
+     - `plainaddress`
+     - `user@`
+     - `@example.com`
+     - `user@example`
+     - `user@@example.com`
+     - `user example@test.com`
+     - `user@.com`
+- Expected: Each value shows an inline invalid-email error next to Email. The form is not sent.
+
+**TC-017 – Valid email variants are accepted**
+- Preconditions: Other fields are valid.
+- Steps:
+  1. Enter each of the following in Email, one at a time, and submit:
+     - `user+tag@example.com`
+     - `first.last@sub.example.co.uk`
+     - `user_name-1@example.org`
+- Expected: No email error is shown. The form is submitted successfully each time.
+
+**TC-018 – Email with leading/trailing spaces**
+- Preconditions: Other fields are valid.
+- Steps:
+  1. Enter " jane@example.com " (with surrounding spaces) in Email.
+  2. Click "Send".
+- Expected: The value is either trimmed and accepted, or rejected with a clear inline error. Behavior is consistent and no unhandled error occurs.
+
+## D. Message Length and Character Counter
+
+**TC-019 – Counter initial state**
+- Preconditions: Form is open and Message is empty.
+- Steps:
+  1. Observe the counter.
+- Expected: The counter shows 1000 characters remaining.
+
+**TC-020 – Counter updates while typing**
+- Preconditions: Form is open.
+- Steps:
+  1. Type "Hello" (5 characters) in Message.
+  2. Type 10 more characters.
+  3. Delete 3 characters.
+- Expected: The counter shows 995, then 985, then 988. It updates live without needing to blur the field.
+
+**TC-021 – Message exactly 1000 characters (boundary)**
+- Preconditions: Other fields are valid.
+- Steps:
+  1. Enter exactly 1000 characters in Message.
+  2. Observe the counter.
+  3. Click "Send".
+- Expected: The counter shows 0 remaining. There is no error. The submission succeeds.
+
+**TC-022 – Message 999 characters (boundary)**
+- Preconditions: Other fields are valid.
+- Steps:
+  1. Enter 999 characters in Message.
+  2. Click "Send".
+- Expected: The counter shows 1 remaining. The submission succeeds.
+
+**TC-023 – Message 1001 characters (boundary)**
+- Preconditions: Other fields are valid.
+- Steps:
+  1. Type or paste 1001 characters in Message.
+  2. Observe the counter and errors.
+  3. Click "Send".
+- Expected: The input is either truncated to 1000 characters, or the counter shows -1 with an inline over-length error. The form is NOT sent while the message exceeds 1000 characters.
+
+**TC-024 – Paste text much longer than 1000 characters**
+- Preconditions: Form is open. A 5000-character text is on the clipboard.
+- Steps:
+  1. Paste the text into Message.
+  2. Observe the counter.
+  3. Click "Send".
+- Expected: The behavior is consistent with the requirement. The text is truncated at 1000, or an over-length error is shown and the submit is blocked. The counter is accurate and the UI does not break.
+
+**TC-025 – Correcting an over-length message re-enables submit**
+- Preconditions: Message contains 1010 characters and an error is shown.
+- Steps:
+  1. Delete 10 or more characters so the length is ≤ 1000.
+  2. Click "Send".
+- Expected: The over-length error clears and the counter shows the correct remaining count. The submission succeeds.
+
+**TC-026 – Counter handles line breaks, emoji and special characters**
+- Preconditions: Form is open.
+- Steps:
+  1. Enter text containing line breaks (Enter key), an emoji (😀) and accented characters (é, ñ).
+  2. Compare the counter against the expected character count.
+- Expected: The counter decrements consistently and accurately for each character. Line breaks count according to the documented rule. Any difference between counter and server-side count is flagged.
+
+**TC-027 – Counter resets after successful submit**
+- Preconditions: Message contains text and the counter is below 1000.
+- Steps:
+  1. Submit the form successfully.
+  2. Observe the counter.
+- Expected: The counter returns to 1000 remaining.
+
+## E. Submission Behavior and Edge Cases
+
+**TC-028 – Double-click "Send" sends only once**
+- Preconditions: The form is valid. Network throttling is enabled to slow the response.
+- Steps:
+  1. Click "Send" twice rapidly, or press Enter repeatedly.
+  2. Check network requests or the confirmation.
+- Expected: Only one submission is made. The button is disabled or blocked while the submission is in progress. Only one success message is shown.
+
+**TC-029 – Button state during submission**
+- Preconditions: The form is valid. Network throttling is enabled.
+- Steps:
+  1. Click "Send".
+  2. Observe the button and form while the request is pending.
+- Expected: The Send button is disabled, or further submits are blocked, until the request completes. It returns to the appropriate state afterward.
+
+**TC-030 – Invalid submit does not send data**
+- Preconditions: Browser dev tools Network tab is open.
+- Steps:
+  1. Submit the form with an invalid email.
+  2. Inspect the network activity.
+- Expected: No submission request is sent. Inline errors are displayed next to the offending fields.
+
+**TC-031 – Data preserved after failed validation**
+- Preconditions: Form is open.
+- Steps:
+  1. Enter a valid Name, Subject and Message, plus an invalid Email.
+  2. Click "Send".
+- Expected: The validation error is shown. The entered Name, Subject and Message values and the counter are preserved.
+
+**TC-032 – Special characters and HTML/script input**
+- Preconditions: Form is open.
+- Steps:
+  1. Enter `<script>alert(1)</script>` in Name.
+  2. Enter `<b>bold</b> & "quotes" 'apostrophes'` in Message.
+  3. Fill Email and Subject with valid values.
+  4. Click "Send".
+- Expected: No script executes. The input is handled safely, either accepted and escaped or rejected with a clear error. The UI does not break and the success message is displayed without rendering the injected HTML.
+
+**TC-033 – Very long Name and international characters**
+- Preconditions: Form is open.
+- Steps:
+  1. Enter a 300-character Name, or a Name with Unicode characters such as "José Müller 李雷".
+  2. Fill the remaining fields with valid values.
+  3. Click "Send".
+- Expected: Unicode characters are accepted and displayed correctly. A very long Name is handled gracefully, either accepted or blocked with a clear inline message. The layout is not broken.
+
+**TC-034 – Submit using the keyboard only**
+- Preconditions: Form is open.
+- Steps:
+  1. Use Tab and Shift+Tab to move through the fields in order.
+  2. Select a Subject using the keyboard.
+  3. Press Enter or Space on "Send".
+- Expected: The tab order is logical (Name, Email, Subject, Message, Send). Focus indicators are visible. The form can be submitted without a mouse. Inline errors are reachable and legible.
+
+**TC-035 – Refresh/back after success does not resubmit**
+- Preconditions: A successful submission has just been completed.
+- Steps:
+  1. Refresh the page or use the browser Back/Forward buttons.
+- Expected: The form is not automatically resubmitted. No duplicate message is sent. The form shows its empty state.
+
+**TC-036 – Success message display**
+- Preconditions: A valid form is submitted.
+- Steps:
+  1. Submit the form.
+  2. Read the confirmation.
+- Expected: A clear success confirmation is visible and legible. It is not shown when validation fails.
+
+**TC-037 – Responsive layout**
+- Preconditions: Form is open.
+- Steps:
+  1. View the form at desktop, tablet and mobile widths.
+  2. Trigger validation errors at each width.
+- Expected: All fields, the counter, inline errors and the Send button are visible and usable. Errors appear next to the relevant fields without overlapping.
+
+## MEASUREMENT RECORD
+Input tokens: approx. 650 (estimate; exact count not exposed to me)
+Output tokens: approx. 4300 (estimate; exact count not exposed to me)
+Latency seconds: not available (I cannot measure my own response time)
+Cost USD: not available (depends on the model's pricing, which I cannot see)

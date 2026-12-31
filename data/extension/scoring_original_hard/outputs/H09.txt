@@ -1,0 +1,268 @@
+# Checkout with Payment: UI Test Cases
+
+**Test data used throughout**
+- Signed-in customer with at least one saved US address
+- Cart item A: "Trail Backpack", $40.00, qty 1. Cart item B: "Water Bottle", $10.00, qty 1. Subtotal $50.00 unless stated otherwise.
+- Shipping: Standard $0, Express $12.00, Overnight $25.00
+- Promo codes: `SAVE10` (valid, 10% off), `FLAT5` (valid, $5 fixed), `EXPIRED20` (expired), `USEDONCE` (already redeemed by this customer), `NOTACODE` (invalid)
+- Cards: `4111 1111 1111 1111` (gateway approves), `4000 0000 0000 0002` (gateway declines), `4111 1111 1111 1112` (fails Luhn)
+- Postal formats: US = 5 digits; UK = `SW1A 1AA`
+
+---
+
+## 1. Cart Review (FR-1)
+
+**CHK-CART-01: Cart review displays item name, unit price, quantity, and subtotal**
+- Preconditions: Customer is signed in and has Trail Backpack (qty 1) and Water Bottle (qty 1) in the cart.
+- Steps:
+  1. Open the cart and click "Checkout".
+  2. Observe the cart-review step.
+- Expected: Each item shows its name, unit price, and quantity. Subtotal shows $50.00.
+
+**CHK-CART-02: Increasing quantity updates line total and subtotal**
+- Preconditions: Same as CHK-CART-01.
+- Steps:
+  1. On the cart-review step, change Water Bottle quantity from 1 to 3.
+  2. Confirm the change.
+- Expected: Line total becomes $30.00. Subtotal becomes $70.00. The change persists after a page refresh.
+
+**CHK-CART-03: Minimum quantity (1) is accepted**
+- Preconditions: Cart has Water Bottle at qty 2.
+- Steps:
+  1. Set Water Bottle quantity to 1.
+  2. Confirm the change.
+- Expected: Change is accepted. Line total and subtotal update correctly.
+
+**CHK-CART-04: Maximum quantity (10) is accepted**
+- Preconditions: Cart has Water Bottle at qty 1.
+- Steps:
+  1. Set Water Bottle quantity to 10.
+  2. Confirm the change.
+- Expected: Change is accepted. Line total is $100.00 and subtotal is $140.00.
+
+**CHK-CART-05: Quantity of 0 is rejected**
+- Preconditions: Cart has Water Bottle at qty 1.
+- Steps:
+  1. Enter 0 in the Water Bottle quantity field.
+  2. Attempt to confirm.
+- Expected: A validation message states the quantity must be between 1 and 10. Quantity and totals are unchanged. Item is not removed silently.
+
+**CHK-CART-06: Quantity above 10 is rejected**
+- Preconditions: Cart has Water Bottle at qty 1.
+- Steps:
+  1. Enter 11 in the quantity field.
+  2. Attempt to confirm.
+- Expected: Validation message appears. Quantity and totals are unchanged.
+
+**CHK-CART-07: Non-integer and non-numeric quantities are rejected**
+- Preconditions: Cart has Water Bottle at qty 1.
+- Steps:
+  1. Enter `abc` in the quantity field and attempt to confirm.
+  2. Enter `2.5` and attempt to confirm.
+  3. Enter `-1` and attempt to confirm.
+- Expected: Each input is rejected with a validation message. Quantity and totals are unchanged.
+
+**CHK-CART-08: Removing an item updates the list and totals**
+- Preconditions: Cart has Trail Backpack and Water Bottle.
+- Steps:
+  1. Click "Remove" on Water Bottle.
+  2. Confirm removal if a dialog appears.
+- Expected: Water Bottle disappears. Subtotal becomes $40.00. The item stays removed after refresh.
+
+**CHK-CART-09: Removing the last item empties the cart and blocks checkout**
+- Preconditions: Cart has only Water Bottle.
+- Steps:
+  1. Click "Remove" on Water Bottle.
+  2. Observe the checkout controls.
+- Expected: Cart shows an empty state. "Checkout" or "Continue" is disabled, or clicking it shows a message that the cart is empty. No checkout steps are reachable.
+
+**CHK-CART-10: Direct URL access to checkout with an empty cart is blocked**
+- Preconditions: Cart is empty.
+- Steps:
+  1. Enter the checkout URL (for example `/checkout/address`) directly in the address bar.
+- Expected: The customer is redirected to the cart or shown an empty-cart message. The address, shipping, and payment steps are not displayed.
+
+**CHK-CART-11: Changing quantity after a promo code is applied recalculates the discount**
+- Preconditions: Cart subtotal $50.00. `SAVE10` applied (10% discount, $5.00).
+- Steps:
+  1. Change Water Bottle quantity from 1 to 3.
+- Expected: Subtotal becomes $70.00. Discount becomes $7.00 (10%). Total is recalculated accordingly. The promo code remains applied.
+
+---
+
+## 2. Shipping Address (FR-2)
+
+**CHK-ADDR-01: Selecting a saved address allows progression to shipping**
+- Preconditions: Customer has at least one saved address.
+- Steps:
+  1. On the address step, select the saved address.
+  2. Click "Continue".
+- Expected: Selected address is highlighted. The shipping step is displayed.
+
+**CHK-ADDR-02: Entering a valid new address allows progression**
+- Preconditions: Customer is on the address step with no saved address selected.
+- Steps:
+  1. Choose "Add new address".
+  2. Enter name "Jane Doe", line 1 "12 Oak St", city "Austin", state "TX", postal code "73301", country "United States".
+  3. Click "Continue".
+- Expected: No errors appear. The shipping step is displayed. The address shown in the summary matches the entry.
+
+**CHK-ADDR-03: Submitting an empty new address shows errors for all required fields**
+- Preconditions: "Add new address" is open with all fields blank.
+- Steps:
+  1. Click "Continue" without entering anything.
+- Expected: Each of name, line 1, city, state/region, postal code, and country shows a "required" message. The customer cannot proceed.
+
+**CHK-ADDR-04: Each required field blocks progression when left empty**
+- Preconditions: Valid values are entered in all address fields.
+- Steps:
+  1. Clear the name field and click "Continue".
+  2. Repeat for line 1, city, state/region, postal code, and country, one field at a time.
+- Expected: Each time, the customer is blocked and sees a required-field message for the cleared field only.
+
+**CHK-ADDR-05: Whitespace-only values are rejected as empty**
+- Preconditions: Address form is open.
+- Steps:
+  1. Enter three spaces in the name field. Enter three spaces in line 1.
+  2. Click "Continue".
+- Expected: Both fields are rejected as required. The customer cannot proceed.
+
+**CHK-ADDR-06: US postal code with invalid format is rejected**
+- Preconditions: Country is "United States". All other fields are valid.
+- Steps:
+  1. Enter `ABCDE` as postal code and click "Continue".
+  2. Enter `1234` and click "Continue".
+  3. Enter `123456` and click "Continue".
+- Expected: Each attempt is blocked with a message stating the postal code format is invalid for the United States.
+
+**CHK-ADDR-07: UK postal code is validated against UK format**
+- Preconditions: Country is "United Kingdom". All other fields are valid.
+- Steps:
+  1. Enter `SW1A 1AA` and click "Continue".
+  2. Go back and enter `12345` and click "Continue".
+- Expected: `SW1A 1AA` is accepted. `12345` is rejected with a UK format message.
+
+**CHK-ADDR-08: Changing country re-validates the postal code**
+- Preconditions: Country is "United States" with postal code `73301` entered.
+- Steps:
+  1. Change country to "United Kingdom".
+  2. Observe the postal code field.
+- Expected: The postal code is re-validated against UK rules. `73301` is flagged as invalid. The customer cannot proceed until a valid UK postal code is entered.
+
+**CHK-ADDR-09: Overlong name is handled at the field limit**
+- Preconditions: Address form is open with all other fields valid.
+- Steps:
+  1. Enter a name of exactly the maximum allowed length (per field spec, for example 100 characters). Click "Continue".
+  2. Enter a name one character longer and click "Continue".
+- Expected: The maximum-length name is accepted. The one-over-limit name is blocked with a length message, or the input is capped at the limit. Either way, no silent truncation occurs without notice.
+
+**CHK-ADDR-10: Special characters in name and city are handled safely**
+- Preconditions: Address form is open.
+- Steps:
+  1. Enter name `O'Brien-<script>alert(1)</script>` and city `São Paulo`. Click "Continue".
+- Expected: Accented characters and apostrophes/hyphens are accepted if permitted by the spec. Script tags are not executed and are either rejected or stored and rendered as text. No script runs on any subsequent page.
+
+**CHK-ADDR-11: Validation errors are clear and move focus to the first error**
+- Preconditions: Address form is open with several invalid fields.
+- Steps:
+  1. Click "Continue".
+  2. Observe the messages and keyboard focus.
+- Expected: Each error message is adjacent to its field and describes the problem. Focus moves to the first invalid field.
+
+---
+
+## 3. Shipping Method (FR-3)
+
+**CHK-SHIP-01: Standard shipping adds $0 and leaves the total unchanged**
+- Preconditions: Subtotal $50.00. No promo applied.
+- Steps:
+  1. On the shipping step, select "Standard".
+  2. Observe the order summary.
+- Expected: Shipping shows $0.00. Order total is $50.00.
+
+**CHK-SHIP-02: Express adds its flat fee to the total**
+- Preconditions: Subtotal $50.00. No promo applied.
+- Steps:
+  1. Select "Express".
+- Expected: Shipping shows $12.00. Order total is $62.00.
+
+**CHK-SHIP-03: Overnight adds its flat fee to the total**
+- Preconditions: Subtotal $50.00. No promo applied.
+- Steps:
+  1. Select "Overnight".
+- Expected: Shipping shows $25.00. Order total is $75.00.
+
+**CHK-SHIP-04: Switching methods repeatedly recalculates without accumulating charges**
+- Preconditions: Subtotal $50.00.
+- Steps:
+  1. Select Express, then Overnight, then Standard, then Express.
+- Expected: After each selection, the shipping charge and total match only the currently selected method. Final total is $62.00 with Express selected.
+
+**CHK-SHIP-05: A shipping method must be selected to continue**
+- Preconditions: No shipping method is preselected.
+- Steps:
+  1. Click "Continue" without selecting a method.
+- Expected: Customer is blocked with a message to choose a shipping method.
+
+**CHK-SHIP-06: Shipping cost on the payment step matches the selected method**
+- Preconditions: Express selected.
+- Steps:
+  1. Continue to the payment step.
+  2. Compare the shipping line and total against the shipping-step selection.
+- Expected: Shipping shows $12.00. Total matches the value shown on the shipping step.
+
+---
+
+## 4. Promo Code (FR-4)
+
+**CHK-PROMO-01: Valid percentage code applies a discount and updates the total**
+- Preconditions: Subtotal $50.00, Standard shipping.
+- Steps:
+  1. Enter `SAVE10` in the promo field.
+  2. Click "Apply".
+- Expected: Discount line shows -$5.00 (10%). Total becomes $45.00. A success message is shown. The code is displayed as applied.
+
+**CHK-PROMO-02: Valid fixed-amount code applies a discount and updates the total**
+- Preconditions: Subtotal $50.00, Standard shipping.
+- Steps:
+  1. Enter `FLAT5` and click "Apply".
+- Expected: Discount line shows -$5.00. Total becomes $45.00.
+
+**CHK-PROMO-03: Invalid code shows an error and leaves the total unchanged**
+- Preconditions: Subtotal $50.00. No promo applied.
+- Steps:
+  1. Enter `NOTACODE` and click "Apply".
+- Expected: An "invalid promo code" error appears. No discount is applied. Total remains $50.00.
+
+**CHK-PROMO-04: Expired code shows an error and leaves the total unchanged**
+- Preconditions: Subtotal $50.00.
+- Steps:
+  1. Enter `EXPIRED20` and click "Apply".
+- Expected: An "expired" error appears. Total remains $50.00.
+
+**CHK-PROMO-05: Already-used code shows an error and leaves the total unchanged**
+- Preconditions: Subtotal $50.00. Customer has previously redeemed `USEDONCE`.
+- Steps:
+  1. Enter `USEDONCE` and click "Apply".
+- Expected: A "code already used" error appears. Total remains $50.00.
+
+**CHK-PROMO-06: Only one promo code can be active at a time**
+- Preconditions: `SAVE10` is applied.
+- Steps:
+  1. Enter `FLAT5` and click "Apply".
+- Expected: Either the second code is rejected with a message that only one code may be used, or it replaces the first. In either case, exactly one discount line is shown and the total reflects only one discount ($45.00 for `SAVE10`, or $45.00 for `FLAT5`). Discounts never stack.
+
+**CHK-PROMO-07: Submitting an empty promo field shows a validation message**
+- Preconditions: Promo field is empty.
+- Steps:
+  1. Click "Apply".
+- Expected: A message asks for a code. No request changes the total. Total remains unchanged.
+
+**CHK-PROMO-08: Code with surrounding whitespace is handled consistently**
+- Preconditions: Subtotal $50.00.
+- Steps:
+  1. Enter `  SAVE10  ` (with leading and trailing spaces) and click "Apply".
+- Expected: Whitespace is trimmed and the code is applied, or it is rejected with a clear message. Behavior is consistent with the product's stated rule, and the total is correct in either case.
+
+**CHK-PROMO-09: Fixed discount larger than the subtotal does not produce a negative total**
+- Preconditions: Subtotal $3.00 (Water Bottle at qty 1, Trail Backp

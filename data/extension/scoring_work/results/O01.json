@@ -1,0 +1,102 @@
+{
+  "blind_id": "O01",
+  "brd": "medium_password_reset",
+  "truncated": false,
+  "total_cases_in_output": 30,
+  "areas": {
+    "1": {
+      "covered": true,
+      "evidence": "TC001, TC002"
+    },
+    "2": {
+      "covered": true,
+      "evidence": "TC003"
+    },
+    "3": {
+      "covered": true,
+      "evidence": "TC004, TC022"
+    },
+    "4": {
+      "covered": true,
+      "evidence": "TC008, TC030"
+    },
+    "5": {
+      "covered": true,
+      "evidence": "TC009, TC029"
+    },
+    "6": {
+      "covered": true,
+      "evidence": "TC010, TC024, TC027"
+    },
+    "7": {
+      "covered": true,
+      "evidence": "TC011"
+    },
+    "8": {
+      "covered": true,
+      "evidence": "TC013, TC014, TC015"
+    },
+    "9": {
+      "covered": true,
+      "evidence": "TC016"
+    },
+    "10": {
+      "covered": true,
+      "evidence": "TC017"
+    },
+    "11": {
+      "covered": true,
+      "evidence": "TC012, TC018, TC019, TC020"
+    },
+    "12": {
+      "covered": true,
+      "evidence": "TC005, TC006, TC023"
+    }
+  },
+  "mapped_cases": 25,
+  "correct_cases": 25,
+  "incorrect_cases": [],
+  "unmapped_case_ids": [
+    "TC007",
+    "TC021",
+    "TC025",
+    "TC026",
+    "TC028"
+  ],
+  "edges": {
+    "TC-M3": {
+      "found": true,
+      "evidence": "TC004, TC022"
+    },
+    "TC-M5": {
+      "found": true,
+      "evidence": "TC009"
+    },
+    "TC-M6": {
+      "found": true,
+      "evidence": "TC010 reuse after reset"
+    },
+    "TC-M7": {
+      "found": true,
+      "evidence": "TC011"
+    },
+    "TC-M9": {
+      "found": true,
+      "evidence": "TC016"
+    },
+    "TC-M13": {
+      "found": true,
+      "evidence": "TC010, TC018"
+    },
+    "TC-M14": {
+      "found": true,
+      "evidence": "TC005 6th blocked"
+    }
+  },
+  "candidate_gold_additions": [
+    "Rate limit window resets after one hour (TC006)",
+    "Same link open in two tabs: second save rejected after first succeeds (TC024)",
+    "Expiry boundary at 29:59 valid / 30:00 expired (TC029, TC030)"
+  ],
+  "notes": "All 12 areas and 7 edges covered. Unmapped: HTTPS (TC007, TC021), request-form email format/trim (TC025, TC026), admin-change invalidation (TC028, out of scope)."
+}

@@ -1,0 +1,348 @@
+**UI Test Cases – Shopping‑Cart Checkout with Payment**
+
+---
+
+### TC001 – End‑to‑End Checkout (Standard Shipping, No Promo, Valid Card)  
+- **Preconditions:**  
+  - User is signed in.  
+  - Cart contains at least one item (quantity 1‑10).  
+  - User has at least one saved shipping address.  
+- **Steps:**  
+  1. Click **Checkout** from the cart page → Cart‑Review step is displayed.  
+  2. Verify item list, unit price, quantity, and subtotal are correct.  
+  3. Click **Continue** to go to **Shipping Address** step.  
+  4. Select a saved address and click **Continue**.  
+  5. On **Shipping Method** step, select **Standard (Free)** and click **Continue**.  
+  6. On **Payment** step, enter a valid credit‑card number (passes Luhn), future expiry, 3‑digit CVV, and cardholder name.  
+  7. Click **Place order**.  
+- **Expected Result:**  
+  - Mocked gateway returns **Approve**.  
+  - Order is created, cart is cleared.  
+  - Confirmation page shows an order number and an itemized total that equals the total displayed on the Payment step.  
+
+---
+
+### TC002 – Checkout with Express Shipping & Percentage Promo Code  
+- **Preconditions:** Same as TC001; a valid promo code **PERC10** (10 % off) exists and is unused.  
+- **Steps:**  
+  1. Perform steps 1‑4 of TC001.  
+  2. On **Shipping Method**, select **Express** (flat fee $5) and click **Continue**.  
+  3. In the **Promo Code** field, enter **PERC10** and click **Apply**.  
+  4. Verify discount amount = 10 % of subtotal, shipping = $5, and total = subtotal – discount + $5.  
+  5. Complete payment with a valid card and place the order.  
+- **Expected Result:**  
+  - Discount is applied, total updates correctly, and the confirmation page shows the same calculated total.  
+
+---
+
+### TC003 – Checkout with Overnight Shipping & Fixed‑Amount Promo Code  
+- **Preconditions:** Cart has items, a valid promo code **FIX5** ($5 off) exists and is unused.  
+- **Steps:**  
+  1. Navigate through Cart‑Review → Shipping Address (select saved) → Shipping Method.  
+  2. Choose **Overnight** (flat fee $15) and click **Continue**.  
+  3. Apply promo code **FIX5**.  
+  4. Verify discount = $5, shipping = $15, total = subtotal – $5 + $15.  
+  5. Complete payment with a valid card.  
+- **Expected Result:**  
+  - Order created, totals on confirmation match the payment step, and the $5 discount is reflected.  
+
+---
+
+### TC004 – Change Item Quantity Within Allowed Range (1‑10)  
+- **Preconditions:** Cart contains an item with quantity 2.  
+- **Steps:**  
+  1. On **Cart‑Review**, change quantity to **7** and press **Update**.  
+  2. Observe subtotal update.  
+  3. Click **Continue** to Shipping Address and proceed to Payment (no further changes).  
+- **Expected Result:**  
+  - Subtotal = unit price × 7.  
+  - All subsequent totals (shipping, discount, final total) are calculated from the new subtotal.  
+
+---
+
+### TC005 – Remove an Item and Verify Checkout Continuation  
+- **Preconditions:** Cart contains two distinct items.  
+- **Steps:**  
+  1. On **Cart‑Review**, click **Remove** for one item.  
+  2. Verify the item disappears and subtotal updates.  
+  3. Click **Continue** and complete checkout using any valid path.  
+- **Expected Result:**  
+  - Checkout proceeds normally with the remaining item(s).  
+  - Final total reflects the reduced subtotal.  
+
+---
+
+### TC006 – Prevent Checkout with an Empty Cart  
+- **Preconditions:** Cart is empty.  
+- **Steps:**  
+  1. Click **Checkout** from the empty cart page.  
+- **Expected Result:**  
+  - User is blocked from entering the checkout flow.  
+  - An error/message such as “Your cart is empty” is displayed and **Continue** button is disabled.  
+
+---
+
+### TC007 – Select a Saved Shipping Address  
+- **Preconditions:** User has at least two saved addresses.  
+- **Steps:**  
+  1. From Cart‑Review, click **Continue** → **Shipping Address**.  
+  2. Choose the second saved address radio button.  
+  3. Click **Continue**.  
+- **Expected Result:**  
+  - Selected address details are displayed on the Review step of Shipping Method.  
+  - No validation errors appear.  
+
+---
+
+### TC008 – Enter a New Valid Shipping Address  
+- **Preconditions:** User has no saved address or chooses “Enter new address”.  
+- **Steps:**  
+  1. On **Shipping Address**, click **Enter new address**.  
+  2. Fill all required fields with valid data (e.g., US address, ZIP 12345).  
+  3. Click **Continue**.  
+- **Expected Result:**  
+  - Address passes validation, proceeds to Shipping Method.  
+  - New address is saved for the session (optional).  
+
+---
+
+### TC009 – Invalid Postal Code for Selected Country  
+- **Preconditions:** User selects **Canada** as country.  
+- **Steps:**  
+  1. In **New Address** form, enter postal code **12345** (US format).  
+  2. Click **Continue**.  
+- **Expected Result:**  
+  - Validation error displayed: “Postal code does not match Canada format”.  
+  - User cannot proceed until a valid Canadian postal code (e.g., A1A 1A1) is entered.  
+
+---
+
+### TC010 – Shipping Method Cost Updates Total  
+- **Preconditions:** Cart with items, no promo code applied.  
+- **Steps:**  
+  1. Complete Cart‑Review → Shipping Address (any valid address).  
+  2. On **Shipping Method**, note total displayed with **Standard (Free)** selected.  
+  3. Switch to **Express** and observe total change.  
+  4. Switch to **Overnight** and observe total change.  
+- **Expected Result:**  
+  - Total = subtotal + shipping cost (0, $5, $15 respectively).  
+  - UI updates instantly after each selection.  
+
+---
+
+### TC011 – Apply Invalid Promo Code  
+- **Preconditions:** Valid cart, user on **Payment** step.  
+- **Steps:**  
+  1. Enter promo code **WRONGCODE** and click **Apply**.  
+- **Expected Result:**  
+  - Error message: “Promo code is invalid, expired, or already used.”  
+  - Discount remains $0; total unchanged.  
+
+---
+
+### TC012 – Apply Expired Promo Code  
+- **Preconditions:** Promo code **EXPIRED** exists but is past its expiry date.  
+- **Steps:** Same as TC011 but use **EXPIRED**.  
+- **Expected Result:** Same as TC011 – error shown, no discount applied.  
+
+---
+
+### TC013 – Apply Already‑Used Promo Code  
+- **Preconditions:** Promo code **USEDONCE** has been applied to a previous order by the same user.  
+- **Steps:** Same as TC011 but use **USEDONCE**.  
+- **Expected Result:** Same error, no discount.  
+
+---
+
+### TC014 – Prevent Multiple Promo Codes  
+- **Preconditions:** Valid promo **PERC10** already applied (discount visible).  
+- **Steps:**  
+  1. Attempt to enter another promo code **FIX5** and click **Apply**.  
+- **Expected Result:**  
+  - UI shows message: “Only one promo code can be applied.”  
+  - Existing discount remains; second code is ignored.  
+
+---
+
+### TC015 – Credit Card Number Fails Luhn Check  
+- **Preconditions:** User on **Payment** step.  
+- **Steps:**  
+  1. Enter card number **4111 1111 1111 1112** (fails Luhn).  
+  2. Fill other fields with valid data.  
+  3. Click **Place order**.  
+- **Expected Result:**  
+  - Inline validation error: “Card number is invalid.”  
+  - **Place order** remains disabled until corrected.  
+
+---
+
+### TC016 – Expired Card Expiry Date  
+- **Preconditions:** Payment step.  
+- **Steps:**  
+  1. Enter a valid card number, CVV, name.  
+  2. Set expiry to **01/20** (past date).  
+  3. Click **Place order**.  
+- **Expected Result:**  
+  - Validation error: “Expiry date cannot be in the past.”  
+  - Order cannot be submitted.  
+
+---
+
+### TC017 – CVV Length Outside 3‑4 Digits  
+- **Preconditions:** Payment step.  
+- **Steps:**  
+  1. Enter valid card number, expiry, name.  
+  2. Enter CVV **12** (2 digits) and attempt to place order.  
+- **Expected Result:**  
+  - Validation error: “CVV must be 3 or 4 digits.”  
+
+---
+
+### TC018 – Payment Gateway Decline – Cart Preserved  
+- **Preconditions:** All checkout steps completed, payment details valid, mocked gateway configured to **Decline**.  
+- **Steps:**  
+  1. Click **Place order**.  
+- **Expected Result:**  
+  - Error message: “Payment was declined. Please try another payment method.”  
+  - Order is **not** created.  
+  - User remains on Payment step; **Place order** button re‑enabled.  
+  - Cart contents are unchanged (items still in cart).  
+
+---
+
+### TC019 – Double‑Click “Place order” Does Not Create Duplicate Orders  
+- **Preconditions:** Mocked gateway set to **Approve** with a slight delay (e.g., 2 s).  
+- **Steps:**  
+  1. Click **Place order** twice rapidly.  
+- **Expected Result:**  
+  - After first click, **Place order** becomes disabled (spinner shown).  
+  - Only one request is sent; only one order is created.  
+  - Subsequent click has no effect.  
+
+---
+
+### TC020 – Verify Card Number & CVV Masking After Entry  
+- **Preconditions:** Payment step, user has entered card details.  
+- **Steps:**  
+  1. After entering card number and CVV, move focus away (e.g., click elsewhere).  
+  2. Inspect the input fields (visually or via DOM).  
+- **Expected Result:**  
+  - Card number field shows masked characters (e.g., “•••• •••• •••• 1234”).  
+  - CVV field shows masked characters (e.g., “•••”).  
+  - No plain‑text values are present in the page source.  
+
+---
+
+### TC021 – Session Timeout Mid‑Checkout Returns to Cart with Items Intact  
+- **Preconditions:** User is on **Shipping Method** step; session timeout set to 1 minute for test.  
+- **Steps:**  
+  1. Wait until session expires (or trigger timeout via dev tools).  
+  2. Observe automatic redirect.  
+- **Expected Result:**  
+  - User is redirected to the Cart page.  
+  - All previously added items remain in the cart with original quantities.  
+
+---
+
+### TC022 – Quantity Edge Cases: Minimum (1) and Maximum (10)  
+- **Preconditions:** Cart contains an item.  
+- **Steps:**  
+  1. Change quantity to **1** and update.  
+  2. Verify subtotal = unit price × 1.  
+  3. Change quantity to **10** and update.  
+  4. Verify subtotal = unit price × 10.  
+- **Expected Result:**  
+  - Both updates succeed; totals reflect the correct quantities.  
+
+---
+
+### TC023 – Quantity Outside Allowed Range (0 and 11)  
+- **Preconditions:** Same as TC022.  
+- **Steps:**  
+  1. Attempt to set quantity to **0** and click **Update**.  
+  2. Attempt to set quantity to **11** and click **Update**.  
+- **Expected Result:**  
+  - Validation error displayed: “Quantity must be between 1 and 10.”  
+  - Cart is not updated; previous quantity remains.  
+
+---
+
+### TC024 – Promo Code Reduces Subtotal to Zero – Shipping Still Charged  
+- **Preconditions:** Cart subtotal = $20, valid promo **FIX20** ($20 off).  
+- **Steps:**  
+  1. Apply **FIX20** on Payment step.  
+  2. Select **Express** shipping ($5).  
+  3. Verify total = $5 (shipping only).  
+  4. Complete payment with a valid card.  
+- **Expected Result:**  
+  - Discount applied fully, subtotal becomes $0, shipping added, final total = $5.  
+  - Confirmation page shows $0 items total + $5 shipping.  
+
+---
+
+### TC025 – Percentage Promo Code Rounding Verification  
+- **Preconditions:** Subtotal = $33.33, promo **PERC15** (15 % off).  
+- **Steps:**  
+  1. Apply **PERC15**.  
+  2. Verify discount amount = $5.00 (rounded to two decimals).  
+  3. Verify total = $33.33 – $5.00 + selected shipping.  
+- **Expected Result:**  
+  - Discount is rounded to nearest cent.  
+  - All displayed totals match the calculation.  
+
+---
+
+### TC026 – Country‑Specific Postal Code Validation (UK)  
+- **Preconditions:** User selects **United Kingdom** as country.  
+- **Steps:**  
+  1. Enter postal code **SW1A 1AA** (valid UK format) → Continue.  
+  2. Repeat with **12345** (invalid UK format) → Continue.  
+- **Expected Result:**  
+  - First entry passes validation.  
+  - Second entry shows error: “Postal code does not match United Kingdom format.”  
+
+---
+
+### TC027 – HTTPS Enforcement on All Checkout Pages  
+- **Preconditions:** User navigates to any checkout step.  
+- **Steps:**  
+  1. Observe the URL scheme in the browser address bar.  
+- **Expected Result:**  
+  - URL begins with **https://** for every checkout page (Cart‑Review, Shipping Address, Shipping Method, Payment, Confirmation).  
+
+---
+
+### TC028 – Verify Totals Consistency Between Payment and Confirmation Pages  
+- **Preconditions:** Complete checkout up to Payment step with any combination of shipping & promo.  
+- **Steps:**  
+  1. Record the **Order Total** displayed on the Payment step.  
+  2. Click **Place order** and wait for approval.  
+  3. On the Confirmation page, locate the displayed total.  
+- **Expected Result:**  
+  - Confirmation total exactly matches the total recorded on the Payment step (including cents).  
+
+---
+
+### TC029 – Attempt Checkout with Missing Required Payment Fields  
+- **Preconditions:** User on Payment step, all fields empty.  
+- **Steps:**  
+  1. Click **Place order**.  
+- **Expected Result:**  
+  - Inline validation messages for each required field (Card number, Expiry, CVV, Cardholder name).  
+  - **Place order** remains disabled until all fields are valid.  
+
+---
+
+### TC030 – Payment Gateway Approve with Network Latency – UI Remains Responsive  
+- **Preconditions:** Mocked gateway set to approve after a 5‑second delay.  
+- **Steps:**  
+  1. Click **Place order**.  
+  2. While spinner is shown, attempt to interact with other UI elements (e.g., open help tooltip).  
+- **Expected Result:**  
+  - **Place order** button disabled, spinner visible.  
+  - Other non‑blocking UI elements remain usable.  
+  - After 5 s, order is created and confirmation page appears.  
+
+--- 
+
+*End of test‑case list.*

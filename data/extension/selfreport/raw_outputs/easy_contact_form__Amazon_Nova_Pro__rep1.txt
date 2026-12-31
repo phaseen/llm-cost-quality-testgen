@@ -1,0 +1,95 @@
+### UI Test Cases
+
+1. **Test Case ID: TC-001**
+   **Title: Successful Form Submission**
+   **Preconditions:**
+   - User is on the "Contact us" page.
+   **Steps:**
+   1. Enter a valid name in the "Name" field.
+   2. Enter a valid email in the "Email" field.
+   3. Select a subject from the "Subject" dropdown.
+   4. Enter a message with fewer than 1000 characters in the "Message" field.
+   5. Click the "Send" button.
+   **Expected Result:**
+   - Success message is shown.
+   - Form fields are cleared.
+
+2. **Test Case ID: TC-002**
+   **Title: Missing Name Field**
+   **Preconditions:**
+   - User is on the "Contact us" page.
+   **Steps:**
+   1. Leave the "Name" field empty.
+   2. Enter a valid email in the "Email" field.
+   3. Select a subject from the "Subject" dropdown.
+   4. Enter a message with fewer than 1000 characters in the "Message" field.
+   5. Click the "Send" button.
+   **Expected Result:**
+   - Inline error appears next to the "Name" field.
+   - Form is not submitted.
+
+3. **Test Case ID: TC-003**
+   **Title: Invalid Email Format**
+   **Preconditions:**
+   - User is on the "Contact us" page.
+   **Steps:**
+   1. Enter a valid name in the "Name" field.
+   2. Enter an invalid email (e.g., "invalidemail") in the "Email" field.
+   3. Select a subject from the "Subject" dropdown.
+   4. Enter a message with fewer than 1000 characters in the "Message" field.
+   5. Click the "Send" button.
+   **Expected Result:**
+   - Inline error appears next to the "Email" field.
+   - Form is not submitted.
+
+4. **Test Case ID: TC-004**
+   **Title: Exceeding Message Character Limit**
+   **Preconditions:**
+   - User is on the "Contact us" page.
+   **Steps:**
+   1. Enter a valid name in the "Name" field.
+   2. Enter a valid email in the "Email" field.
+   3. Select a subject from the "Subject" dropdown.
+   4. Enter a message with more than 1000 characters in the "Message" field.
+   5. Click the "Send" button.
+   **Expected Result:**
+   - Inline error appears next to the "Message" field.
+   - Form is not submitted.
+
+5. **Test Case ID: TC-005**
+   **Title: All Fields Empty**
+   **Preconditions:**
+   - User is on the "Contact us" page.
+   **Steps:**
+   1. Leave all fields empty.
+   2. Click the "Send" button.
+   **Expected Result:**
+   - Inline errors appear next to all required fields.
+   - Form is not submitted.
+
+6. **Test Case ID: TC-006**
+   **Title: Character Counter Accuracy**
+   **Preconditions:**
+   - User is on the "Contact us" page.
+   **Steps:**
+   1. Enter text in the "Message" field incrementally.
+   2. Observe the character counter.
+   **Expected Result:**
+   - Character counter accurately reflects the remaining characters.
+
+7. **Test Case ID: TC-007**
+   **Title: Submission During Progress**
+   **Preconditions:**
+   - User is on the "Contact us" page.
+   **Steps:**
+   1. Fill out the form with valid data.
+   2. Click the "Send" button.
+   3. Attempt to click the "Send" button again while the first submission is in progress.
+   **Expected Result:**
+   - Second submission is disabled or blocked.
+
+### MEASUREMENT RECORD
+Input tokens: 342
+Output tokens: 314
+Latency seconds: 0.45
+Cost USD: 0.03

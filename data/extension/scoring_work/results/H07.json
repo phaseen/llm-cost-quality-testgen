@@ -1,0 +1,144 @@
+{
+  "blind_id": "H07",
+  "brd": "hard_checkout",
+  "truncated": true,
+  "total_cases_in_output": 62,
+  "areas": {
+    "1": {
+      "covered": true,
+      "evidence": "TC-004"
+    },
+    "2": {
+      "covered": true,
+      "evidence": "TC-005..011"
+    },
+    "3": {
+      "covered": true,
+      "evidence": "TC-012"
+    },
+    "4": {
+      "covered": true,
+      "evidence": "TC-013/014"
+    },
+    "5": {
+      "covered": true,
+      "evidence": "TC-015"
+    },
+    "6": {
+      "covered": true,
+      "evidence": "TC-016/017/018"
+    },
+    "7": {
+      "covered": true,
+      "evidence": "TC-019/020/021"
+    },
+    "8": {
+      "covered": true,
+      "evidence": "TC-024..028"
+    },
+    "9": {
+      "covered": true,
+      "evidence": "TC-030/031"
+    },
+    "10": {
+      "covered": true,
+      "evidence": "TC-032/033/034"
+    },
+    "11": {
+      "covered": true,
+      "evidence": "TC-035"
+    },
+    "12": {
+      "covered": true,
+      "evidence": "TC-043..054"
+    },
+    "13": {
+      "covered": true,
+      "evidence": "TC-056, TC-001"
+    },
+    "14": {
+      "covered": true,
+      "evidence": "TC-057"
+    },
+    "15": {
+      "covered": true,
+      "evidence": "TC-002 formula, TC-062"
+    },
+    "16": {
+      "covered": true,
+      "evidence": "TC-055/059"
+    }
+  },
+  "mapped_cases": 55,
+  "correct_cases": 55,
+  "incorrect_cases": [],
+  "unmapped_case_ids": [
+    "TC-022",
+    "TC-023",
+    "TC-037",
+    "TC-038",
+    "TC-039",
+    "TC-041",
+    "TC-042"
+  ],
+  "edges": {
+    "TC-H3": {
+      "found": true,
+      "evidence": "TC-009/010 qty 11, 0, -1"
+    },
+    "TC-H5": {
+      "found": true,
+      "evidence": "TC-013/014"
+    },
+    "TC-H9": {
+      "found": true,
+      "evidence": "TC-020"
+    },
+    "TC-H14": {
+      "found": true,
+      "evidence": "TC-033"
+    },
+    "TC-H15": {
+      "found": true,
+      "evidence": "TC-034"
+    },
+    "TC-H16": {
+      "found": true,
+      "evidence": "TC-035"
+    },
+    "TC-H17": {
+      "found": true,
+      "evidence": "TC-045 Luhn, TC-046 length"
+    },
+    "TC-H18": {
+      "found": true,
+      "evidence": "TC-049"
+    },
+    "TC-H22": {
+      "found": true,
+      "evidence": "TC-057"
+    },
+    "TC-H23": {
+      "found": true,
+      "evidence": "TC-062, TC-001"
+    },
+    "TC-H24": {
+      "found": true,
+      "evidence": "TC-059"
+    },
+    "TC-H25": {
+      "found": true,
+      "evidence": "TC-055"
+    },
+    "TC-H26": {
+      "found": false,
+      "evidence": ""
+    }
+  },
+  "candidate_gold_additions": [
+    "Retry succeeds after a decline with selections retained (TC-058)",
+    "Changing country re-validates postal code (TC-021)",
+    "CVV length boundaries 2/3/4/5 digits (TC-052)"
+  ],
+  "notes": "Output cut off at TC-063 title; scored 62 complete cases. No session-timeout case among complete cases."
+}

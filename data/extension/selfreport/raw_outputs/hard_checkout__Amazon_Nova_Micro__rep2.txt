@@ -1,0 +1,130 @@
+### UI Test Cases for Shopping-Cart Checkout with Payment
+
+#### Test Case 1: Successful Checkout with Valid Payment
+- **ID**: TC001
+- **Title**: Checkout with valid payment details
+- **Preconditions**:
+  - A signed-in customer with items in the cart.
+- **Steps**:
+  1. Navigate to the cart review step.
+  2. Verify item details and subtotal.
+  3. Proceed to the shipping address step.
+  4. Enter a valid shipping address.
+  5. Proceed to the shipping method step.
+  6. Select a shipping method.
+  7. Proceed to the promo code step.
+  8. Enter a valid promo code (if applicable).
+  9. Proceed to the payment step.
+  10. Enter valid payment details.
+  11. Click "Place order".
+- **Expected Result**:
+  - The confirmation page is displayed with the correct order number and final total.
+
+#### Test Case 2: Checkout with Invalid Payment Details
+- **ID**: TC002
+- **Title**: Checkout with invalid payment details
+- **Preconditions**:
+  - A signed-in customer with items in the cart.
+- **Steps**:
+  1. Navigate to the cart review step.
+  2. Verify item details and subtotal.
+  3. Proceed to the shipping address step.
+  4. Enter a valid shipping address.
+  5. Proceed to the shipping method step.
+  6. Select a shipping method.
+  7. Proceed to the promo code step.
+  8. Enter a valid promo code (if applicable).
+  9. Proceed to the payment step.
+  10. Enter invalid payment details (e.g., incorrect card number, expired date, incorrect CVV).
+  11. Click "Place order".
+- **Expected Result**:
+  - An error message is displayed without creating an order or clearing the cart.
+
+#### Test Case 3: Empty Cart Checkout
+- **ID**: TC003
+- **Title**: Checkout with empty cart
+- **Preconditions**:
+  - A signed-in customer with an empty cart.
+- **Steps**:
+  1. Navigate to the cart review step.
+- **Expected Result**:
+  - An error message is displayed preventing checkout.
+
+#### Test Case 4: Invalid Promo Code
+- **ID**: TC004
+- **Title**: Apply invalid promo code
+- **Preconditions**:
+  - A signed-in customer with items in the cart.
+- **Steps**:
+  1. Navigate to the cart review step.
+  2. Verify item details and subtotal.
+  3. Proceed to the shipping address step.
+  4. Enter a valid shipping address.
+  5. Proceed to the shipping method step.
+  6. Select a shipping method.
+  7. Proceed to the promo code step.
+  8. Enter an invalid promo code.
+  9. Proceed to the payment step.
+  10. Enter valid payment details.
+  11. Click "Place order".
+- **Expected Result**:
+  - An error message is displayed without changing the total or creating an order.
+
+#### Test Case 5: Valid Promo Code
+- **ID**: TC005
+- **Title**: Apply valid promo code
+- **Preconditions**:
+  - A signed-in customer with items in the cart.
+- **Steps**:
+  1. Navigate to the cart review step.
+  2. Verify item details and subtotal.
+  3. Proceed to the shipping address step.
+  4. Enter a valid shipping address.
+  5. Proceed to the shipping method step.
+  6. Select a shipping method.
+  7. Proceed to the promo code step.
+  8. Enter a valid promo code.
+  9. Proceed to the payment step.
+  10. Enter valid payment details.
+  11. Click "Place order".
+- **Expected Result**:
+  - The total is updated with the discount applied, and the confirmation page displays the correct total.
+
+#### Test Case 6: Payment Validation
+- **ID**: TC006
+- **Title**: Payment field validation
+- **Preconditions**:
+  - A signed-in customer with items in the cart.
+- **Steps**:
+  1. Navigate to the cart review step.
+  2. Verify item details and subtotal.
+  3. Proceed to the shipping address step.
+  4. Enter a valid shipping address.
+  5. Proceed to the shipping method step.
+  6. Select a shipping method.
+  7. Proceed to the promo code step.
+  8. Enter a valid promo code (if applicable).
+  9. Proceed to the payment step.
+  10. Enter invalid payment details (e.g., incorrect card number, expired date, incorrect CVV).
+- **Expected Result**:
+  - Validation errors are displayed for each invalid field.
+
+#### Test Case 7: Session Timeout Mid-Checkout
+- **ID**: TC007
+- **Title**: Session timeout during checkout
+- **Preconditions**:
+  - A signed-in customer in the middle of the checkout process.
+- **Steps**:
+  1. Initiate checkout process.
+  2. Allow session to timeout.
+  3. Attempt to continue checkout.
+- **Expected Result**:
+  - The customer is redirected back to the cart with items intact.
+
+---
+
+### MEASUREMENT RECORD
+Input tokens: <number>
+Output tokens: <number>
+Latency seconds: <number>
+Cost USD: <number>

@@ -1,0 +1,612 @@
+# UI Test Cases: Shopping-Cart Checkout with Payment
+
+**Shared test data and assumptions** (referenced in preconditions)
+- **User U1:** a signed-in customer with at least one saved address.
+- **Items:** Item A at $25.00 and Item B at $10.00.
+- **Shipping fees:** the configured flat fees are **$E** for Express and **$O** for Overnight.
+- **Promo codes:** `PCT10` (valid, 10% off), `FIX5` (valid, $5 off), `FIX100` (valid, $100 off), `EXPIRED1` (expired), `USED1` (already used by U1), `BOGUS99` (does not exist).
+- **Test cards:** a Luhn-valid card `4111111111111111` set to approve and a Luhn-valid card `4000000000000002` set to decline in the mocked gateway.
+
+---
+
+## A. Cart Review (FR-1)
+
+**TC-CART-01: Cart review step shows item details and subtotal**
+- **Preconditions:** U1 is signed in. The cart holds Item A (qty 2) and Item B (qty 1).
+- **Steps:**
+  1. Open the cart.
+  2. Click "Checkout".
+- **Expected:** The cart-review step is the first step. Each line shows name, unit price, and quantity. The subtotal is $60.00.
+
+**TC-CART-02: Increasing quantity updates line total and subtotal**
+- **Preconditions:** The cart holds Item A (qty 1) only. U1 is on the cart-review step.
+- **Steps:**
+  1. Change Item A's quantity to 3.
+- **Expected:** The subtotal updates to $75.00 without a full page reload. Any total displayed also updates.
+
+**TC-CART-03: Decreasing quantity updates subtotal**
+- **Preconditions:** Item A is at qty 3. U1 is on the cart-review step.
+- **Steps:**
+  1. Change the quantity to 1.
+- **Expected:** The subtotal updates to $25.00.
+
+**TC-CART-04: Upper quantity boundary (10 allowed, 11 rejected)**
+- **Preconditions:** Item A is at qty 1. U1 is on the cart-review step.
+- **Steps:**
+  1. Set the quantity to 10.
+  2. Attempt to set the quantity to 11 by typing and by using the increment control.
+- **Expected:**
+  - Step 1: qty 10 is accepted and the subtotal is $250.00.
+  - Step 2: 11 is blocked or rejected with a clear message (e.g., "Max quantity is 10"). The quantity stays at 10 and the subtotal is unchanged.
+
+**TC-CART-05: Lower quantity boundary (1 allowed, 0 rejected)**
+- **Preconditions:** Item A is at qty 2. U1 is on the cart-review step.
+- **Steps:**
+  1. Set the quantity to 1.
+  2. Attempt to set the quantity to 0 by typing and by using the decrement control.
+- **Expected:**
+  - Step 1: qty 1 is accepted.
+  - Step 2: 0 is rejected with a clear message, or the decrement control is disabled at 1. The item is not silently removed.
+
+**TC-CART-06: Non-numeric, negative, and decimal quantities rejected**
+- **Preconditions:** Item A is at qty 2. U1 is on the cart-review step.
+- **Steps:**
+  1. Enter "abc" in the quantity field.
+  2. Enter "-1".
+  3. Enter "2.5".
+  4. Clear the field and blur it.
+- **Expected:** Each input is rejected with a validation message or reverted to the last valid value (2). The subtotal never reflects an invalid quantity.
+
+**TC-CART-07: Remove an item updates totals**
+- **Preconditions:** The cart holds Item A (qty 2) and Item B (qty 1). U1 is on the cart-review step.
+- **Steps:**
+  1. Click "Remove" on Item B.
+- **Expected:** Item B disappears from the list and the subtotal updates to $50.00.
+
+**TC-CART-08: Removing the last item results in an empty cart that cannot proceed**
+- **Preconditions:** The cart holds Item A only. U1 is on the cart-review step.
+- **Steps:**
+  1. Remove Item A.
+  2. Attempt to click "Continue" or "Proceed to address".
+- **Expected:** An empty-cart message is shown. The proceed control is disabled or hidden, and the user cannot advance.
+
+**TC-CART-09: Checkout blocked with an empty cart**
+- **Preconditions:** U1 is signed in with an empty cart.
+- **Steps:**
+  1. Open the cart and attempt to start checkout.
+  2. Navigate directly to the address-step URL.
+  3. Navigate directly to the payment-step URL.
+- **Expected:** Checkout cannot start. Direct URLs redirect to the cart or empty-cart page. No later step is reachable.
+
+**TC-CART-10: Unauthenticated user cannot access checkout**
+- **Preconditions:** The user is not signed in (guest with items in the cart, or a direct URL).
+- **Steps:**
+  1. Navigate to the checkout URL.
+- **Expected:** The user is redirected to sign-in. After signing in, they return to checkout with cart items intact.
+
+**TC-CART-11: Quantity change after a percentage promo recalculates the discount**
+- **Preconditions:** The cart holds Item A (qty 1). `PCT10` is applied, so the discount is $2.50.
+- **Steps:**
+  1. Return to the cart-review step.
+  2. Change the quantity to 2.
+  3. Proceed to the payment step.
+- **Expected:** The discount is recalculated to $5.00 and the total reflects the new subtotal. If the system instead removes the promo on cart change, it notifies the user clearly. A stale discount must never be shown.
+
+---
+
+## B. Shipping Address (FR-2)
+
+**TC-ADDR-01: Select a saved address**
+- **Preconditions:** U1 has a saved address and is on the address step.
+- **Steps:**
+  1. Select the saved address.
+  2. Click "Continue".
+- **Expected:** The user advances to the shipping-method step. The selected address appears in the order summary.
+
+**TC-ADDR-02: Enter a valid new address**
+- **Preconditions:** U1 is on the address step.
+- **Steps:**
+  1. Choose "Enter new address".
+  2. Fill in Name, Line 1, City, State, Postal code "94105", and Country "United States".
+  3. Click "Continue".
+- **Expected:** The address is accepted and the user advances to the shipping-method step.
+
+**TC-ADDR-03: All required fields blank**
+- **Preconditions:** U1 is on the new-address form.
+- **Steps:**
+  1. Leave all fields empty.
+  2. Click "Continue".
+- **Expected:** The user does not advance. Each of the six fields (name, line 1, city, state/region, postal code, country) shows a clear "required" message.
+
+**TC-ADDR-04: Each required field individually blank (data-driven)**
+- **Preconditions:** U1 is on the new-address form.
+- **Steps:**
+  1. Fill all fields with valid data.
+  2. Clear exactly one field. Repeat for each field: name, line 1, city, state/region, postal code, country.
+  3. Click "Continue" each time.
+- **Expected:** For each iteration, the user does not advance. Only the cleared field shows a required-field error.
+
+**TC-ADDR-05: Whitespace-only input treated as blank**
+- **Preconditions:** U1 is on the new-address form.
+- **Steps:**
+  1. Enter only spaces in Name, Line 1, and City.
+  2. Fill the other fields validly.
+  3. Click "Continue".
+- **Expected:** The whitespace-only fields are flagged as required and the user does not advance.
+
+**TC-ADDR-06: Postal code invalid for the selected country**
+- **Preconditions:** U1 is on the new-address form with Country = United States.
+- **Steps:**
+  1. Enter each of these postal codes in turn: "ABCDE", "1234", "123456".
+  2. Click "Continue" each time.
+- **Expected:** The user does not advance. A clear message indicates the postal code format is invalid for the United States.
+
+**TC-ADDR-07: Valid postal formats per country accepted**
+- **Preconditions:** U1 is on the new-address form.
+- **Steps:**
+  1. Enter each valid country/postal pair:
+     - US "12345"
+     - US "12345-6789"
+     - UK "SW1A 1AA"
+     - Canada "K1A 0B6"
+     - Germany "10115"
+  2. Click "Continue" each time.
+- **Expected:** Each valid pair is accepted.
+
+**TC-ADDR-08: Changing country re-validates the postal code**
+- **Preconditions:** U1 is on the new-address form.
+- **Steps:**
+  1. Select United States and enter "12345".
+  2. Change the country to United Kingdom.
+  3. Click "Continue".
+- **Expected:** The postal code is re-validated against the UK format and an error is shown. The user does not advance.
+
+**TC-ADDR-09: Special characters and long values in address fields**
+- **Preconditions:** U1 is on the new-address form.
+- **Steps:**
+  1. Enter Name "Zoë O'Brien-Núñez".
+  2. Enter Line 1 "Apt #4, 12 Rue de l'Église".
+  3. Enter a 255-character City value.
+  4. Fill the other fields validly and continue.
+- **Expected:**
+  - Legitimate names with accents, apostrophes, and hyphens are accepted.
+  - Over-length input is limited or rejected with a clear message.
+  - No script or markup is executed when the values are re-displayed (e.g., in the summary).
+
+**TC-ADDR-10: Address data retained on back navigation**
+- **Preconditions:** U1 has entered a new valid address and advanced to the shipping step.
+- **Steps:**
+  1. Click "Back" in the checkout UI.
+- **Expected:** The address step shows the previously entered data intact.
+
+---
+
+## C. Shipping Method (FR-3)
+
+**TC-SHIP-01: Standard shipping is free**
+- **Preconditions:** The subtotal is $60.00 and U1 is on the shipping step.
+- **Steps:**
+  1. Select Standard.
+- **Expected:** Shipping shows $0.00 / "Free" and the total is $60.00 (plus tax if applicable).
+
+**TC-SHIP-02: Express adds its flat fee**
+- **Preconditions:** The subtotal is $60.00 and U1 is on the shipping step.
+- **Steps:**
+  1. Select Express.
+- **Expected:** Shipping shows $E and the total is $60.00 + $E (plus tax if applicable).
+
+**TC-SHIP-03: Overnight adds its flat fee**
+- **Preconditions:** The subtotal is $60.00 and U1 is on the shipping step.
+- **Steps:**
+  1. Select Overnight.
+- **Expected:** Shipping shows $O and the total is $60.00 + $O (plus tax if applicable).
+
+**TC-SHIP-04: Switching methods replaces the fee (no accumulation)**
+- **Preconditions:** U1 is on the shipping step.
+- **Steps:**
+  1. Select Express.
+  2. Select Overnight.
+  3. Select Standard.
+  4. Select Express again.
+- **Expected:** After each selection, shipping equals only the selected method's fee. The final total is $60.00 + $E. Fees never stack.
+
+**TC-SHIP-05: Cannot proceed without a shipping method**
+- **Preconditions:** U1 is on the shipping step and no method is preselected (if the UI allows that state).
+- **Steps:**
+  1. Click "Continue" without selecting a method.
+- **Expected:** A clear message asks the user to select a method and the user does not advance. If a default is preselected, verify the default is Standard and is reflected in the total.
+
+**TC-SHIP-06: Selected method is retained on back/forward navigation**
+- **Preconditions:** U1 selected Overnight and advanced to payment.
+- **Steps:**
+  1. Go back to the shipping step.
+  2. Return to payment.
+- **Expected:** Overnight is still selected and the payment-step total still includes $O.
+
+---
+
+## D. Promo Code (FR-4)
+
+**TC-PROMO-01: Valid percentage code applies the discount**
+- **Preconditions:** The subtotal is $60.00 with Standard shipping.
+- **Steps:**
+  1. Enter `PCT10`.
+  2. Click "Apply".
+- **Expected:** A success indication is shown and the discount line reads −$6.00. The total is $54.00 (plus tax if applicable).
+
+**TC-PROMO-02: Valid fixed code applies the discount**
+- **Preconditions:** The subtotal is $60.00 with Standard shipping.
+- **Steps:**
+  1. Enter `FIX5`.
+  2. Click "Apply".
+- **Expected:** The discount line reads −$5.00 and the total is $55.00 (plus tax if applicable).
+
+**TC-PROMO-03: Invalid (non-existent) code**
+- **Preconditions:** The subtotal is $60.00 and no code is applied. Note the current total.
+- **Steps:**
+  1. Enter `BOGUS99`.
+  2. Click "Apply".
+- **Expected:** A clear "invalid code" error is shown. No discount line appears and the total is unchanged.
+
+**TC-PROMO-04: Expired code**
+- **Preconditions:** No code is applied. Note the current total.
+- **Steps:**
+  1. Enter `EXPIRED1`.
+  2. Click "Apply".
+- **Expected:** A clear error indicating the code has expired is shown. The total is unchanged.
+
+**TC-PROMO-05: Already-used code**
+- **Preconditions:** U1 has previously redeemed `USED1`. No code is applied.
+- **Steps:**
+  1. Enter `USED1`.
+  2. Click "Apply".
+- **Expected:** A clear error indicating the code has already been used is shown. The total is unchanged.
+
+**TC-PROMO-06: Only one promo code active at a time**
+- **Preconditions:** `PCT10` is applied.
+- **Steps:**
+  1. Enter `FIX5`.
+  2. Click "Apply".
+- **Expected:** Exactly one code is active, never both. Either the second code is rejected with a message such as "Only one code allowed", or it replaces the first with a clear notice. The discount and total reflect only the single active code.
+
+**TC-PROMO-07: Invalid code entered while a valid code is active**
+- **Preconditions:** `PCT10` is applied and the total is $54.00.
+- **Steps:**
+  1. Enter `BOGUS99`.
+  2. Click "Apply".
+- **Expected:** An error is shown. `PCT10` remains applied and the total stays at $54.00.
+
+**TC-PROMO-08: Remove an applied code**
+- **Preconditions:** `PCT10` is applied.
+- **Steps:**
+  1. Click "Remove" next to the code.
+- **Expected:** The discount line disappears and the total reverts to $60.00. A new code can then be applied.
+
+**TC-PROMO-09: Empty and whitespace submission**
+- **Preconditions:** No code is applied.
+- **Steps:**
+  1. Click "Apply" with the field empty.
+  2. Enter "   " and click "Apply".
+- **Expected:** The Apply button is disabled, or a "please enter a code" message is shown. The total is unchanged and no server error occurs.
+
+**TC-PROMO-10: Case and surrounding whitespace handling**
+- **Preconditions:** No code is applied.
+- **Steps:**
+  1. Enter " pct10 " (lowercase with spaces).
+  2. Click "Apply".
+- **Expected:** The behavior matches the defined rule and is consistent. The expected default is that the code is trimmed, matched case-insensitively, and applied. If codes are case-sensitive by design, a clear invalid-code error is shown and the total is unchanged.
+
+**TC-PROMO-11: Fixed discount larger than the subtotal**
+- **Preconditions:** The cart holds Item B (qty 1), so the subtotal is $10.00. Express shipping is selected.
+- **Steps:**
+  1. Apply `FIX100`.
+- **Expected:**
+  - The discount is capped at the subtotal ($10.00) and the total is never negative.
+  - The shipping fee $E still applies, per the formula subtotal − discount + shipping.
+
+**TC-PROMO-12: Discount applies to the subtotal, not shipping**
+- **Preconditions:** The subtotal is $60.00 and Overnight is selected.
+- **Steps:**
+  1. Apply `PCT10`.
+- **Expected:** The discount is $6.00 (10% of subtotal only) and the total is $54.00 + $O (plus tax if applicable).
+
+**TC-PROMO-13: Promo is not consumed by a declined payment**
+- **Preconditions:** `FIX5` is applied.
+- **Steps:**
+  1. Place the order with the decline card.
+  2. Observe the promo state.
+  3. Retry with the approve card.
+- **Expected:**
+  - After the decline, the code is still applied, or can be re-applied, and is not marked as used.
+  - The retry succeeds with the $5.00 discount reflected on the confirmation page.
+
+---
+
+## E. Payment Field Validation (FR-5)
+
+**TC-PAY-01: All payment fields blank**
+- **Preconditions:** U1 is on the payment step.
+- **Steps:**
+  1. Click "Place order" with all fields empty.
+- **Expected:** Required-field errors are shown for card number, expiry, CVV, and cardholder name. No gateway call is made and no order is created.
+
+**TC-PAY-02: Each payment field individually blank (data-driven)**
+- **Preconditions:** U1 is on the payment step.
+- **Steps:**
+  1. Fill all fields validly.
+  2. Clear exactly one field. Repeat for card number, expiry, CVV, and cardholder name.
+  3. Click "Place order" each time.
+- **Expected:** For each iteration, only the cleared field shows an error and no gateway call is made.
+
+**TC-PAY-03: Card number fails the Luhn check**
+- **Preconditions:** U1 is on the payment step.
+- **Steps:**
+  1. Enter card "4111111111111112".
+  2. Fill the other fields validly.
+  3. Click "Place order".
+- **Expected:** An "invalid card number" message is shown and no gateway call is made.
+
+**TC-PAY-04: Card number length out of range**
+- **Preconditions:** U1 is on the payment step.
+- **Steps:**
+  1. Enter a 12-digit number.
+  2. Enter a 20-digit number.
+  3. Attempt to submit each time.
+- **Expected:** Both are rejected with a clear length or invalid-number message. Over-length input is either blocked from entry or rejected.
+
+**TC-PAY-05: Non-numeric card input**
+- **Preconditions:** U1 is on the payment step.
+- **Steps:**
+  1. Enter "4111-abcd-1111-1111".
+  2. Attempt to submit.
+- **Expected:** Letters are blocked from entry or rejected with an error. If spaces or dashes are allowed as formatting, a valid number with spaces ("4111 1111 1111 1111") is accepted.
+
+**TC-PAY-06: Expiry in the past**
+- **Preconditions:** U1 is on the payment step.
+- **Steps:**
+  1. Enter the previous month of the current year (e.g., if now is 06/25, enter 05/25).
+  2. Enter a past year (e.g., 12/20).
+  3. Attempt to submit each time.
+- **Expected:** Each is rejected with an "expired card" message and no gateway call is made.
+
+**TC-PAY-07: Expiry in the current month accepted**
+- **Preconditions:** U1 is on the payment step.
+- **Steps:**
+  1. Enter the current MM/YY.
+  2. Fill the other fields validly.
+  3. Submit.
+- **Expected:** Expiry passes client validation. A card is valid through the end of its expiry month.
+
+**TC-PAY-08: Expiry format invalid**
+- **Preconditions:** U1 is on the payment step.
+- **Steps:**
+  1. Enter each value in turn: "13/26", "00/26", "1/2", "2026/01", "ab/cd".
+  2. Attempt to submit each time.
+- **Expected:** Each is rejected with a message indicating the MM/YY format or an invalid month.
+
+**TC-PAY-09: CVV boundary values**
+- **Preconditions:** U1 is on the payment step and the other fields are valid.
+- **Steps:**
+  1. Enter CVV "12".
+  2. Enter "123".
+  3. Enter "1234".
+  4. Enter "12345".
+  5. Enter "12a".
+- **Expected:**
+  - "123" and "1234" pass validation.
+  - "12", "12345", and "12a" are rejected or blocked with a clear message.
+  - If the system enforces card-type-specific CVV length, the rejection is consistent and the message is clear.
+
+**TC-PAY-10: Cardholder name validation**
+- **Preconditions:** U1 is on the payment step.
+- **Steps:**
+  1. Enter only spaces in cardholder name and submit.
+  2. Enter "Zoë O'Brien" and submit.
+- **Expected:**
+  - Step 1: the name is flagged as required.
+  - Step 2: the name is accepted.
+
+**TC-PAY-11: Invalid input never reaches the gateway**
+- **Preconditions:** U1 is on the payment step. Network or gateway-mock logging is available.
+- **Steps:**
+  1. Submit with a Luhn-invalid card.
+  2. Submit with an expired expiry.
+  3. Submit with a 2-digit CVV.
+- **Expected:** Zero gateway requests are logged and no order is created.
+
+**TC-PAY-12: Card number and CVV masked after entry**
+- **Preconditions:** U1 is on the payment step.
+- **Steps:**
+  1. Enter a valid card number and CVV.
+  2. Move focus out of the fields.
+  3. Inspect the fields, the order summary, any error or decline message, and the confirmation page.
+- **Expected:**
+  - CVV is never shown in plain text.
+  - The card number is masked (e.g., "•••• 1111") everywhere after entry.
+  - Neither value appears in plain text in the page source, URL, or the confirmation page.
+
+---
+
+## F. Gateway Approve / Decline and Order Placement (FR-5, NFR)
+
+**TC-GW-01: Approved payment creates the order**
+- **Preconditions:** The cart holds Item A (qty 2) and Item B (qty 1). A valid address, Express shipping, and `PCT10` are set. U1 is on the payment step and has noted the total.
+- **Steps:**
+  1. Enter the approve card with valid expiry, CVV, and name.
+  2. Click "Place order".
+- **Expected:**
+  - The confirmation page shows an order number and an itemized breakdown: items, quantities, subtotal, discount, shipping, tax if applicable, and total.
+  - The total equals the payment-step total.
+  - The order exists in order history.
+
+**TC-GW-02: Cart is cleared after approval**
+- **Preconditions:** TC-GW-01 has just completed.
+- **Steps:**
+  1. Open the cart.
+- **Expected:** The cart is empty.
+
+**TC-GW-03: Declined payment shows an error and no order is created**
+- **Preconditions:** The cart has items and U1 is on the payment step with all prior steps complete.
+- **Steps:**
+  1. Enter the decline card with valid other fields.
+  2. Click "Place order".
+- **Expected:**
+  - A clear decline error is shown on the payment step and no confirmation page appears.
+  - No order is created in order history.
+
+**TC-GW-04: Cart and checkout data preserved after a decline**
+- **Preconditions:** TC-GW-03 has just completed.
+- **Steps:**
+  1. Inspect the cart items, address, shipping method, and promo.
+- **Expected:** All items and quantities are intact and the previously entered checkout data remains. The user can retry without re-entering the address or shipping choices.
+
+**TC-GW-05: Retry after a decline succeeds with exactly one order**
+- **Preconditions:** A decline has just occurred (TC-GW-03).
+- **Steps:**
+  1. Replace the card with the approve card.
+  2. Click "Place order".
+- **Expected:** The confirmation page is shown. Exactly one order exists, with no order or charge from the declined attempt.
+
+**TC-GW-06: Double-click "Place order" does not double-charge**
+- **Preconditions:** U1 is on the payment step with valid approve-card data. The gateway mock is configured with an artificial delay (e.g., 3 seconds).
+- **Steps:**
+  1. Double-click "Place order" rapidly.
+  2. Click repeatedly while the request is in progress.
+  3. Press Enter repeatedly in a payment field while the request is in progress.
+- **Expected:**
+  - The button is disabled and a progress indicator shows immediately after the first click.
+  - Only one gateway request is made, one order is created, and one confirmation is shown.
+
+**TC-GW-07: "Place order" re-enabled after a decline**
+- **Preconditions:** The gateway mock has a delay and is set to decline.
+- **Steps:**
+  1. Click "Place order".
+  2. Wait for the decline.
+- **Expected:** The button is disabled during processing and re-enabled after the decline error appears, allowing a retry.
+
+**TC-GW-08: Refresh on the confirmation page does not resubmit**
+- **Preconditions:** U1 is on the confirmation page after approval.
+- **Steps:**
+  1. Refresh the browser.
+- **Expected:** The same order number is shown (or a safe redirect occurs). No second order or charge is created and no resubmit prompt results in a duplicate.
+
+**TC-GW-09: Browser Back after confirmation does not allow resubmission**
+- **Preconditions:** U1 is on the confirmation page after approval.
+- **Steps:**
+  1. Press browser Back to return to the payment step.
+  2. Attempt to click "Place order".
+- **Expected:** The user is redirected to the cart, an empty-cart page, or the confirmation page. No duplicate order is possible.
+
+**TC-GW-10: Order placed in a second tab does not duplicate**
+- **Preconditions:** Checkout is open at the payment step in two tabs.
+- **Steps:**
+  1. Place the order in tab 1 with approval.
+  2. Click "Place order" in tab 2.
+- **Expected:** Tab 2 is blocked with a message such as "cart is empty / order already placed". Only one order is created.
+
+---
+
+## G. Totals (FR-6)
+
+**TC-TOT-01: Total formula with all components**
+- **Preconditions:** The subtotal is $60.00, `FIX5` is applied, Express is selected, and the address is in a taxable region (tax rate known).
+- **Steps:**
+  1. Proceed to the payment step and record each line.
+- **Expected:** The total equals $60.00 − $5.00 + $E + tax. Every component is displayed and the arithmetic is exact.
+
+**TC-TOT-02: Total with no tax applicable**
+- **Preconditions:** The address is in a non-taxable region and the subtotal is $60.00 with Standard shipping.
+- **Steps:**
+  1. Proceed to payment.
+- **Expected:** The tax line is absent or shows $0.00, and the total is $60.00.
+
+**TC-TOT-03: Payment-step total equals confirmation total (data-driven)**
+- **Preconditions:** The approve card is available.
+- **Steps:**
+  1. Run checkout for each combination:
+     - Standard with no promo
+     - Express with `PCT10`
+     - Overnight with `FIX5`
+     - Express with `FIX100` on the $10.00 cart
+  2. For each, record the payment-step total, place the order, and record the confirmation total.
+- **Expected:** For every combination, the confirmation total exactly equals the payment-step total. The itemized lines also match.
+
+**TC-TOT-04: Rounding on a percentage discount**
+- **Preconditions:** The cart holds items whose subtotal is $33.33.
+- **Steps:**
+  1. Apply `PCT10`.
+  2. Proceed to payment and then confirmation.
+- **Expected:** The discount is shown to 2 decimals using consistent rounding (e.g., $3.33). The totals are consistent across the cart, payment, and confirmation steps with no 1-cent discrepancies.
+
+**TC-TOT-05: Totals update live across steps**
+- **Preconditions:** U1 is on the payment step with Express and `PCT10`.
+- **Steps:**
+  1. Go back and change the shipping method to Standard.
+  2. Go back and remove one item.
+  3. Return to payment.
+- **Expected:** The payment-step total reflects all changes and no stale value persists.
+
+---
+
+## H. Non-Functional / Security / Session
+
+**TC-NFR-01: All checkout pages served over HTTPS**
+- **Preconditions:** U1 is signed in with items in the cart.
+- **Steps:**
+  1. Visit each checkout step and the confirmation page, checking the URL scheme and certificate.
+  2. Manually change each URL to `http://`.
+- **Expected:** All pages load over HTTPS with a valid certificate and no mixed-content warnings. HTTP requests redirect to HTTPS.
+
+**TC-NFR-02: Session timeout mid-checkout returns to the cart with items intact**
+- **Preconditions:** The cart holds Item A (qty 2) and Item B (qty 1). U1 is on the shipping step. The session timeout is configured to be short for testing.
+- **Steps:**
+  1. Wait past the timeout.
+  2. Click "Continue".
+- **Expected:** The user is returned to the cart, after re-authentication if required. Item A (qty 2) and Item B (qty 1) are intact. A message indicates the session expired.
+
+**TC-NFR-03: Session timeout on the payment step creates no order**
+- **Preconditions:** U1 is on the payment step with valid approve-card data entered. The timeout is set short.
+- **Steps:**
+  1. Wait past the timeout.
+  2. Click "Place order".
+- **Expected:**
+  - No gateway charge is made and no order is created.
+  - The user is returned to the cart with items intact.
+  - Card data is not retained or prefilled in plain text.
+
+**TC-NFR-04: Sensitive data not persisted in the browser**
+- **Preconditions:** A checkout has been completed or attempted.
+- **Steps:**
+  1. Inspect the URL, browser history, localStorage, sessionStorage, and form autofill.
+- **Expected:** The full card number and CVV are not present anywhere. The CVV field does not offer autocomplete.
+
+---
+
+## I. End-to-End
+
+**TC-E2E-01: Full happy-path checkout**
+- **Preconditions:** U1 is signed in and the cart is empty.
+- **Steps:**
+  1. Add Item A (qty 1) and Item B (qty 2), then start checkout.
+  2. On cart review, verify the subtotal is $45.00 and change Item A to qty 2. Verify the subtotal is now $70.00.
+  3. Enter a new valid address and continue.
+  4. Select Express.
+  5. Apply `PCT10`.
+  6. On payment, record the itemized total and enter the approve card.
+  7. Click "Place order".
+- **Expected:**
+  - Step 2: totals update after the quantity change.
+  - Step 4: shipping is $E.
+  - Step 5: the discount is $7.00.
+  - Step 7: the confirmation page shows the order number and itemized lines (items, discount −$7.00, shipping $E, tax if applicable).
+  - The confirmation total equals the payment-step total.
+  - The cart is empty and the order appears in history.
+
+**TC-E2E-02: Decline then succeed with a saved address and Standard shipping**
+- **Preconditions:** U1 is signed in with items in the cart and a saved address.
+- **Steps:**
+  1. Go through checkout using the saved address and Standard shipping.
+  2. Place the order with the decline card.
+  3. Verify the error is shown and the cart is preserved.
+  4. Re-enter the approve card and place the order.
+- **Expected:** One order is created and the confirmation total matches the payment total. The cart is cleared only after the successful order.

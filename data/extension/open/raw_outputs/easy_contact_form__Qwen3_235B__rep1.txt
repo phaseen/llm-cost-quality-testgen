@@ -1,0 +1,217 @@
+1.  
+- **ID:** TC-001  
+- **Title:** Submit valid form with all required fields correctly filled  
+- **Preconditions:** User is on the Contact Us page; form is empty and visible  
+- **Steps:**  
+  1. Enter "John Doe" in the Name field.  
+  2. Enter "john.doe@example.com" in the Email field.  
+  3. Select "Support" from the Subject dropdown.  
+  4. Enter "I need help with my account." in the Message field (under 1000 characters).  
+  5. Click the "Send" button.  
+- **Expected Result:** Form is submitted; success message is displayed; all form fields are cleared.
+
+2.  
+- **ID:** TC-002  
+- **Title:** Submit fails when Name field is empty  
+- **Preconditions:** User is on the Contact Us page; form is empty and visible  
+- **Steps:**  
+  1. Leave Name field empty.  
+  2. Enter "jane.smith@example.com" in the Email field.  
+  3. Select "General" from the Subject dropdown.  
+  4. Enter "Question about website features." in the Message field.  
+  5. Click the "Send" button.  
+- **Expected Result:** Form is not submitted; inline error appears next to Name field (e.g., "Name is required"); other fields retain input.
+
+3.  
+- **ID:** TC-003  
+- **Title:** Submit fails when Email field is empty  
+- **Preconditions:** User is on the Contact Us page; form is empty and visible  
+- **Steps:**  
+  1. Enter "Alice Brown" in the Name field.  
+  2. Leave Email field empty.  
+  3. Select "Sales" from the Subject dropdown.  
+  4. Enter "Interested in your product." in the Message field.  
+  5. Click the "Send" button.  
+- **Expected Result:** Form is not submitted; inline error appears next to Email field (e.g., "Email is required"); other fields retain input.
+
+4.  
+- **ID:** TC-004  
+- **Title:** Submit fails when Subject is not selected  
+- **Preconditions:** User is on the Contact Us page; form is empty and visible  
+- **Steps:**  
+  1. Enter "Bob Green" in the Name field.  
+  2. Enter "bob.green@example.com" in the Email field.  
+  3. Leave Subject dropdown unselected (default blank or placeholder).  
+  4. Enter "Feedback on user interface." in the Message field.  
+  5. Click the "Send" button.  
+- **Expected Result:** Form is not submitted; inline error appears next to Subject field (e.g., "Subject is required"); other fields retain input.
+
+5.  
+- **ID:** TC-005  
+- **Title:** Submit fails when Message field is empty  
+- **Preconditions:** User is on the Contact Us page; form is empty and visible  
+- **Steps:**  
+  1. Enter "Carol White" in the Name field.  
+  2. Enter "carol.white@example.com" in the Email field.  
+  3. Select "Support" from the Subject dropdown.  
+  4. Leave Message field empty.  
+  5. Click the "Send" button.  
+- **Expected Result:** Form is not submitted; inline error appears next to Message field (e.g., "Message is required"); other fields retain input.
+
+6.  
+- **ID:** TC-006  
+- **Title:** Email validation blocks invalid format (missing @)  
+- **Preconditions:** User is on the Contact Us page; form is empty and visible  
+- **Steps:**  
+  1. Enter "David Lee" in the Name field.  
+  2. Enter "david.lee.com" in the Email field.  
+  3. Select "General" from the Subject dropdown.  
+  4. Enter "Just saying hi." in the Message field.  
+  5. Click the "Send" button.  
+- **Expected Result:** Form is not submitted; inline error appears next to Email field (e.g., "Enter a valid email address"); other fields retain input.
+
+7.  
+- **ID:** TC-007  
+- **Title:** Email validation blocks invalid format (missing domain)  
+- **Preconditions:** User is on the Contact Us page; form is empty and visible  
+- **Steps:**  
+  1. Enter "Emma Taylor" in the Name field.  
+  2. Enter "emma@" in the Email field.  
+  3. Select "Sales" from the Subject dropdown.  
+  4. Enter "Want to purchase." in the Message field.  
+  5. Click the "Send" button.  
+- **Expected Result:** Form is not submitted; inline error appears next to Email field (e.g., "Enter a valid email address"); other fields retain input.
+
+8.  
+- **ID:** TC-008  
+- **Title:** Message field shows live character counter  
+- **Preconditions:** User is on the Contact Us page; form is empty and visible  
+- **Steps:**  
+  1. Click into the Message field.  
+  2. Type "Hello" (5 characters).  
+  3. Observe the character counter.  
+- **Expected Result:** Character counter displays "995 characters remaining" and updates in real time as text is entered.
+
+9.  
+- **ID:** TC-009  
+- **Title:** Submit fails when Message exceeds 1000 characters  
+- **Preconditions:** User is on the Contact Us page; form is empty and visible  
+- **Steps:**  
+  1. Enter "Frank King" in the Name field.  
+  2. Enter "frank.king@example.com" in the Email field.  
+  3. Select "Support" from the Subject dropdown.  
+  4. Enter a message of 1001 characters (e.g., 1000 'A's + one more).  
+  5. Click the "Send" button.  
+- **Expected Result:** Form is not submitted; inline error appears next to Message field (e.g., "Message must not exceed 1000 characters"); character counter shows negative or zero when limit is reached.
+
+10.  
+- **ID:** TC-010  
+- **Title:** Character counter updates correctly when text is deleted  
+- **Preconditions:** User is on the Contact Us page; form is empty and visible  
+- **Steps:**  
+  1. Enter 10 characters in the Message field.  
+  2. Observe counter shows "990 characters remaining".  
+  3. Delete 5 characters.  
+- **Expected Result:** Character counter updates to "995 characters remaining".
+
+11.  
+- **ID:** TC-011  
+- **Title:** Submit button is disabled during submission  
+- **Preconditions:** User is on the Contact Us page; form is empty and visible  
+- **Steps:**  
+  1. Fill all fields with valid data.  
+  2. Click the "Send" button.  
+  3. Observe the "Send" button state during submission.  
+- **Expected Result:** After clicking "Send", the button becomes disabled (or shows loading state) to prevent multiple submissions.
+
+12.  
+- **ID:** TC-012  
+- **Title:** Success message is shown after valid submission  
+- **Preconditions:** User is on the Contact Us page; form is empty and visible  
+- **Steps:**  
+  1. Fill all fields with valid data (e.g., valid name, email, subject, message under 1000 chars).  
+  2. Click the "Send" button.  
+- **Expected Result:** A success confirmation message (e.g., "Your message has been sent!") is displayed; form fields are cleared.
+
+13.  
+- **ID:** TC-013  
+- **Title:** Form fields are cleared after successful submission  
+- **Preconditions:** User is on the Contact Us page; form is empty and visible  
+- **Steps:**  
+  1. Fill all fields with valid data.  
+  2. Click the "Send" button.  
+  3. Wait for success message to appear.  
+- **Expected Result:** All form fields (Name, Email, Subject, Message) are empty after submission.
+
+14.  
+- **ID:** TC-014  
+- **Title:** Multiple invalid fields show multiple inline errors  
+- **Preconditions:** User is on the Contact Us page; form is empty and visible  
+- **Steps:**  
+  1. Leave Name field empty.  
+  2. Enter invalid email "test@.com".  
+  3. Leave Subject unselected.  
+  4. Enter a 1001-character message.  
+  5. Click the "Send" button.  
+- **Expected Result:** Inline errors appear next to all four fields: Name (required), Email (invalid), Subject (required), Message (too long); form is not submitted.
+
+15.  
+- **ID:** TC-015  
+- **Title:** Character counter does not go below zero  
+- **Preconditions:** User is on the Contact Us page; form is empty and visible  
+- **Steps:**  
+  1. Enter exactly 1000 characters in the Message field.  
+  2. Observe the character counter.  
+  3. Attempt to type one more character.  
+  4. Observe the counter and input behavior.  
+- **Expected Result:** Character counter shows "0 characters remaining"; user cannot type beyond 1000 characters; counter never displays negative value.
+
+16.  
+- **ID:** TC-016  
+- **Title:** Form retains input when submission fails due to validation  
+- **Preconditions:** User is on the Contact Us page; form is empty and visible  
+- **Steps:**  
+  1. Enter valid data in Name, Email, and Message fields.  
+  2. Leave Subject unselected.  
+  3. Click the "Send" button.  
+  4. Observe form fields after validation error.  
+- **Expected Result:** Name, Email, and Message fields retain their values; Subject remains unselected; inline error shown for Subject.
+
+17.  
+- **ID:** TC-017  
+- **Title:** HTTPS is enforced for form page  
+- **Preconditions:** N/A  
+- **Steps:**  
+  1. Attempt to access the Contact Us page via HTTP.  
+- **Expected Result:** Browser is redirected to HTTPS version of the page; no mixed content warnings.
+
+18.  
+- **ID:** TC-018  
+- **Title:** Submit button remains disabled after failed submission until corrections made  
+- **Preconditions:** User is on the Contact Us page; form is empty and visible  
+- **Steps:**  
+  1. Enter invalid email (e.g., "invalid-email").  
+  2. Click "Send".  
+  3. Observe button state after validation error.  
+  4. Correct the email to a valid format.  
+- **Expected Result:** After failed submission, button is enabled only when all validation errors are resolved.
+
+19.  
+- **ID:** TC-019  
+- **Title:** Subject dropdown has correct options  
+- **Preconditions:** User is on the Contact Us page; form is empty and visible  
+- **Steps:**  
+  1. Click the Subject dropdown.  
+- **Expected Result:** Dropdown contains exactly three options: "General", "Support", "Sales"; no other options or blank default unless placeholder is used.
+
+20.  
+- **ID:** TC-020  
+- **Title:** Form handles maximum-length message (1000 characters) successfully  
+- **Preconditions:** User is on the Contact Us page; form is empty and visible  
+- **Steps:**  
+  1. Enter "User Max" in the Name field.  
+  2. Enter "user.max@example.com" in the Email field.  
+  3. Select "General" from the Subject dropdown.  
+  4. Enter exactly 1000 characters in the Message field.  
+  5. Click the "Send" button.  
+- **Expected Result:** Form is submitted successfully; success message is displayed; form is cleared.

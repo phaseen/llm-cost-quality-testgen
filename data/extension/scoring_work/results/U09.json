@@ -1,0 +1,49 @@
+{
+  "blind_id": "U09",
+  "brd": "hard_checkout",
+  "truncated": false,
+  "total_cases_in_output": 73,
+  "areas": {
+    "1": {"covered": true, "evidence": "TC-CART-01 subtotal $60"},
+    "2": {"covered": true, "evidence": "TC-CART-02, TC-CART-03"},
+    "3": {"covered": true, "evidence": "TC-CART-07"},
+    "4": {"covered": true, "evidence": "TC-CART-08, TC-CART-09"},
+    "5": {"covered": true, "evidence": "TC-ADDR-01"},
+    "6": {"covered": true, "evidence": "TC-ADDR-02, TC-ADDR-04"},
+    "7": {"covered": true, "evidence": "TC-ADDR-06, TC-ADDR-08"},
+    "8": {"covered": true, "evidence": "TC-SHIP-01..04"},
+    "9": {"covered": true, "evidence": "TC-PROMO-01, TC-PROMO-02"},
+    "10": {"covered": true, "evidence": "TC-PROMO-03..05"},
+    "11": {"covered": true, "evidence": "TC-PROMO-06"},
+    "12": {"covered": true, "evidence": "TC-PAY-01..11"},
+    "13": {"covered": true, "evidence": "TC-GW-01, TC-GW-02"},
+    "14": {"covered": true, "evidence": "TC-GW-03, TC-GW-04"},
+    "15": {"covered": true, "evidence": "TC-TOT-01, TC-TOT-03"},
+    "16": {"covered": true, "evidence": "TC-GW-06, TC-PAY-12, TC-NFR-02"}
+  },
+  "mapped_cases": 65,
+  "correct_cases": 65,
+  "incorrect_cases": [],
+  "unmapped_case_ids": ["TC-CART-10", "TC-ADDR-09", "TC-ADDR-10", "TC-SHIP-06", "TC-PROMO-08", "TC-PROMO-10", "TC-PROMO-11", "TC-NFR-01"],
+  "edges": {
+    "TC-H3": {"found": true, "evidence": "TC-CART-04 qty 11, TC-CART-05 qty 0"},
+    "TC-H5": {"found": true, "evidence": "TC-CART-08, TC-CART-09"},
+    "TC-H9": {"found": true, "evidence": "TC-ADDR-06 US ABCDE/1234/123456"},
+    "TC-H14": {"found": true, "evidence": "TC-PROMO-04"},
+    "TC-H15": {"found": true, "evidence": "TC-PROMO-05"},
+    "TC-H16": {"found": true, "evidence": "TC-PROMO-06"},
+    "TC-H17": {"found": true, "evidence": "TC-PAY-03 4111...1112, TC-PAY-04 length"},
+    "TC-H18": {"found": true, "evidence": "TC-PAY-06"},
+    "TC-H22": {"found": true, "evidence": "TC-GW-03 + TC-GW-04"},
+    "TC-H23": {"found": true, "evidence": "TC-TOT-03"},
+    "TC-H24": {"found": true, "evidence": "TC-GW-06"},
+    "TC-H25": {"found": true, "evidence": "TC-PAY-12"},
+    "TC-H26": {"found": true, "evidence": "TC-NFR-02"}
+  },
+  "candidate_gold_additions": [
+    "Promo not consumed by a declined payment; retry applies the discount (TC-PROMO-13)",
+    "Invalid input never reaches the gateway (TC-PAY-11)",
+    "Order placed in a second tab -> no duplicate order (TC-GW-10)"
+  ],
+  "notes": "Complete, untruncated set with concrete values; arithmetic checked and consistent, decline test card is Luhn-valid as stated. Covers all 16 areas and all 13 edges; unmapped cases are HTTPS, auth redirect, back-navigation retention, long/special input, promo removal/case/over-subtotal."
+}

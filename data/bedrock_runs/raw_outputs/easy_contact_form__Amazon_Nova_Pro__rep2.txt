@@ -1,0 +1,68 @@
+1.  **Test Case ID:** TC-001  
+    **Title:** Successful Submission of Contact Form  
+    **Preconditions:** None  
+    **Steps:**
+        1. Navigate to the "Contact us" page.
+        2. Enter a valid name in the "Name" field.
+        3. Enter a valid email in the "Email" field.
+        4. Select a subject from the "Subject" dropdown.
+        5. Enter a message with less than 1000 characters in the "Message" field.
+        6. Click the "Send" button.
+    **Expected Result:** The form is submitted successfully, a success message is displayed, and the form fields are cleared.
+
+2.  **Test Case ID:** TC-002  
+    **Title:** Submission with Empty Required Fields  
+    **Preconditions:** None  
+    **Steps:**
+        1. Navigate to the "Contact us" page.
+        2. Click the "Send" button without filling any fields.
+    **Expected Result:** Inline errors appear next to each required field indicating that they are required.
+
+3.  **Test Case ID:** TC-003  
+    **Title:** Submission with Invalid Email Format  
+    **Preconditions:** None  
+    **Steps:**
+        1. Navigate to the "Contact us" page.
+        2. Enter a valid name in the "Name" field.
+        3. Enter an invalid email format (e.g., "invalidemail") in the "Email" field.
+        4. Select a subject from the "Subject" dropdown.
+        5. Enter a message with less than 1000 characters in the "Message" field.
+        6. Click the "Send" button.
+    **Expected Result:** An inline error appears next to the "Email" field indicating an invalid email format.
+
+4.  **Test Case ID:** TC-004  
+    **Title:** Submission with Message Exceeding Character Limit  
+    **Preconditions:** None  
+    **Steps:**
+        1. Navigate to the "Contact us" page.
+        2. Enter a valid name in the "Name" field.
+        3. Enter a valid email in the "Email" field.
+        4. Select a subject from the "Subject" dropdown.
+        5. Enter a message with more than 1000 characters in the "Message" field.
+        6. Click the "Send" button.
+    **Expected Result:** An inline error appears next to the "Message" field indicating that the message exceeds the character limit.
+
+5.  **Test Case ID:** TC-005  
+    **Title:** Character Counter Accuracy  
+    **Preconditions:** None  
+    **Steps:**
+        1. Navigate to the "Contact us" page.
+        2. Enter a message with exactly 1000 characters in the "Message" field.
+    **Expected Result:** The character counter shows "0" remaining characters.
+
+6.  **Test Case ID:** TC-006  
+    **Title:** Submission While Another Submission is in Progress  
+    **Preconditions:** A submission is already in progress.  
+    **Steps:**
+        1. Navigate to the "Contact us" page.
+        2. Fill out the form with valid data.
+        3. Click the "Send" button.
+        4. Before the form submission completes, attempt to submit the form again with different data.
+    **Expected Result:** The second submission is disabled or blocked, preventing multiple submissions while one is in progress.
+
+7.  **Test Case ID:** TC-007  
+    **Title:** Form Accessibility Over HTTPS  
+    **Preconditions:** None  
+    **Steps:**
+        1. Navigate to the "Contact us" page using an HTTPS URL.
+    **Expected Result:** The form is accessible and displays correctly over HTTPS.

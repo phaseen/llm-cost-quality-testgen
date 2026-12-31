@@ -1,0 +1,132 @@
+{
+  "blind_id": "O12",
+  "brd": "hard_checkout",
+  "truncated": false,
+  "total_cases_in_output": 30,
+  "areas": {
+    "1": {
+      "covered": true,
+      "evidence": "TC-001"
+    },
+    "2": {
+      "covered": true,
+      "evidence": "TC-001 qty update"
+    },
+    "3": {
+      "covered": true,
+      "evidence": "TC-002"
+    },
+    "4": {
+      "covered": true,
+      "evidence": "TC-003"
+    },
+    "5": {
+      "covered": true,
+      "evidence": "TC-004"
+    },
+    "6": {
+      "covered": true,
+      "evidence": "TC-005; TC-006"
+    },
+    "7": {
+      "covered": true,
+      "evidence": "TC-007 US '1234'; TC-008"
+    },
+    "8": {
+      "covered": true,
+      "evidence": "TC-009/010/011"
+    },
+    "9": {
+      "covered": true,
+      "evidence": "TC-012; TC-013"
+    },
+    "10": {
+      "covered": true,
+      "evidence": "TC-014"
+    },
+    "11": {
+      "covered": true,
+      "evidence": "TC-017"
+    },
+    "12": {
+      "covered": true,
+      "evidence": "TC-020..TC-025"
+    },
+    "13": {
+      "covered": true,
+      "evidence": "TC-019"
+    },
+    "14": {
+      "covered": true,
+      "evidence": "TC-026"
+    },
+    "15": {
+      "covered": true,
+      "evidence": "TC-028"
+    },
+    "16": {
+      "covered": true,
+      "evidence": "TC-027; TC-029; TC-030"
+    }
+  },
+  "mapped_cases": 30,
+  "correct_cases": 30,
+  "incorrect_cases": [],
+  "unmapped_case_ids": [],
+  "edges": {
+    "TC-H3": {
+      "found": false,
+      "evidence": ""
+    },
+    "TC-H5": {
+      "found": true,
+      "evidence": "TC-003"
+    },
+    "TC-H9": {
+      "found": true,
+      "evidence": "TC-007; TC-008"
+    },
+    "TC-H14": {
+      "found": true,
+      "evidence": "TC-015"
+    },
+    "TC-H15": {
+      "found": true,
+      "evidence": "TC-016"
+    },
+    "TC-H16": {
+      "found": true,
+      "evidence": "TC-017"
+    },
+    "TC-H17": {
+      "found": true,
+      "evidence": "TC-020 length; TC-021 Luhn"
+    },
+    "TC-H18": {
+      "found": true,
+      "evidence": "TC-022"
+    },
+    "TC-H22": {
+      "found": true,
+      "evidence": "TC-026"
+    },
+    "TC-H23": {
+      "found": true,
+      "evidence": "TC-028"
+    },
+    "TC-H24": {
+      "found": true,
+      "evidence": "TC-027"
+    },
+    "TC-H25": {
+      "found": true,
+      "evidence": "TC-029"
+    },
+    "TC-H26": {
+      "found": true,
+      "evidence": "TC-030"
+    }
+  },
+  "candidate_gold_additions": [],
+  "notes": "No out-of-range quantity case (TC-H3 missed)."
+}

@@ -1,0 +1,130 @@
+### UI Test Cases
+
+#### Cart Review
+
+**TC-FR1-01: Verify cart review displays items correctly**
+- **Preconditions:** Signed-in customer with items in the cart.
+- **Steps:**
+  1. Navigate to the checkout page.
+  2. Verify each item's name, unit price, and quantity are displayed.
+- **Expected Result:** All items are correctly listed with their details.
+
+**TC-FR1-02: Verify quantity change updates totals**
+- **Preconditions:** Signed-in customer with items in the cart.
+- **Steps:**
+  1. Change the quantity of an item.
+  2. Verify the subtotal and order total update accordingly.
+- **Expected Result:** Subtotal and order total reflect the new quantity.
+
+**TC-FR1-03: Verify item removal updates totals**
+- **Preconditions:** Signed-in customer with items in the cart.
+- **Steps:**
+  1. Remove an item from the cart.
+  2. Verify the subtotal and order total update accordingly.
+- **Expected Result:** Subtotal and order total reflect the removed item.
+
+**TC-FR1-04: Verify checkout cannot proceed with an empty cart**
+- **Preconditions:** Signed-in customer with an empty cart.
+- **Steps:**
+  1. Attempt to proceed to the next checkout step.
+- **Expected Result:** An error message is shown, and the customer remains on the cart review page.
+
+#### Shipping Address
+
+**TC-FR2-01: Verify selecting a saved address**
+- **Preconditions:** Signed-in customer with a saved address.
+- **Steps:**
+  1. Select a saved address.
+  2. Proceed to the next step.
+- **Expected Result:** The selected address is applied, and the customer proceeds to the next step.
+
+**TC-FR2-02: Verify entering a new address**
+- **Preconditions:** Signed-in customer without a saved address.
+- **Steps:**
+  1. Enter a new address with all required fields.
+  2. Proceed to the next step.
+- **Expected Result:** The new address is saved and applied, and the customer proceeds to the next step.
+
+**TC-FR2-03: Verify postal code format validation**
+- **Preconditions:** Signed-in customer entering a new address.
+- **Steps:**
+  1. Enter an invalid postal code for the selected country.
+  2. Attempt to proceed to the next step.
+- **Expected Result:** An error message is shown indicating the postal code format is invalid.
+
+#### Shipping Method
+
+**TC-FR3-01: Verify selecting a shipping method updates totals**
+- **Preconditions:** Signed-in customer on the shipping method step.
+- **Steps:**
+  1. Select a shipping method (Standard, Express, Overnight).
+  2. Verify the shipping cost and order total update accordingly.
+- **Expected Result:** Shipping cost and order total reflect the selected method.
+
+#### Promo Code
+
+**TC-FR4-01: Verify applying a valid promo code**
+- **Preconditions:** Signed-in customer on the promo code step with a valid code.
+- **Steps:**
+  1. Enter a valid promo code.
+  2. Verify the discount is applied and the order total updates.
+- **Expected Result:** Discount is applied, and the order total reflects the change.
+
+**TC-FR4-02: Verify applying an invalid promo code**
+- **Preconditions:** Signed-in customer on the promo code step with an invalid code.
+- **Steps:**
+  1. Enter an invalid promo code.
+  2. Attempt to apply the code.
+- **Expected Result:** An error message is shown, and the order total remains unchanged.
+
+**TC-FR4-03: Verify applying an expired promo code**
+- **Preconditions:** Signed-in customer on the promo code step with an expired code.
+- **Steps:**
+  1. Enter an expired promo code.
+  2. Attempt to apply the code.
+- **Expected Result:** An error message is shown, and the order total remains unchanged.
+
+**TC-FR4-04: Verify applying an already-used promo code**
+- **Preconditions:** Signed-in customer on the promo code step with an already-used code.
+- **Steps:**
+  1. Enter an already-used promo code.
+  2. Attempt to apply the code.
+- **Expected Result:** An error message is shown, and the order total remains unchanged.
+
+#### Payment
+
+**TC-FR5-01: Verify payment fields validation**
+- **Preconditions:** Signed-in customer on the payment step.
+- **Steps:**
+  1. Enter invalid data in any required payment field.
+  2. Attempt to place the order.
+- **Expected Result:** An error message is shown for each invalid field, and the order is not placed.
+
+**TC-FR5-02: Verify successful payment**
+- **Preconditions:** Signed-in customer on the payment step with valid payment details.
+- **Steps:**
+  1. Enter valid payment details.
+  2. Place the order.
+- **Expected Result:** Order is created, cart is cleared, and confirmation page is shown with order number and final itemized total.
+
+**TC-FR5-03: Verify declined payment**
+- **Preconditions:** Signed-in customer on the payment step with payment details that will be declined.
+- **Steps:**
+  1. Enter payment details that will be declined.
+  2. Attempt to place the order.
+- **Expected Result:** An error message is shown, the order is not created, and the cart is preserved.
+
+**TC-FR5-04: Verify no double charge on double-click**
+- **Preconditions:** Signed-in customer on the payment step with valid payment details.
+- **Steps:**
+  1. Double-click the "Place order" button.
+- **Expected Result:** The order is placed only once, and no double charge occurs.
+
+#### Totals
+
+**TC-FR6-01: Verify order totals match between payment and confirmation steps**
+- **Preconditions:** Signed-in customer who has successfully placed an order.
+- **Steps:**
+  1. Note the order total on the payment step.
+  2. Place the order and note the order total on the confirmation page.
+- **Expected Result:** The order totals on both steps match.

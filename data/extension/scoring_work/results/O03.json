@@ -1,0 +1,99 @@
+{
+  "blind_id": "O03",
+  "brd": "medium_password_reset",
+  "truncated": false,
+  "total_cases_in_output": 20,
+  "areas": {
+    "1": {
+      "covered": true,
+      "evidence": "TC-PW-001 steps open form via link"
+    },
+    "2": {
+      "covered": true,
+      "evidence": "TC-PW-001"
+    },
+    "3": {
+      "covered": true,
+      "evidence": "TC-PW-002, TC-PW-020"
+    },
+    "4": {
+      "covered": true,
+      "evidence": "TC-PW-003"
+    },
+    "5": {
+      "covered": true,
+      "evidence": "TC-PW-004"
+    },
+    "6": {
+      "covered": true,
+      "evidence": "TC-PW-005, TC-PW-018"
+    },
+    "7": {
+      "covered": true,
+      "evidence": "TC-PW-006"
+    },
+    "8": {
+      "covered": true,
+      "evidence": "TC-PW-008, TC-PW-009"
+    },
+    "9": {
+      "covered": true,
+      "evidence": "TC-PW-011"
+    },
+    "10": {
+      "covered": true,
+      "evidence": "TC-PW-010"
+    },
+    "11": {
+      "covered": true,
+      "evidence": "TC-PW-007, TC-PW-012, TC-PW-013"
+    },
+    "12": {
+      "covered": true,
+      "evidence": "TC-PW-014"
+    }
+  },
+  "mapped_cases": 16,
+  "correct_cases": 16,
+  "incorrect_cases": [],
+  "unmapped_case_ids": [
+    "TC-PW-015",
+    "TC-PW-016",
+    "TC-PW-017",
+    "TC-PW-019"
+  ],
+  "edges": {
+    "TC-M3": {
+      "found": true,
+      "evidence": "TC-PW-002, TC-PW-020"
+    },
+    "TC-M5": {
+      "found": true,
+      "evidence": "TC-PW-004"
+    },
+    "TC-M6": {
+      "found": true,
+      "evidence": "TC-PW-005 reuse after successful reset"
+    },
+    "TC-M7": {
+      "found": true,
+      "evidence": "TC-PW-006"
+    },
+    "TC-M9": {
+      "found": true,
+      "evidence": "TC-PW-011"
+    },
+    "TC-M13": {
+      "found": true,
+      "evidence": "TC-PW-005, TC-PW-018"
+    },
+    "TC-M14": {
+      "found": true,
+      "evidence": "TC-PW-014 6th request, no email sent"
+    }
+  },
+  "candidate_gold_additions": [
+    "Request form empty/invalid email validation (TC-PW-016, TC-PW-017)"
+  ],
+  "notes": "All 12 areas and 7 edges covered. Area 1 is credited via TC-PW-001, where clicking the link opens the form used in later steps. The rate-limit case shows a neutral message and sends no email, which the BRD allows."
+}

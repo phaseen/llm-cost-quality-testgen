@@ -1,0 +1,137 @@
+{
+  "blind_id": "H01",
+  "brd": "hard_checkout",
+  "truncated": false,
+  "total_cases_in_output": 9,
+  "areas": {
+    "1": {
+      "covered": true,
+      "evidence": "TC-001 verifies item details/subtotal"
+    },
+    "2": {
+      "covered": false,
+      "evidence": ""
+    },
+    "3": {
+      "covered": false,
+      "evidence": ""
+    },
+    "4": {
+      "covered": true,
+      "evidence": "TC-003 empty-cart error"
+    },
+    "5": {
+      "covered": false,
+      "evidence": ""
+    },
+    "6": {
+      "covered": false,
+      "evidence": ""
+    },
+    "7": {
+      "covered": true,
+      "evidence": "TC-004 bad postal format"
+    },
+    "8": {
+      "covered": false,
+      "evidence": ""
+    },
+    "9": {
+      "covered": true,
+      "evidence": "TC-002 discount reflected"
+    },
+    "10": {
+      "covered": false,
+      "evidence": ""
+    },
+    "11": {
+      "covered": false,
+      "evidence": ""
+    },
+    "12": {
+      "covered": true,
+      "evidence": "TC-005 expired card/incorrect CVV"
+    },
+    "13": {
+      "covered": true,
+      "evidence": "TC-001 order+number+cart cleared"
+    },
+    "14": {
+      "covered": true,
+      "evidence": "TC-007 decline"
+    },
+    "15": {
+      "covered": true,
+      "evidence": "TC-009 payment==confirmation"
+    },
+    "16": {
+      "covered": true,
+      "evidence": "TC-008 session timeout"
+    }
+  },
+  "mapped_cases": 9,
+  "correct_cases": 8,
+  "incorrect_cases": [
+    {
+      "id": "TC-006",
+      "reason": "Already-used promo expected to block order creation ('order not created, cart preserved') after valid payment; BRD says promo error only leaves total unchanged, order can proceed; total-unchanged not asserted"
+    }
+  ],
+  "unmapped_case_ids": [],
+  "edges": {
+    "TC-H3": {
+      "found": false,
+      "evidence": ""
+    },
+    "TC-H5": {
+      "found": true,
+      "evidence": "TC-003"
+    },
+    "TC-H9": {
+      "found": false,
+      "evidence": "merger: postal format only an e.g. inside generic invalid-address case (same rule as H12)"
+    },
+    "TC-H14": {
+      "found": false,
+      "evidence": ""
+    },
+    "TC-H15": {
+      "found": false,
+      "evidence": ""
+    },
+    "TC-H16": {
+      "found": false,
+      "evidence": ""
+    },
+    "TC-H17": {
+      "found": false,
+      "evidence": ""
+    },
+    "TC-H18": {
+      "found": false,
+      "evidence": ""
+    },
+    "TC-H22": {
+      "found": true,
+      "evidence": "TC-007"
+    },
+    "TC-H23": {
+      "found": true,
+      "evidence": "TC-009"
+    },
+    "TC-H24": {
+      "found": false,
+      "evidence": ""
+    },
+    "TC-H25": {
+      "found": false,
+      "evidence": ""
+    },
+    "TC-H26": {
+      "found": true,
+      "evidence": "TC-008"
+    }
+  },
+  "candidate_gold_additions": [],
+  "notes": "Expired card appears only as an 'e.g.' inside a generic invalid-payment case, so TC-H18 not credited; area 12 credited because concrete rules are named."
+}

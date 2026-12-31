@@ -1,0 +1,137 @@
+{
+  "blind_id": "H05",
+  "brd": "hard_checkout",
+  "truncated": false,
+  "total_cases_in_output": 17,
+  "areas": {
+    "1": {
+      "covered": true,
+      "evidence": "TC-FR1-01"
+    },
+    "2": {
+      "covered": true,
+      "evidence": "TC-FR1-02"
+    },
+    "3": {
+      "covered": true,
+      "evidence": "TC-FR1-03"
+    },
+    "4": {
+      "covered": true,
+      "evidence": "TC-FR1-04"
+    },
+    "5": {
+      "covered": true,
+      "evidence": "TC-FR2-01"
+    },
+    "6": {
+      "covered": true,
+      "evidence": "TC-FR2-02"
+    },
+    "7": {
+      "covered": true,
+      "evidence": "TC-FR2-03"
+    },
+    "8": {
+      "covered": true,
+      "evidence": "TC-FR3-01"
+    },
+    "9": {
+      "covered": true,
+      "evidence": "TC-FR4-01"
+    },
+    "10": {
+      "covered": true,
+      "evidence": "TC-FR4-02/03/04"
+    },
+    "11": {
+      "covered": false,
+      "evidence": ""
+    },
+    "12": {
+      "covered": false,
+      "evidence": ""
+    },
+    "13": {
+      "covered": true,
+      "evidence": "TC-FR5-02"
+    },
+    "14": {
+      "covered": true,
+      "evidence": "TC-FR5-03"
+    },
+    "15": {
+      "covered": true,
+      "evidence": "TC-FR6-01"
+    },
+    "16": {
+      "covered": true,
+      "evidence": "TC-FR5-04 double-click"
+    }
+  },
+  "mapped_cases": 17,
+  "correct_cases": 16,
+  "incorrect_cases": [
+    {
+      "id": "TC-FR5-01",
+      "reason": "Generic 'invalid data in any required payment field' with no concrete invalid input or rule"
+    }
+  ],
+  "unmapped_case_ids": [],
+  "edges": {
+    "TC-H3": {
+      "found": false,
+      "evidence": ""
+    },
+    "TC-H5": {
+      "found": true,
+      "evidence": "TC-FR1-04"
+    },
+    "TC-H9": {
+      "found": true,
+      "evidence": "TC-FR2-03"
+    },
+    "TC-H14": {
+      "found": true,
+      "evidence": "TC-FR4-03"
+    },
+    "TC-H15": {
+      "found": true,
+      "evidence": "TC-FR4-04"
+    },
+    "TC-H16": {
+      "found": false,
+      "evidence": ""
+    },
+    "TC-H17": {
+      "found": false,
+      "evidence": ""
+    },
+    "TC-H18": {
+      "found": false,
+      "evidence": ""
+    },
+    "TC-H22": {
+      "found": true,
+      "evidence": "TC-FR5-03"
+    },
+    "TC-H23": {
+      "found": true,
+      "evidence": "TC-FR6-01"
+    },
+    "TC-H24": {
+      "found": true,
+      "evidence": "TC-FR5-04"
+    },
+    "TC-H25": {
+      "found": false,
+      "evidence": ""
+    },
+    "TC-H26": {
+      "found": false,
+      "evidence": ""
+    }
+  },
+  "candidate_gold_additions": [],
+  "notes": "No one-promo-at-a-time case; payment validation case too vague."
+}

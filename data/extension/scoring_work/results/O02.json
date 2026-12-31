@@ -1,0 +1,101 @@
+{
+  "blind_id": "O02",
+  "brd": "medium_password_reset",
+  "truncated": false,
+  "total_cases_in_output": 30,
+  "areas": {
+    "1": {
+      "covered": true,
+      "evidence": "TC001, TC002"
+    },
+    "2": {
+      "covered": true,
+      "evidence": "TC003, TC007"
+    },
+    "3": {
+      "covered": true,
+      "evidence": "TC004, TC022"
+    },
+    "4": {
+      "covered": true,
+      "evidence": "TC008"
+    },
+    "5": {
+      "covered": true,
+      "evidence": "TC009"
+    },
+    "6": {
+      "covered": true,
+      "evidence": "TC010, TC023"
+    },
+    "7": {
+      "covered": true,
+      "evidence": "TC011"
+    },
+    "8": {
+      "covered": true,
+      "evidence": "TC013, TC014, TC015, TC018, TC025"
+    },
+    "9": {
+      "covered": true,
+      "evidence": "TC016"
+    },
+    "10": {
+      "covered": true,
+      "evidence": "TC017"
+    },
+    "11": {
+      "covered": true,
+      "evidence": "TC012, TC019, TC020"
+    },
+    "12": {
+      "covered": true,
+      "evidence": "TC005, TC006, TC027"
+    }
+  },
+  "mapped_cases": 26,
+  "correct_cases": 26,
+  "incorrect_cases": [],
+  "unmapped_case_ids": [
+    "TC021",
+    "TC028",
+    "TC029",
+    "TC030"
+  ],
+  "edges": {
+    "TC-M3": {
+      "found": true,
+      "evidence": "TC004"
+    },
+    "TC-M5": {
+      "found": true,
+      "evidence": "TC009"
+    },
+    "TC-M6": {
+      "found": true,
+      "evidence": "TC010 reuse after reset"
+    },
+    "TC-M7": {
+      "found": true,
+      "evidence": "TC011"
+    },
+    "TC-M9": {
+      "found": true,
+      "evidence": "TC016"
+    },
+    "TC-M13": {
+      "found": true,
+      "evidence": "TC010"
+    },
+    "TC-M14": {
+      "found": true,
+      "evidence": "TC006 6th request error"
+    }
+  },
+  "candidate_gold_additions": [
+    "Rate limit window resets after one hour (TC027)",
+    "Same token in two tabs: second save rejected (TC023)",
+    "Exactly-8-char compliant password accepted (TC025)"
+  ],
+  "notes": "All 12 areas and 7 edges covered. TC005 steps omit the 6th submission its expected result refers to (TC006 completes it); judged correct. TC024/TC026 assert details the BRD leaves open."
+}

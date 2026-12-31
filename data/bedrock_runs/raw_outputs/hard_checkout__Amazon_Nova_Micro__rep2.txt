@@ -1,0 +1,169 @@
+### UI Test Cases for Shopping-Cart Checkout with Payment
+
+#### Positive Flows
+
+**Test Case ID: TC-001**
+**Title: Checkout with Valid Data**
+**Preconditions:** 
+- A signed-in customer with items in the cart.
+
+**Steps:**
+1. Navigate to the cart review step.
+2. Verify item details and subtotal.
+3. Proceed to the shipping address step.
+4. Enter a valid shipping address.
+5. Proceed to the shipping method step.
+6. Select a shipping method.
+7. Proceed to the promo code step.
+8. Enter a valid promo code (if applicable).
+9. Proceed to the payment step.
+10. Enter valid payment details.
+11. Click "Place order".
+
+**Expected Result:**
+- The order is created, cart is cleared, and the confirmation page is shown with an order number and the final itemized total.
+
+**Test Case ID: TC-002**
+**Title: Checkout with Promo Code**
+**Preconditions:** 
+- A signed-in customer with items in the cart and a valid promo code.
+
+**Steps:**
+1. Navigate to the cart review step.
+2. Proceed to the shipping address step.
+3. Enter a valid shipping address.
+4. Proceed to the shipping method step.
+5. Select a shipping method.
+6. Enter a valid promo code in the promo code step.
+7. Proceed to the payment step.
+8. Enter valid payment details.
+9. Click "Place order".
+
+**Expected Result:**
+- The order is created, cart is cleared, and the confirmation page is shown with an order number and the final itemized total, reflecting the discount from the promo code.
+
+#### Negative/Validation Flows
+
+**Test Case ID: TC-003**
+**Title: Empty Cart Checkout**
+**Preconditions:** 
+- A signed-in customer with an empty cart.
+
+**Steps:**
+1. Navigate to the cart review step.
+
+**Expected Result:**
+- An error message is displayed indicating that the cart cannot be empty.
+
+**Test Case ID: TC-004**
+**Title: Invalid Shipping Address**
+**Preconditions:** 
+- A signed-in customer with items in the cart.
+
+**Steps:**
+1. Navigate to the cart review step.
+2. Proceed to the shipping address step.
+3. Enter an invalid shipping address (e.g., incorrect postal code format).
+4. Attempt to proceed.
+
+**Expected Result:**
+- An error message is displayed indicating the invalid address format.
+
+**Test Case ID: TC-005**
+**Title: Invalid Payment Details**
+**Preconditions:** 
+- A signed-in customer with items in the cart and a valid shipping address.
+
+**Steps:**
+1. Navigate to the cart review step.
+2. Proceed to the shipping address step.
+3. Enter a valid shipping address.
+4. Proceed to the shipping method step.
+5. Select a shipping method.
+6. Proceed to the promo code step.
+7. Enter a valid promo code (if applicable).
+8. Proceed to the payment step.
+9. Enter invalid payment details (e.g., expired card, incorrect CVV).
+10. Click "Place order".
+
+**Expected Result:**
+- An error message is displayed indicating the invalid payment details.
+- The order is not created.
+- The cart is preserved.
+
+#### Edge Cases
+
+**Test Case ID: TC-006**
+**Title: Promo Code Already Used**
+**Preconditions:** 
+- A signed-in customer with items in the cart and a promo code that has already been used.
+
+**Steps:**
+1. Navigate to the cart review step.
+2. Proceed to the shipping address step.
+3. Enter a valid shipping address.
+4. Proceed to the shipping method step.
+5. Select a shipping method.
+6. Enter an already used promo code in the promo code step.
+7. Proceed to the payment step.
+8. Enter valid payment details.
+9. Click "Place order".
+
+**Expected Result:**
+- An error message is displayed indicating that the promo code is invalid, expired, or already used.
+- The order is not created.
+- The cart is preserved.
+
+**Test Case ID: TC-007**
+**Title: Payment Decline**
+**Preconditions:** 
+- A signed-in customer with items in the cart, valid shipping address, shipping method, and promo code (if applicable).
+
+**Steps:**
+1. Navigate to the cart review step.
+2. Proceed to the shipping address step.
+3. Enter a valid shipping address.
+4. Proceed to the shipping method step.
+5. Select a shipping method.
+6. Enter a valid promo code (if applicable).
+7. Proceed to the payment step.
+8. Enter valid payment details.
+9. Click "Place order".
+10. Mock the payment gateway to return a decline.
+
+**Expected Result:**
+- An error message is displayed indicating payment decline.
+- The order is not created.
+- The cart is preserved.
+
+**Test Case ID: TC-008**
+**Title: Session Timeout Mid-Checkout**
+**Preconditions:** 
+- A signed-in customer in the middle of the checkout process.
+
+**Steps:**
+1. Simulate a session timeout (e.g., wait for session expiration).
+2. Resume the checkout process.
+
+**Expected Result:**
+- The customer is redirected back to the cart with items intact.
+
+**Test Case ID: TC-009**
+**Title: Payment Totals Match Confirmation Total**
+**Preconditions:** 
+- A signed-in customer with items in the cart, valid shipping address, shipping method, and promo code (if applicable).
+
+**Steps:**
+1. Navigate to the cart review step.
+2. Proceed to the shipping address step.
+3. Enter a valid shipping address.
+4. Proceed to the shipping method step.
+5. Select a shipping method.
+6. Enter a valid promo code (if applicable).
+7. Proceed to the payment step.
+8. Enter valid payment details.
+9. Click "Place order".
+10. Verify the total on the payment step matches the total on the confirmation page.
+
+**Expected Result:**
+- The total on the payment step matches the total on the confirmation page.

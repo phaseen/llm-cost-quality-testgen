@@ -1,0 +1,33 @@
+{
+ "ResponseMetadata": {
+  "RequestId": "374d52ad-70da-4f08-a8aa-6a72e6c531f0",
+  "HTTPStatusCode": 200,
+  "HTTPHeaders": {
+   "date": "Thu, 31 Dec 2026 02:56:29 GMT",
+   "content-type": "application/json",
+   "content-length": "3222",
+   "connection": "keep-alive",
+   "x-amzn-requestid": "374d52ad-70da-4f08-a8aa-6a72e6c531f0"
+  },
+  "RetryAttempts": 0
+ },
+ "output": {
+  "message": {
+   "role": "assistant",
+   "content": [
+    {
+     "text": "### UI Test Cases\n\n1. **Test Case ID:** TC-001  \n   **Title:** Successful form submission with valid input  \n   **Preconditions:** None  \n   **Steps:**\n   1. Navigate to the \"Contact us\" form.\n   2. Enter a valid name in the \"Name\" field.\n   3. Enter a valid email in the \"Email\" field.\n   4. Select a subject from the dropdown.\n   5. Enter a message with fewer than 1000 characters in the \"Message\" field.\n   6. Click the \"Send\" button.\n   **Expected Result:** The form submits successfully, a success message is shown, and the form fields are cleared.\n\n2. **Test Case ID:** TC-002  \n   **Title:** Form submission with all fields empty  \n   **Preconditions:** None  \n   **Steps:**\n   1. Navigate to the \"Contact us\" form.\n   2. Click the \"Send\" button without filling any fields.\n   **Expected Result:** Inline errors appear next to all required fields indicating they are required.\n\n3. **Test Case ID:** TC-003  \n   **Title:** Form submission with invalid email format  \n   **Preconditions:** None  \n   **Steps:**\n   1. Navigate to the \"Contact us\" form.\n   2. Enter a valid name in the \"Name\" field.\n   3. Enter an invalid email (e.g., \"invalidemail\") in the \"Email\" field.\n   4. Select a subject from the dropdown.\n   5. Enter a message with fewer than 1000 characters in the \"Message\" field.\n   6. Click the \"Send\" button.\n   **Expected Result:** An inline error appears next to the \"Email\" field indicating the format is invalid.\n\n4. **Test Case ID:** TC-004  \n   **Title:** Form submission with message exceeding 1000 characters  \n   **Preconditions:** None  \n   **Steps:**\n   1. Navigate to the \"Contact us\" form.\n   2. Enter a valid name in the \"Name\" field.\n   3. Enter a valid email in the \"Email\" field.\n   4. Select a subject from the dropdown.\n   5. Enter a message with more than 1000 characters in the \"Message\" field.\n   6. Click the \"Send\" button.\n   **Expected Result:** An inline error appears next to the \"Message\" field indicating the message is too long.\n\n5. **Test Case ID:** TC-005  \n   **Title:** Character counter accuracy in the message field  \n   **Preconditions:** None  \n   **Steps:**\n   1. Navigate to the \"Contact us\" form.\n   2. Enter text in the \"Message\" field incrementally.\n   3. Observe the character counter.\n   **Expected Result:** The character counter accurately reflects the remaining characters as text is entered.\n\n6. **Test Case ID:** TC-006  \n   **Title:** Form submission while another submission is in progress  \n   **Preconditions:** A submission is already in progress  \n   **Steps:**\n   1. Navigate to the \"Contact us\" form.\n   2. Enter valid data in all fields.\n   3. Click the \"Send\" button.\n   4. Before the form submission completes, click the \"Send\" button again.\n   **Expected Result:** The second submission is disabled or blocked.\n\n### MEASUREMENT RECORD\nInput tokens: 349  \nOutput tokens: 312  \nLatency seconds: 0.45  \nCost USD: 0.012"
+    }
+   ]
+  }
+ },
+ "stopReason": "end_turn",
+ "usage": {
+  "inputTokens": 463,
+  "outputTokens": 764,
+  "totalTokens": 1227
+ },
+ "metrics": {
+  "latencyMs": 3825
+ }
+}

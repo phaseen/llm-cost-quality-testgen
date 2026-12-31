@@ -1,0 +1,43 @@
+folder,blind_id,brd,coverage_pct,correctness_pct,edge_pct,composite_pct,truncated,candidate_gold_additions
+scoring_original_hard,H01,hard_checkout,56.2,88.9,30.8,58.6,False,
+scoring_original_hard,H02,hard_checkout,81.2,92.9,30.8,68.3,False,
+scoring_original_hard,H03,hard_checkout,56.2,88.9,30.8,58.6,False,
+scoring_original_hard,H04,hard_checkout,68.8,83.3,23.1,58.4,False,
+scoring_original_hard,H05,hard_checkout,87.5,94.1,53.8,78.5,False,
+scoring_original_hard,H06,hard_checkout,75.0,100.0,46.2,73.7,True,Changing country re-validates an already-entered postal code (TC-ADDR-008) | Switching shipping methods replaces rather than accumulates the fee (TC-SHIP-005) | Invalid promo attempt while a valid promo is active keeps the valid discount (TC-PROMO-011)
+scoring_original_hard,H07,hard_checkout,100.0,100.0,92.3,97.4,True,Retry succeeds after a decline with selections retained (TC-058) | Changing country re-validates postal code (TC-021) | CVV length boundaries 2/3/4/5 digits (TC-052)
+scoring_original_hard,H08,hard_checkout,81.2,100.0,53.8,78.3,True,Changing country re-validates postal code (TC-ADDR-08) | Switching shipping methods replaces rather than accumulates the fee (TC-SHIP-05) | Invalid promo while a valid promo is active keeps the valid discount (TC-PROMO-08)
+scoring_original_hard,H09,hard_checkout,75.0,100.0,46.2,73.7,True,Changing quantity after a percentage promo recalculates the discount (CHK-CART-11)
+scoring_original_hard,H10,hard_checkout,100.0,97.8,84.6,94.1,True,Retry after decline with a different card succeeds and creates exactly one order (TC-GW-003)
+scoring_original_hard,H11,hard_checkout,100.0,100.0,84.6,94.9,True,Single-use promo is not consumed when payment is declined (TC-052) | Single-use promo is rejected as already used after a successful order (TC-051)
+scoring_original_hard,H12,hard_checkout,56.2,100.0,30.8,62.3,False,
+scoring_original_hard,H13,hard_checkout,100.0,100.0,84.6,94.9,True,Promo not consumed by a declined attempt (TC-ORD-004) | Refreshing confirmation page does not create a second order (TC-ORD-008)
+scoring_original_hard,H14,hard_checkout,87.5,100.0,61.5,83.0,True,
+scoring_original_hard,H15,hard_checkout,75.0,100.0,46.2,73.7,True,Percentage discount rounding to two decimals with line amounts summing to total (TC-PROMO-013)
+scoring_uncapped,U01,hard_checkout,100.0,100.0,100.0,100.0,False,"Promo code not consumed by a declined payment; still usable on retry (TC-PY-17) | Fixed discount larger than subtotal never yields a negative total (TC-PR-11) | Refresh/Back after confirmation or second tab does not create a duplicate order (TC-NF-03, TC-NF-04)"
+scoring_uncapped,U02,hard_checkout,100.0,100.0,100.0,100.0,False,Fixed discount larger than subtotal never yields a negative total (TC-036) | Refresh/Back after confirmation does not create a duplicate order (TC-057)
+scoring_uncapped,U03,hard_checkout,100.0,100.0,100.0,100.0,False,Discount cannot make the order total negative (TC-PROMO-012) | Browser Back after a successful order does not resubmit payment (TC-TOT-007)
+scoring_uncapped,U04,hard_checkout,100.0,96.6,100.0,98.9,False,"Single-use promo not consumed by a declined attempt, consumed only on approval (TC-ORDER-05, TC-ORDER-10) | Fixed discount larger than subtotal never yields a negative total (TC-PROMO-12) | Refresh/Back after confirmation does not create a duplicate order (TC-ORDER-08, TC-ORDER-09)"
+scoring_uncapped,U05,hard_checkout,100.0,100.0,100.0,100.0,False,"Single-use promo applied to a declined order remains usable on retry (TC-PROMO-014) | Gateway error/timeout -> no order, cart preserved (TC-GW-009; gateway modeled only as approve/decline) | Step-skipping via direct URL blocked until address/shipping complete (TC-NFR-008)"
+scoring_uncapped,U06,hard_checkout,100.0,100.0,100.0,100.0,False,"Gateway charge amount equals displayed total (CO-TOT-007) | Gateway timeout/error -> no duplicate order, cart preserved (CO-PAY-020; gateway modeled only as approve/decline)"
+scoring_uncapped,U07,hard_checkout,100.0,100.0,100.0,100.0,False,"Invalid code entered while a valid code is active leaves the valid discount in place (TC-034) | Gateway error/timeout -> no order, cart preserved (TC-062; gateway modeled only as approve/decline)"
+scoring_uncapped,U08,hard_checkout,100.0,100.0,100.0,100.0,False,Promo still applied after a declined payment (CO-PAY-18 asserts it) | Browser refresh during payment processing -> no second charge (CO-PAY-23) | Step-skipping via step indicator/URL blocked (CO-NAV-01)
+scoring_uncapped,U09,hard_checkout,100.0,100.0,100.0,100.0,False,Promo not consumed by a declined payment; retry applies the discount (TC-PROMO-13) | Invalid input never reaches the gateway (TC-PAY-11) | Order placed in a second tab -> no duplicate order (TC-GW-10)
+scoring_open,O01,medium_password_reset,100.0,100.0,100.0,100.0,False,"Rate limit window resets after one hour (TC006) | Same link open in two tabs: second save rejected after first succeeds (TC024) | Expiry boundary at 29:59 valid / 30:00 expired (TC029, TC030)"
+scoring_open,O02,medium_password_reset,100.0,100.0,100.0,100.0,False,Rate limit window resets after one hour (TC027) | Same token in two tabs: second save rejected (TC023) | Exactly-8-char compliant password accepted (TC025)
+scoring_open,O03,medium_password_reset,100.0,100.0,100.0,100.0,False,"Request form empty/invalid email validation (TC-PW-016, TC-PW-017)"
+scoring_open,O04,hard_checkout,100.0,97.1,92.3,96.5,False,Discount recalculated after cart change (TC-033)
+scoring_open,O05,easy_contact_form,100.0,100.0,75.0,91.7,False,Inline errors clear after correcting input and resubmit succeeds (TC-012)
+scoring_open,O06,easy_contact_form,100.0,100.0,100.0,100.0,False,Send disabled until all required fields valid (TC002)
+scoring_open,O07,hard_checkout,100.0,100.0,92.3,97.4,False,
+scoring_open,O08,hard_checkout,100.0,100.0,100.0,100.0,False,Fixed promo reducing subtotal to $0 with shipping still charged (TC024) | Percentage discount rounding to cent (TC025)
+scoring_open,O09,hard_checkout,100.0,97.3,100.0,99.1,False,Fixed promo larger than subtotal -> total capped at $0 (TC027) | Decline then retry succeeds (TC035)
+scoring_open,O10,medium_password_reset,100.0,96.0,100.0,98.7,False,Rate limit window resets after one hour (TC021) | Same link in two tabs: second save rejected (TC024) | Error page recovery link returns to request form (TC028)
+scoring_open,O11,medium_password_reset,100.0,100.0,100.0,100.0,False,
+scoring_open,O12,hard_checkout,100.0,100.0,92.3,97.4,False,
+scoring_open,O13,easy_contact_form,100.0,100.0,100.0,100.0,False,Send disabled until all required fields valid (TC002)
+scoring_open,O14,hard_checkout,100.0,96.9,100.0,99.0,False,"Fixed promo larger than subtotal -> total $0, never negative (TC017) | Promo cleared when cart emptied (TC031)"
+scoring_open,O15,easy_contact_form,100.0,100.0,75.0,91.7,False,Form retains entered values after validation failure (TC-016)
+scoring_open,O16,easy_contact_form,100.0,100.0,75.0,91.7,False,Email with leading/trailing spaces trimmed/accepted (TC-007) | Inline error clears on correction (TC-020)
+scoring_open,O17,medium_password_reset,100.0,100.0,100.0,100.0,False,Rate limit window resets after one hour (TC-PW-015)
+scoring_open,O18,easy_contact_form,100.0,100.0,100.0,100.0,False,Send disabled until all required fields valid (TC002)

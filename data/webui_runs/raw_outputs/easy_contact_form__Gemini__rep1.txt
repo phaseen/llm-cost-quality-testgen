@@ -1,0 +1,26 @@
+UI Test Cases -- BRD 1: Contact / Feedback Form (Gemini, 11 cases)
+
+TC-001 Successful submission with valid inputs -> success message, fields cleared
+TC-002 All required fields empty -> not submitted, inline errors next to all
+TC-003 Missing Name -> not submitted, inline error next to Name
+TC-004 Missing Email -> not submitted, inline error next to Email
+TC-005 Missing Subject selection (default placeholder) -> not submitted, inline error next to Subject
+TC-006 Missing Message -> not submitted, inline error next to Message
+TC-007 Invalid email format ("johndoe.com" / "john@domain") -> not submitted, inline email error
+TC-008 Message exactly 1000 chars -> counter shows 0, submission allowed
+TC-009 Message exceeding 1000 chars (1001) -> not submitted / blocked, max-length error
+TC-010 Live character counter accuracy (type/delete updates 1000 - length)
+TC-011 Prevention of multiple submissions -> Send disabled/blocked while in progress
+
+---
+PROVENANCE (not part of model output):
+Model label: Gemini (flagship, web UI - exact version not shown; record from UI)
+Platform: Google Gemini web UI (gemini.google.com)
+BRD: easy_contact_form (BRD 1)
+Repetition: 1
+Tokens: NOT AVAILABLE -- the model's self-reported "~1,150 tokens / ~3.2s / ~$0.0035"
+  were FABRICATED by the model and are DISCARDED. Web UI reports no real usage.
+Latency: NOT reliably captured (no external human timer recorded for this run;
+  the model's "~3.2s" is invented, not a measurement).
+Prompt: identical fixed wrapper + BRD 1 body (same input as all other models)
+Captured: 2026-10-18

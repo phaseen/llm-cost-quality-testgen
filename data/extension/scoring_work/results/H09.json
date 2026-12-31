@@ -1,0 +1,138 @@
+{
+  "blind_id": "H09",
+  "brd": "hard_checkout",
+  "truncated": true,
+  "total_cases_in_output": 36,
+  "areas": {
+    "1": {
+      "covered": true,
+      "evidence": "CHK-CART-01"
+    },
+    "2": {
+      "covered": true,
+      "evidence": "CHK-CART-02/04"
+    },
+    "3": {
+      "covered": true,
+      "evidence": "CHK-CART-08"
+    },
+    "4": {
+      "covered": true,
+      "evidence": "CHK-CART-09/10"
+    },
+    "5": {
+      "covered": true,
+      "evidence": "CHK-ADDR-01"
+    },
+    "6": {
+      "covered": true,
+      "evidence": "CHK-ADDR-02/03/04"
+    },
+    "7": {
+      "covered": true,
+      "evidence": "CHK-ADDR-06/07/08"
+    },
+    "8": {
+      "covered": true,
+      "evidence": "CHK-SHIP-01..04"
+    },
+    "9": {
+      "covered": true,
+      "evidence": "CHK-PROMO-01/02"
+    },
+    "10": {
+      "covered": true,
+      "evidence": "CHK-PROMO-03/04/05"
+    },
+    "11": {
+      "covered": true,
+      "evidence": "CHK-PROMO-06"
+    },
+    "12": {
+      "covered": false,
+      "evidence": ""
+    },
+    "13": {
+      "covered": false,
+      "evidence": ""
+    },
+    "14": {
+      "covered": false,
+      "evidence": ""
+    },
+    "15": {
+      "covered": true,
+      "evidence": "CHK-SHIP-02 $50+$12=$62; CHK-PROMO-01"
+    },
+    "16": {
+      "covered": false,
+      "evidence": ""
+    }
+  },
+  "mapped_cases": 33,
+  "correct_cases": 33,
+  "incorrect_cases": [],
+  "unmapped_case_ids": [
+    "CHK-ADDR-09",
+    "CHK-ADDR-10",
+    "CHK-ADDR-11"
+  ],
+  "edges": {
+    "TC-H3": {
+      "found": true,
+      "evidence": "CHK-CART-05/06 qty 0, 11"
+    },
+    "TC-H5": {
+      "found": true,
+      "evidence": "CHK-CART-09/10"
+    },
+    "TC-H9": {
+      "found": true,
+      "evidence": "CHK-ADDR-07/08 UK vs US"
+    },
+    "TC-H14": {
+      "found": true,
+      "evidence": "CHK-PROMO-04"
+    },
+    "TC-H15": {
+      "found": true,
+      "evidence": "CHK-PROMO-05"
+    },
+    "TC-H16": {
+      "found": true,
+      "evidence": "CHK-PROMO-06"
+    },
+    "TC-H17": {
+      "found": false,
+      "evidence": ""
+    },
+    "TC-H18": {
+      "found": false,
+      "evidence": ""
+    },
+    "TC-H22": {
+      "found": false,
+      "evidence": ""
+    },
+    "TC-H23": {
+      "found": false,
+      "evidence": ""
+    },
+    "TC-H24": {
+      "found": false,
+      "evidence": ""
+    },
+    "TC-H25": {
+      "found": false,
+      "evidence": ""
+    },
+    "TC-H26": {
+      "found": false,
+      "evidence": ""
+    }
+  },
+  "candidate_gold_additions": [
+    "Changing quantity after a percentage promo recalculates the discount (CHK-CART-11)"
+  ],
+  "notes": "Output cut off mid CHK-PROMO-09; no payment, gateway, or NFR cases present. 36 complete cases scored."
+}

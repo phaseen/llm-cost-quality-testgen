@@ -1,0 +1,98 @@
+1.  **Test Case ID:** TC-001  
+    **Title:** Verify cart review step displays correct items and totals  
+    **Preconditions:** User is signed in and has items in the cart.  
+    **Steps:**
+    - Navigate to the checkout page.
+    - Verify each item's name, unit price, and quantity are displayed.
+    - Verify the subtotal is calculated correctly.
+    - Change the quantity of an item and verify the subtotal updates.
+    - Remove an item and verify the subtotal updates.
+    **Expected Result:** Items and totals are displayed correctly, and changes update the subtotal as expected.
+
+2.  **Test Case ID:** TC-002  
+    **Title:** Verify checkout cannot proceed with an empty cart  
+    **Preconditions:** User is signed in and has items in the cart.  
+    **Steps:**
+    - Navigate to the checkout page.
+    - Remove all items from the cart.
+    - Attempt to proceed to the next step.
+    **Expected Result:** An error message is displayed, and the user cannot proceed to the next step.
+
+3.  **Test Case ID:** TC-003  
+    **Title:** Verify shipping address step accepts valid input  
+    **Preconditions:** User is on the shipping address step.  
+    **Steps:**
+    - Enter a new shipping address with valid data.
+    - Verify the address is accepted and the user can proceed to the next step.
+    **Expected Result:** The address is accepted, and the user can proceed to the next step.
+
+4.  **Test Case ID:** TC-004  
+    **Title:** Verify shipping address step rejects invalid postal code  
+    **Preconditions:** User is on the shipping address step.  
+    **Steps:**
+    - Enter a new shipping address with an invalid postal code for the selected country.
+    - Attempt to proceed to the next step.
+    **Expected Result:** An error message is displayed, and the user cannot proceed to the next step.
+
+5.  **Test Case ID:** TC-005  
+    **Title:** Verify shipping method step updates total correctly  
+    **Preconditions:** User is on the shipping method step.  
+    **Steps:**
+    - Select a shipping method.
+    - Verify the shipping cost and order total are updated correctly.
+    **Expected Result:** The shipping cost and order total are updated correctly.
+
+6.  **Test Case ID:** TC-006  
+    **Title:** Verify promo code step applies valid code  
+    **Preconditions:** User is on the promo code step.  
+    **Steps:**
+    - Enter a valid promo code.
+    - Verify the discount is applied and the total is updated correctly.
+    **Expected Result:** The discount is applied, and the total is updated correctly.
+
+7.  **Test Case ID:** TC-007  
+    **Title:** Verify promo code step rejects invalid code  
+    **Preconditions:** User is on the promo code step.  
+    **Steps:**
+    - Enter an invalid promo code.
+    - Attempt to proceed to the next step.
+    **Expected Result:** An error message is displayed, and the total remains unchanged.
+
+8.  **Test Case ID:** TC-008  
+    **Title:** Verify payment step accepts valid input  
+    **Preconditions:** User is on the payment step.  
+    **Steps:**
+    - Enter valid payment information.
+    - Verify the "Place order" button is enabled.
+    **Expected Result:** The "Place order" button is enabled.
+
+9.  **Test Case ID:** TC-009  
+    **Title:** Verify payment step rejects invalid card number  
+    **Preconditions:** User is on the payment step.  
+    **Steps:**
+    - Enter an invalid card number.
+    - Attempt to place the order.
+    **Expected Result:** An error message is displayed, and the order is not placed.
+
+10. **Test Case ID:** TC-010  
+    **Title:** Verify successful checkout flow  
+    **Preconditions:** User is signed in and has items in the cart.  
+    **Steps:**
+    - Complete the checkout process with valid data.
+    - Verify the order confirmation page is displayed with the correct itemized total.
+    **Expected Result:** The order confirmation page is displayed with the correct itemized total.
+
+11. **Test Case ID:** TC-011  
+    **Title:** Verify failed checkout flow preserves cart  
+    **Preconditions:** User is signed in and has items in the cart.  
+    **Steps:**
+    - Attempt to place an order with invalid payment information.
+    - Verify the error message is displayed and the cart is preserved.
+    **Expected Result:** The error message is displayed, and the cart is preserved.
+
+12. **Test Case ID:** TC-012  
+    **Title:** Verify totals match between payment step and confirmation page  
+    **Preconditions:** User has completed the checkout process.  
+    **Steps:**
+    - Compare the total on the payment step with the total on the confirmation page.
+    **Expected Result:** The totals match.

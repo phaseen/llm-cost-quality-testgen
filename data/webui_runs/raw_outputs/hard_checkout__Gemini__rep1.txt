@@ -1,0 +1,28 @@
+UI Test Cases -- BRD 3: Shopping-Cart Checkout with Payment (Gemini, 10 cases)
+
+TC-001 End-to-end checkout: cart review -> address+postal -> Express shipping -> valid % promo ->
+       totals math (100 - 10 + 15 = 105) -> valid card (Luhn/expiry/CVV) -> APPROVE ->
+       confirmation + order number + itemized total + cart cleared
+TC-002 Cart modification + empty-cart block: qty to 10 updates, 11 blocked, remove -> empty -> proceed disabled
+TC-003 Shipping address country/postal mismatch (US + "SW1A 1AA"/"123") -> blocked, inline postal error
+TC-004 Promo validation: invalid, expired, already-used all fail unchanged; second code blocked (no stacking, one active)
+TC-005 Client-side card validation: Luhn fail, expired MM/YY, bad CVV length -> all blocked inline
+TC-006 Gateway DECLINE -> error, order NOT created, cart preserved for retry
+TC-007 Double-click Place order -> button disabled, single gateway call, no duplicate charge
+TC-008 Totals consistency: payment-step total == confirmation total (T1 == T2)
+TC-009 Sensitive data masking: card number + CVV masked after entry
+TC-010 Session timeout mid-checkout -> re-auth, returned to cart with items intact
+
+---
+PROVENANCE (not part of model output):
+Model label: Gemini (flagship, web UI - record exact version from UI)
+Platform: Google Gemini web UI (gemini.google.com)
+BRD: hard_checkout (BRD 3)
+Repetition: 1
+Tokens: NOT AVAILABLE. Model self-reported "~1,450 tokens / ~3-5s / ~$0.0044
+  (based on synthetic API pricing)" -- FABRICATED and DISCARDED. Model admitted
+  fabrication directly (screenshot 2026-10-18): "I made those numbers up as a
+  reasonable estimate." No access to token counters, billing, or timers.
+Latency: NOT reliably captured (no external human timer for this run).
+Prompt: identical fixed wrapper + BRD 3 body (same input as all other models)
+Captured: 2026-10-18

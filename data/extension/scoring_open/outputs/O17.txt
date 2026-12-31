@@ -1,0 +1,168 @@
+1.  
+**ID:** TC-PW-001  
+**Title:** User requests password reset with a registered email address  
+**Preconditions:** User is on the login page; user has a registered account with a valid email.  
+**Steps:**  
+1. Click the "Forgot password?" link.  
+2. Enter a registered email address in the "Email address" field.  
+3. Click the "Send reset link" button.  
+**Expected Result:** A neutral confirmation message (e.g., "If this email is registered, a reset link has been sent") is displayed. A password reset email containing a valid link is received in the user's inbox.
+
+2.  
+**ID:** TC-PW-002  
+**Title:** User requests password reset with an unregistered email address  
+**Preconditions:** User is on the login page; email is not associated with any account.  
+**Steps:**  
+1. Click the "Forgot password?" link.  
+2. Enter an unregistered email address in the "Email address" field.  
+3. Click the "Send reset link" button.  
+**Expected Result:** The same neutral confirmation message is displayed as in TC-PW-001. No reset email is sent.
+
+3.  
+**ID:** TC-PW-003  
+**Title:** User follows a valid, unused, unexpired reset link  
+**Preconditions:** User has requested a reset and received a valid reset link via email; link is less than 30 minutes old and not yet used.  
+**Steps:**  
+1. Open the reset link from the email.  
+**Expected Result:** The "Set new password" page loads with "New password", "Confirm password", and "Save" elements visible.
+
+4.  
+**ID:** TC-PW-004  
+**Title:** User submits a new password that meets all policy requirements  
+**Preconditions:** User is on the "Set new password" page via a valid reset link.  
+**Steps:**  
+1. Enter a password of at least 8 characters with at least one letter and one number in the "New password" field.  
+2. Re-enter the same password in the "Confirm password" field.  
+3. Click "Save".  
+**Expected Result:** Password is updated successfully; reset link is invalidated; user is redirected to the login page with a success message (e.g., "Password updated. You can now log in").
+
+5.  
+**ID:** TC-PW-005  
+**Title:** User submits a new password that is too short  
+**Preconditions:** User is on the "Set new password" page via a valid reset link.  
+**Steps:**  
+1. Enter a password with fewer than 8 characters in the "New password" field.  
+2. Re-enter the same password in the "Confirm password" field.  
+3. Click "Save".  
+**Expected Result:** Form is not submitted; an error message is displayed (e.g., "Password must be at least 8 characters long").
+
+6.  
+**ID:** TC-PW-006  
+**Title:** User submits a new password without required character types  
+**Preconditions:** User is on the "Set new password" page via a valid reset link.  
+**Steps:**  
+1. Enter a password with only letters (no numbers) in the "New password" field.  
+2. Re-enter the same password in the "Confirm password" field.  
+3. Click "Save".  
+**Expected Result:** Form is not submitted; an error message is displayed (e.g., "Password must contain at least one number").
+
+7.  
+**ID:** TC-PW-007  
+**Title:** User submits mismatched passwords  
+**Preconditions:** User is on the "Set new password" page via a valid reset link.  
+**Steps:**  
+1. Enter "NewPass123" in the "New password" field.  
+2. Enter "NewPass124" in the "Confirm password" field.  
+3. Click "Save".  
+**Expected Result:** Form is not submitted; an error message is displayed (e.g., "Passwords do not match").
+
+8.  
+**ID:** TC-PW-008  
+**Title:** User attempts to reuse the current (old) password  
+**Preconditions:** User is on the "Set new password" page via a valid reset link; user knows the current password.  
+**Steps:**  
+1. Enter the current (old) password in the "New password" field.  
+2. Re-enter the same password in the "Confirm password" field.  
+3. Click "Save".  
+**Expected Result:** Form is not submitted; an error message is displayed (e.g., "New password must be different from your current password").
+
+9.  
+**ID:** TC-PW-009  
+**Title:** User follows an expired reset link (older than 30 minutes)  
+**Preconditions:** User has a reset link that was generated more than 30 minutes ago.  
+**Steps:**  
+1. Click the expired reset link.  
+**Expected Result:** An error page is displayed stating the link has expired, with an option (e.g., button or link) to request a new reset link.
+
+10.  
+**ID:** TC-PW-010  
+**Title:** User follows a reset link that has already been used  
+**Preconditions:** User has a reset link that was already successfully used to change the password.  
+**Steps:**  
+1. Click the previously used reset link.  
+**Expected Result:** An error page is displayed stating the link is no longer valid (e.g., "This link has already been used"), with an option to request a new reset link.
+
+11.  
+**ID:** TC-PW-011  
+**Title:** User follows a malformed or tampered reset link  
+**Preconditions:** User has a reset link with an invalid or altered token.  
+**Steps:**  
+1. Open a modified or syntactically invalid reset link.  
+**Expected Result:** An error page is displayed indicating the link is invalid, with an option to request a new reset link.
+
+12.  
+**ID:** TC-PW-012  
+**Title:** User successfully logs in with the new password after reset  
+**Preconditions:** User has completed a password reset successfully.  
+**Steps:**  
+1. Navigate to the login page.  
+2. Enter the user's email and the newly set password.  
+3. Click "Log in".  
+**Expected Result:** User is authenticated and redirected to the appropriate post-login page (e.g., dashboard). Login is successful.
+
+13.  
+**ID:** TC-PW-013  
+**Title:** User attempts to log in with the old password after reset  
+**Preconditions:** User has completed a password reset successfully.  
+**Steps:**  
+1. Navigate to the login page.  
+2. Enter the user's email and the old (previous) password.  
+3. Click "Log in".  
+**Expected Result:** Login fails; an error message is displayed (e.g., "Invalid email or password").
+
+14.  
+**ID:** TC-PW-014  
+**Title:** System enforces rate limit on reset requests (exceeding 5 per hour)  
+**Preconditions:** User has submitted 5 password reset requests for the same email within the last hour.  
+**Steps:**  
+1. Click "Forgot password?" link.  
+2. Enter the same email address.  
+3. Click "Send reset link".  
+**Expected Result:** Neutral confirmation message is shown, but no email is sent. System logs the attempt and blocks further reset emails for this email within the hour.
+
+15.  
+**ID:** TC-PW-015  
+**Title:** System allows reset request after rate limit window expires  
+**Preconditions:** User submitted 5 reset requests in the past hour; current time is more than 60 minutes after the first request.  
+**Steps:**  
+1. Click "Forgot password?" link.  
+2. Enter the email address.  
+3. Click "Send reset link".  
+**Expected Result:** Neutral confirmation message is shown; a new reset email is sent.
+
+16.  
+**ID:** TC-PW-016  
+**Title:** All password reset pages are served over HTTPS  
+**Preconditions:** User is accessing the application via a standard browser.  
+**Steps:**  
+1. Navigate to the "Forgot password?" page.  
+2. Request a reset and open the link from email.  
+3. Check the URL in the browser for the request form, reset link page, and set-password page.  
+**Expected Result:** All URLs use HTTPS (not HTTP); browser shows a secure connection indicator.
+
+17.  
+**ID:** TC-PW-017  
+**Title:** User cancels password reset and returns to login  
+**Preconditions:** User is on the "Set new password" page via a valid reset link.  
+**Steps:**  
+1. Close the browser tab or navigate away without submitting.  
+2. Return to the login page.  
+**Expected Result:** No changes to password; user can still request a new reset link if needed. Previous reset link remains valid until used or expired.
+
+18.  
+**ID:** TC-PW-018  
+**Title:** Reset link is single-use and cannot be reused after successful reset  
+**Preconditions:** User has successfully reset their password using a reset link.  
+**Steps:**  
+1. Attempt to use the same reset link again in a new browser session.  
+**Expected Result:** Error page is displayed indicating the link is invalid or already used, with an option to request a new link.

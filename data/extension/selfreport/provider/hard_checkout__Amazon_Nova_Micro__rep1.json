@@ -1,0 +1,33 @@
+{
+ "ResponseMetadata": {
+  "RequestId": "784b85ca-69c7-4757-9098-001526cec719",
+  "HTTPStatusCode": 200,
+  "HTTPHeaders": {
+   "date": "Thu, 31 Dec 2026 02:57:08 GMT",
+   "content-type": "application/json",
+   "content-length": "4955",
+   "connection": "keep-alive",
+   "x-amzn-requestid": "784b85ca-69c7-4757-9098-001526cec719"
+  },
+  "RetryAttempts": 0
+ },
+ "output": {
+  "message": {
+   "role": "assistant",
+   "content": [
+    {
+     "text": "### UI Test Cases for Shopping-Cart Checkout with Payment\n\n#### Test Case 1: Review Cart Items\n- **ID**: TC001\n- **Title**: Verify cart item details and totals\n- **Preconditions**: User is signed in and has items in the cart.\n- **Steps**:\n  1. Navigate to the checkout page.\n  2. Verify item name, unit price, and quantity are displayed.\n  3. Change item quantity to 5.\n  4. Verify totals update accordingly.\n  5. Remove an item.\n  6. Verify totals update accordingly.\n- **Expected Result**:\n  - Items are displayed correctly.\n  - Totals update correctly with quantity changes and item removal.\n\n#### Test Case 2: Enter/Select Shipping Address\n- **ID**: TC002\n- **Title**: Validate shipping address entry and selection\n- **Preconditions**: User is on the shipping address step.\n- **Steps**:\n  1. Select a saved address.\n  2. Verify address is populated correctly.\n  3. Enter a new address with all required fields.\n  4. Verify address saves and is populated correctly.\n  5. Enter an incomplete address (missing postal code).\n  6. Verify an error message appears.\n- **Expected Result**:\n  - Saved addresses populate correctly.\n  - New addresses save and populate correctly.\n  - Incomplete addresses show an error message.\n\n#### Test Case 3: Choose Shipping Method\n- **ID**: TC003\n- **Title**: Validate shipping method selection\n- **Preconditions**: User is on the shipping method step.\n- **Steps**:\n  1. Select Standard shipping.\n  2. Verify shipping cost and total update.\n  3. Select Express shipping.\n  4. Verify shipping cost and total update.\n  5. Select Overnight shipping.\n  6. Verify shipping cost and total update.\n- **Expected Result**:\n  - Shipping cost and total update correctly with method selection.\n\n#### Test Case 4: Apply Promo Code\n- **ID**: TC004\n- **Title**: Validate promo code application\n- **Preconditions**: User is on the payment step.\n- **Steps**:\n  1. Enter a valid promo code.\n  2. Verify total updates with discount.\n  3. Enter an invalid promo code.\n  4. Verify an error message appears and total remains unchanged.\n  5. Enter an expired promo code.\n  6. Verify an error message appears and total remains unchanged.\n  7. Enter an already-used promo code.\n  8. Verify an error message appears and total remains unchanged.\n- **Expected Result**:\n  - Valid promo code applies discount.\n  - Invalid, expired, or already-used promo codes show errors and do not change total.\n\n#### Test Case 5: Payment Entry and Validation\n- **ID**: TC005\n- **Title**: Validate payment entry and validation\n- **Preconditions**: User is on the payment step.\n- **Steps**:\n  1. Enter valid payment details (card number, expiry, CVV, cardholder name).\n  2. Verify \"Place order\" button is enabled.\n  3. Enter an invalid card number.\n  4. Verify an error message appears.\n  5. Enter an expired card expiry date.\n  6. Verify an error message appears.\n  7. Enter an invalid CVV.\n  8. Verify an error message appears.\n  9. Enter an incomplete CVV (less than 3 digits).\n  10. Verify an error message appears.\n- **Expected Result**:\n  - Valid payment details enable \"Place order\".\n  - Invalid details show appropriate error messages.\n\n#### Test Case 6: Place Order with Approved Payment\n- **ID**: TC006\n- **Title**: Validate successful payment and order confirmation\n- **Preconditions**: User is on the payment step with valid payment details.\n- **Steps**:\n  1. Click \"Place order\".\n  2. Verify the mocked gateway returns approve.\n  3. Verify order is created, cart is cleared, and confirmation page is shown with order number and final total.\n- **Expected Result**:\n  - On approve, order is created, cart is cleared, and confirmation page is shown.\n\n#### Test Case 7: Place Order with Declined Payment\n- **ID**: TC007\n- **Title**: Validate declined payment and cart preservation\n- **Preconditions**: User is on the payment step with valid payment details.\n- **Steps**:\n  1. Click \"Place order\".\n  2. Verify the mocked gateway returns decline.\n  3. Verify an error message appears, order is not created, and cart is preserved.\n- **Expected Result**:\n  - On decline, an error is shown, order is not created, and cart is preserved.\n\n#### Test Case 8: Totals Match on Confirmation Page\n- **ID**: TC008\n- **Title**: Validate totals match on confirmation page\n- **Preconditions**: User completes checkout successfully.\n- **Steps**:\n  1. Complete checkout process.\n  2. Verify total on payment step matches total on confirmation page.\n- **Expected Result**:\n  - Totals on payment step and confirmation page match.\n\n### MEASUREMENT RECORD\nInput tokens: <number>\nOutput tokens: <number>\nLatency seconds: <number>\nCost USD: <number>"
+    }
+   ]
+  }
+ },
+ "stopReason": "end_turn",
+ "usage": {
+  "inputTokens": 874,
+  "outputTokens": 1128,
+  "totalTokens": 2002
+ },
+ "metrics": {
+  "latencyMs": 2707
+ }
+}

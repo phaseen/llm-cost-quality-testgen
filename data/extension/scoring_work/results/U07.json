@@ -1,0 +1,48 @@
+{
+  "blind_id": "U07",
+  "brd": "hard_checkout",
+  "truncated": false,
+  "total_cases_in_output": 75,
+  "areas": {
+    "1": {"covered": true, "evidence": "TC-001"},
+    "2": {"covered": true, "evidence": "TC-002, TC-003"},
+    "3": {"covered": true, "evidence": "TC-007"},
+    "4": {"covered": true, "evidence": "TC-008, TC-009"},
+    "5": {"covered": true, "evidence": "TC-011"},
+    "6": {"covered": true, "evidence": "TC-012, TC-013"},
+    "7": {"covered": true, "evidence": "TC-016, TC-018"},
+    "8": {"covered": true, "evidence": "TC-021..024"},
+    "9": {"covered": true, "evidence": "TC-027, TC-028"},
+    "10": {"covered": true, "evidence": "TC-029..031"},
+    "11": {"covered": true, "evidence": "TC-033"},
+    "12": {"covered": true, "evidence": "TC-040..050"},
+    "13": {"covered": true, "evidence": "TC-053"},
+    "14": {"covered": true, "evidence": "TC-055"},
+    "15": {"covered": true, "evidence": "TC-063, TC-064"},
+    "16": {"covered": true, "evidence": "TC-059, TC-051, TC-071"}
+  },
+  "mapped_cases": 64,
+  "correct_cases": 64,
+  "incorrect_cases": [],
+  "unmapped_case_ids": ["TC-019", "TC-020", "TC-026", "TC-035", "TC-037", "TC-038", "TC-062", "TC-070", "TC-073", "TC-074", "TC-075"],
+  "edges": {
+    "TC-H3": {"found": true, "evidence": "TC-004 qty 0, TC-005 qty 11"},
+    "TC-H5": {"found": true, "evidence": "TC-008, TC-009"},
+    "TC-H9": {"found": true, "evidence": "TC-016 US ABCDE/1234"},
+    "TC-H14": {"found": true, "evidence": "TC-030"},
+    "TC-H15": {"found": true, "evidence": "TC-031"},
+    "TC-H16": {"found": true, "evidence": "TC-033"},
+    "TC-H17": {"found": true, "evidence": "TC-041 4111...1112, TC-042 length"},
+    "TC-H18": {"found": true, "evidence": "TC-044"},
+    "TC-H22": {"found": true, "evidence": "TC-055"},
+    "TC-H23": {"found": true, "evidence": "TC-064"},
+    "TC-H24": {"found": true, "evidence": "TC-059"},
+    "TC-H25": {"found": true, "evidence": "TC-051"},
+    "TC-H26": {"found": true, "evidence": "TC-071"}
+  },
+  "candidate_gold_additions": [
+    "Invalid code entered while a valid code is active leaves the valid discount in place (TC-034)",
+    "Gateway error/timeout -> no order, cart preserved (TC-062; gateway modeled only as approve/decline)"
+  ],
+  "notes": "Complete, untruncated set covering all 16 areas and all 13 edges. Unmapped cases are HTTPS, auth redirect, keyboard, back-navigation retention, long/special input, promo case/injection/over-subtotal, gateway timeout."
+}

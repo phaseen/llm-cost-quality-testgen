@@ -1,0 +1,126 @@
+1.  **Test Case ID:** TC-001  
+    **Title:** Verify cart review step displays correct items and totals  
+    **Preconditions:** Signed-in customer with items in the cart  
+    **Steps:**
+    1.  Navigate to the cart review step.
+    2.  Verify each item's name, unit price, and quantity.
+    3.  Verify the subtotal matches the sum of item prices multiplied by their quantities.
+    **Expected Result:** The cart review step correctly displays each item and the subtotal.
+
+2.  **Test Case ID:** TC-002  
+    **Title:** Verify changing item quantity updates totals  
+    **Preconditions:** Signed-in customer with items in the cart  
+    **Steps:**
+    1.  Navigate to the cart review step.
+    2.  Change the quantity of an item.
+    3.  Verify the subtotal and total update to reflect the new quantity.
+    **Expected Result:** Totals update correctly after changing item quantity.
+
+3.  **Test Case ID:** TC-003  
+    **Title:** Verify removing an item updates totals  
+    **Preconditions:** Signed-in customer with items in the cart  
+    **Steps:**
+    1.  Navigate to the cart review step.
+    2.  Remove an item from the cart.
+    3.  Verify the subtotal and total update to reflect the removed item.
+    **Expected Result:** Totals update correctly after removing an item.
+
+4.  **Test Case ID:** TC-004  
+    **Title:** Verify checkout cannot proceed with an empty cart  
+    **Preconditions:** Signed-in customer with an empty cart  
+    **Steps:**
+    1.  Navigate to the cart review step.
+    2.  Attempt to proceed to the next checkout step.
+    **Expected Result:** An error message is displayed, and the customer cannot proceed.
+
+5.  **Test Case ID:** TC-005  
+    **Title:** Verify selecting a saved shipping address  
+    **Preconditions:** Signed-in customer with saved addresses  
+    **Steps:**
+    1.  Navigate to the shipping address step.
+    2.  Select a saved address.
+    3.  Proceed to the next step.
+    **Expected Result:** The selected address is applied, and the customer can proceed.
+
+6.  **Test Case ID:** TC-006  
+    **Title:** Verify entering a new shipping address  
+    **Preconditions:** Signed-in customer without a saved address  
+    **Steps:**
+    1.  Navigate to the shipping address step.
+    2.  Enter a new address with all required fields.
+    3.  Proceed to the next step.
+    **Expected Result:** The new address is saved and applied, and the customer can proceed.
+
+7.  **Test Case ID:** TC-007  
+    **Title:** Verify postal code format validation  
+    **Preconditions:** Signed-in customer entering a new shipping address  
+    **Steps:**
+    1.  Navigate to the shipping address step.
+    2.  Enter an invalid postal code for the selected country.
+    3.  Attempt to proceed to the next step.
+    **Expected Result:** An error message is displayed indicating the invalid postal code format.
+
+8.  **Test Case ID:** TC-008  
+    **Title:** Verify selecting a shipping method updates totals  
+    **Preconditions:** Signed-in customer on the shipping method step  
+    **Steps:**
+    1.  Navigate to the shipping method step.
+    2.  Select a shipping method (Standard, Express, Overnight).
+    3.  Verify the shipping cost and order total update accordingly.
+    **Expected Result:** The shipping cost and order total update correctly after selecting a shipping method.
+
+9.  **Test Case ID:** TC-009  
+    **Title:** Verify applying a valid promo code  
+    **Preconditions:** Signed-in customer on the promo code step with a valid promo code  
+    **Steps:**
+    1.  Navigate to the promo code step.
+    2.  Enter a valid promo code.
+    3.  Verify the discount is applied and the total updates.
+    **Expected Result:** The discount is applied, and the total updates correctly.
+
+10. **Test Case ID:** TC-010  
+    **Title:** Verify applying an invalid promo code  
+    **Preconditions:** Signed-in customer on the promo code step with an invalid promo code  
+    **Steps:**
+    1.  Navigate to the promo code step.
+    2.  Enter an invalid promo code.
+    3.  Verify an error message is displayed and the total remains unchanged.
+    **Expected Result:** An error message is displayed, and the total remains unchanged.
+
+11. **Test Case ID:** TC-011  
+    **Title:** Verify payment form validation  
+    **Preconditions:** Signed-in customer on the payment step  
+    **Steps:**
+    1.  Navigate to the payment step.
+    2.  Enter invalid data in one or more required fields (card number, expiry, CVV, cardholder name).
+    3.  Attempt to place the order.
+    **Expected Result:** Validation errors are displayed for each invalid field.
+
+12. **Test Case ID:** TC-012  
+    **Title:** Verify successful payment and order confirmation  
+    **Preconditions:** Signed-in customer with valid payment information  
+    **Steps:**
+    1.  Navigate to the payment step.
+    2.  Enter valid payment information.
+    3.  Place the order.
+    4.  Verify the order confirmation page displays with the correct itemized total.
+    **Expected Result:** The order is created, the cart is cleared, and the confirmation page displays the correct total.
+
+13. **Test Case ID:** TC-013  
+    **Title:** Verify payment decline handling  
+    **Preconditions:** Signed-in customer with payment information that will be declined  
+    **Steps:**
+    1.  Navigate to the payment step.
+    2.  Enter payment information that will be declined.
+    3.  Attempt to place the order.
+    **Expected Result:** An error message is displayed, the order is not created, and the cart remains intact.
+
+14. **Test Case ID:** TC-014  
+    **Title:** Verify totals consistency between payment and confirmation steps  
+    **Preconditions:** Signed-in customer with valid payment information  
+    **Steps:**
+    1.  Navigate to the payment step.
+    2.  Enter valid payment information.
+    3.  Place the order.
+    4.  Verify the total on the payment step matches the total on the confirmation page.
+    **Expected Result:** The totals on the payment and confirmation steps match.

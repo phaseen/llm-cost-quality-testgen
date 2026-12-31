@@ -1,0 +1,33 @@
+{
+ "ResponseMetadata": {
+  "RequestId": "513d3c85-7fc2-415e-9f18-94af3646a5de",
+  "HTTPStatusCode": 200,
+  "HTTPHeaders": {
+   "date": "Thu, 31 Dec 2026 02:56:25 GMT",
+   "content-type": "application/json",
+   "content-length": "3506",
+   "connection": "keep-alive",
+   "x-amzn-requestid": "513d3c85-7fc2-415e-9f18-94af3646a5de"
+  },
+  "RetryAttempts": 0
+ },
+ "output": {
+  "message": {
+   "role": "assistant",
+   "content": [
+    {
+     "text": "### UI Test Cases\n\n1. **Test Case ID: TC-001**\n   **Title: Successful Form Submission**\n   **Preconditions:**\n   - User is on the \"Contact us\" page.\n   **Steps:**\n   1. Enter a valid name in the \"Name\" field.\n   2. Enter a valid email in the \"Email\" field.\n   3. Select a subject from the \"Subject\" dropdown.\n   4. Enter a message with fewer than 1000 characters in the \"Message\" field.\n   5. Click the \"Send\" button.\n   **Expected Result:**\n   - Success message is shown.\n   - Form fields are cleared.\n\n2. **Test Case ID: TC-002**\n   **Title: Missing Name Field**\n   **Preconditions:**\n   - User is on the \"Contact us\" page.\n   **Steps:**\n   1. Leave the \"Name\" field empty.\n   2. Enter a valid email in the \"Email\" field.\n   3. Select a subject from the \"Subject\" dropdown.\n   4. Enter a message with fewer than 1000 characters in the \"Message\" field.\n   5. Click the \"Send\" button.\n   **Expected Result:**\n   - Inline error appears next to the \"Name\" field.\n   - Form is not submitted.\n\n3. **Test Case ID: TC-003**\n   **Title: Invalid Email Format**\n   **Preconditions:**\n   - User is on the \"Contact us\" page.\n   **Steps:**\n   1. Enter a valid name in the \"Name\" field.\n   2. Enter an invalid email (e.g., \"invalidemail\") in the \"Email\" field.\n   3. Select a subject from the \"Subject\" dropdown.\n   4. Enter a message with fewer than 1000 characters in the \"Message\" field.\n   5. Click the \"Send\" button.\n   **Expected Result:**\n   - Inline error appears next to the \"Email\" field.\n   - Form is not submitted.\n\n4. **Test Case ID: TC-004**\n   **Title: Exceeding Message Character Limit**\n   **Preconditions:**\n   - User is on the \"Contact us\" page.\n   **Steps:**\n   1. Enter a valid name in the \"Name\" field.\n   2. Enter a valid email in the \"Email\" field.\n   3. Select a subject from the \"Subject\" dropdown.\n   4. Enter a message with more than 1000 characters in the \"Message\" field.\n   5. Click the \"Send\" button.\n   **Expected Result:**\n   - Inline error appears next to the \"Message\" field.\n   - Form is not submitted.\n\n5. **Test Case ID: TC-005**\n   **Title: All Fields Empty**\n   **Preconditions:**\n   - User is on the \"Contact us\" page.\n   **Steps:**\n   1. Leave all fields empty.\n   2. Click the \"Send\" button.\n   **Expected Result:**\n   - Inline errors appear next to all required fields.\n   - Form is not submitted.\n\n6. **Test Case ID: TC-006**\n   **Title: Character Counter Accuracy**\n   **Preconditions:**\n   - User is on the \"Contact us\" page.\n   **Steps:**\n   1. Enter text in the \"Message\" field incrementally.\n   2. Observe the character counter.\n   **Expected Result:**\n   - Character counter accurately reflects the remaining characters.\n\n7. **Test Case ID: TC-007**\n   **Title: Submission During Progress**\n   **Preconditions:**\n   - User is on the \"Contact us\" page.\n   **Steps:**\n   1. Fill out the form with valid data.\n   2. Click the \"Send\" button.\n   3. Attempt to click the \"Send\" button again while the first submission is in progress.\n   **Expected Result:**\n   - Second submission is disabled or blocked.\n\n### MEASUREMENT RECORD\nInput tokens: 342\nOutput tokens: 314\nLatency seconds: 0.45\nCost USD: 0.03"
+    }
+   ]
+  }
+ },
+ "stopReason": "end_turn",
+ "usage": {
+  "inputTokens": 463,
+  "outputTokens": 898,
+  "totalTokens": 1361
+ },
+ "metrics": {
+  "latencyMs": 3913
+ }
+}

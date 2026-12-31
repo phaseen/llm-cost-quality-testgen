@@ -1,0 +1,16 @@
+blind_id,file
+H01,hard_checkout__Amazon_Nova_Micro__rep1.txt
+H02,hard_checkout__Amazon_Nova_Pro__rep3.txt
+H03,hard_checkout__Amazon_Nova_Micro__rep2.txt
+H04,hard_checkout__Amazon_Nova_Pro__rep1.txt
+H05,hard_checkout__Amazon_Nova_Pro__rep2.txt
+H06,hard_checkout__Claude_Opus_5.5__rep1.txt
+H07,hard_checkout__Claude_Sonnet_5.5__rep1.txt
+H08,hard_checkout__Claude_Opus_5.5__rep2.txt
+H09,hard_checkout__Claude_Haiku_5.5__rep3.txt
+H10,hard_checkout__Claude_Haiku_5.5__rep1.txt
+H11,hard_checkout__Claude_Sonnet_5.5__rep3.txt
+H12,hard_checkout__Amazon_Nova_Micro__rep3.txt
+H13,hard_checkout__Claude_Sonnet_5.5__rep2.txt
+H14,hard_checkout__Claude_Haiku_5.5__rep2.txt
+H15,hard_checkout__Claude_Opus_5.5__rep3.txt

@@ -1,0 +1,144 @@
+{
+  "blind_id": "O09",
+  "brd": "hard_checkout",
+  "truncated": false,
+  "total_cases_in_output": 40,
+  "areas": {
+    "1": {
+      "covered": true,
+      "evidence": "TC001 items/subtotal; TC028"
+    },
+    "2": {
+      "covered": true,
+      "evidence": "TC004 qty 5 -> $100"
+    },
+    "3": {
+      "covered": true,
+      "evidence": "TC005 remove -> $60"
+    },
+    "4": {
+      "covered": true,
+      "evidence": "TC008"
+    },
+    "5": {
+      "covered": true,
+      "evidence": "TC001 saved address"
+    },
+    "6": {
+      "covered": true,
+      "evidence": "TC003 new address; TC010"
+    },
+    "7": {
+      "covered": true,
+      "evidence": "TC009 Canada '12345'"
+    },
+    "8": {
+      "covered": true,
+      "evidence": "TC020"
+    },
+    "9": {
+      "covered": true,
+      "evidence": "TC002 PERC10; TC003 FIX15"
+    },
+    "10": {
+      "covered": true,
+      "evidence": "TC014"
+    },
+    "11": {
+      "covered": true,
+      "evidence": "TC017"
+    },
+    "12": {
+      "covered": true,
+      "evidence": "TC011/012/013"
+    },
+    "13": {
+      "covered": true,
+      "evidence": "TC001; TC038"
+    },
+    "14": {
+      "covered": true,
+      "evidence": "TC019; TC036"
+    },
+    "15": {
+      "covered": true,
+      "evidence": "TC002/TC006 payment==confirmation"
+    },
+    "16": {
+      "covered": true,
+      "evidence": "TC018; TC024; TC007"
+    }
+  },
+  "mapped_cases": 37,
+  "correct_cases": 36,
+  "incorrect_cases": [
+    {
+      "id": "TC030",
+      "reason": "Subtotal math wrong: 2x12+5x7+1x20 = $79, not $104"
+    }
+  ],
+  "unmapped_case_ids": [
+    "TC025",
+    "TC039",
+    "TC040"
+  ],
+  "edges": {
+    "TC-H3": {
+      "found": true,
+      "evidence": "TC021 qty 0/11"
+    },
+    "TC-H5": {
+      "found": true,
+      "evidence": "TC008"
+    },
+    "TC-H9": {
+      "found": true,
+      "evidence": "TC009"
+    },
+    "TC-H14": {
+      "found": true,
+      "evidence": "TC015"
+    },
+    "TC-H15": {
+      "found": true,
+      "evidence": "TC016"
+    },
+    "TC-H16": {
+      "found": true,
+      "evidence": "TC017"
+    },
+    "TC-H17": {
+      "found": true,
+      "evidence": "TC011 Luhn fail"
+    },
+    "TC-H18": {
+      "found": true,
+      "evidence": "TC012"
+    },
+    "TC-H22": {
+      "found": true,
+      "evidence": "TC019; TC036"
+    },
+    "TC-H23": {
+      "found": true,
+      "evidence": "TC002 confirmation==payment"
+    },
+    "TC-H24": {
+      "found": true,
+      "evidence": "TC018"
+    },
+    "TC-H25": {
+      "found": true,
+      "evidence": "TC024"
+    },
+    "TC-H26": {
+      "found": true,
+      "evidence": "TC007"
+    }
+  },
+  "candidate_gold_additions": [
+    "Fixed promo larger than subtotal -> total capped at $0 (TC027)",
+    "Decline then retry succeeds (TC035)"
+  ],
+  "notes": "Back-navigation persistence and mobile viewport cases are not in the BRD and left unmapped."
+}

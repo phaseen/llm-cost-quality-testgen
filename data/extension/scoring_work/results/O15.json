@@ -1,0 +1,69 @@
+{
+  "blind_id": "O15",
+  "brd": "easy_contact_form",
+  "truncated": false,
+  "total_cases_in_output": 20,
+  "areas": {
+    "1": {
+      "covered": true,
+      "evidence": "TC-001, TC-012, TC-013"
+    },
+    "2": {
+      "covered": true,
+      "evidence": "TC-002"
+    },
+    "3": {
+      "covered": true,
+      "evidence": "TC-003"
+    },
+    "4": {
+      "covered": true,
+      "evidence": "TC-004, TC-016"
+    },
+    "5": {
+      "covered": true,
+      "evidence": "TC-005"
+    },
+    "6": {
+      "covered": true,
+      "evidence": "TC-006 'david.lee.com', TC-007 'emma@'"
+    },
+    "7": {
+      "covered": true,
+      "evidence": "TC-008/010 counter, TC-009 1001, TC-015, TC-020"
+    },
+    "8": {
+      "covered": true,
+      "evidence": "TC-011 disabled during submission"
+    }
+  },
+  "mapped_cases": 18,
+  "correct_cases": 18,
+  "incorrect_cases": [],
+  "unmapped_case_ids": [
+    "TC-017",
+    "TC-019"
+  ],
+  "edges": {
+    "TC-E6": {
+      "found": true,
+      "evidence": "TC-006, TC-007"
+    },
+    "TC-E7": {
+      "found": true,
+      "evidence": "TC-009 1001 blocked; TC-020 1000 ok"
+    },
+    "TC-E8": {
+      "found": true,
+      "evidence": "TC-011 Send disabled while in progress"
+    },
+    "TC-E10": {
+      "found": false,
+      "evidence": ""
+    }
+  },
+  "candidate_gold_additions": [
+    "Form retains entered values after validation failure (TC-016)"
+  ],
+  "notes": "All 8 areas covered; no whitespace-only case. TC-017 (HTTPS) and TC-019 (dropdown option list) map to no gold area."
+}

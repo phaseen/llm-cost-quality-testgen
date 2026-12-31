@@ -1,0 +1,109 @@
+### UI Test Cases for Contact/Feedback Form
+
+#### Test Case 1: Valid Submission
+- **ID:** TC001
+- **Title:** Submit a valid contact form
+- **Preconditions:** The form is loaded and visible.
+- **Steps:**
+  1. Enter a valid name.
+  2. Enter a valid email address.
+  3. Select a valid subject from the dropdown.
+  4. Enter a valid message (within 1000 characters).
+  5. Click the "Send" button.
+- **Expected Result:** A success message is displayed, and the form is cleared.
+
+#### Test Case 2: Missing Name Field
+- **ID:** TC002
+- **Title:** Submit form without entering name
+- **Preconditions:** The form is loaded and visible.
+- **Steps:**
+  1. Enter a valid email address.
+  2. Select a valid subject from the dropdown.
+  3. Enter a valid message (within 1000 characters).
+  4. Click the "Send" button.
+- **Expected Result:** An inline error message appears next to the name field indicating it is required.
+
+#### Test Case 3: Missing Email Field
+- **ID:** TC003
+- **Title:** Submit form without entering email
+- **Preconditions:** The form is loaded and visible.
+- **Steps:**
+  1. Enter a valid name.
+  2. Select a valid subject from the dropdown.
+  3. Enter a valid message (within 1000 characters).
+  4. Click the "Send" button.
+- **Expected Result:** An inline error message appears next to the email field indicating it is required.
+
+#### Test Case 4: Invalid Email Format
+- **ID:** TC004
+- **Title:** Submit form with invalid email format
+- **Preconditions:** The form is loaded and visible.
+- **Steps:**
+  1. Enter a valid name.
+  2. Enter an invalid email address (e.g., "invalidemail").
+  3. Select a valid subject from the dropdown.
+  4. Enter a valid message (within 1000 characters).
+  5. Click the "Send" button.
+- **Expected Result:** An inline error message appears next to the email field indicating it must be a valid email format.
+
+#### Test Case 5: Missing Subject Field
+- **ID:** TC005
+- **Title:** Submit form without selecting subject
+- **Preconditions:** The form is loaded and visible.
+- **Steps:**
+  1. Enter a valid name.
+  2. Enter a valid email address.
+  3. Enter a valid message (within 1000 characters).
+  4. Click the "Send" button.
+- **Expected Result:** An inline error message appears next to the subject field indicating it is required.
+
+#### Test Case 6: Missing Message Field
+- **ID:** TC006
+- **Title:** Submit form without entering message
+- **Preconditions:** The form is loaded and visible.
+- **Steps:**
+  1. Enter a valid name.
+  2. Enter a valid email address.
+  3. Select a valid subject from the dropdown.
+  4. Click the "Send" button.
+- **Expected Result:** An inline error message appears next to the message field indicating it is required.
+
+#### Test Case 7: Message Exceeds 1000 Characters
+- **ID:** TC007
+- **Title:** Submit form with message exceeding 1000 characters
+- **Preconditions:** The form is loaded and visible.
+- **Steps:**
+  1. Enter a valid name.
+  2. Enter a valid email address.
+  3. Select a valid subject from the dropdown.
+  4. Enter a message longer than 1000 characters.
+  5. Click the "Send" button.
+- **Expected Result:** An inline error message appears next to the message field indicating it must not exceed 1000 characters.
+
+#### Test Case 8: Character Counter Accuracy
+- **ID:** TC008
+- **Title:** Check character counter accuracy
+- **Preconditions:** The form is loaded and visible.
+- **Steps:**
+  1. Enter a valid name.
+  2. Enter a valid email address.
+  3. Select a valid subject from the dropdown.
+  4. Enter a message of various lengths (e.g., 500, 750, 1000 characters).
+- **Expected Result:** The character counter accurately reflects the remaining characters for each length entered.
+
+#### Test Case 9: Submission in Progress Block
+- **ID:** TC009
+- **Title:** Block duplicate submissions
+- **Preconditions:** The form is loaded and visible, and a submission is already in progress.
+- **Steps:**
+  1. Submit a valid form.
+  2. Immediately try to submit another valid form.
+- **Expected Result:** The "Send" button is disabled, and no new submission is allowed until the first one completes.
+
+---
+
+### MEASUREMENT RECORD
+Input tokens: 150
+Output tokens: 40
+Latency seconds: 0.05
+Cost USD: 0.0001

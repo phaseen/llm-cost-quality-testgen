@@ -1,0 +1,49 @@
+{
+  "blind_id": "U08",
+  "brd": "hard_checkout",
+  "truncated": false,
+  "total_cases_in_output": 82,
+  "areas": {
+    "1": {"covered": true, "evidence": "CO-CART-01 subtotal $50"},
+    "2": {"covered": true, "evidence": "CO-CART-02, CO-CART-03, CO-CART-05"},
+    "3": {"covered": true, "evidence": "CO-CART-08"},
+    "4": {"covered": true, "evidence": "CO-CART-09, CO-CART-10"},
+    "5": {"covered": true, "evidence": "CO-ADDR-01"},
+    "6": {"covered": true, "evidence": "CO-ADDR-02, CO-ADDR-03, CO-ADDR-05"},
+    "7": {"covered": true, "evidence": "CO-ADDR-06, CO-ADDR-07"},
+    "8": {"covered": true, "evidence": "CO-SHIP-01..04"},
+    "9": {"covered": true, "evidence": "CO-PROMO-01, CO-PROMO-02"},
+    "10": {"covered": true, "evidence": "CO-PROMO-03..05"},
+    "11": {"covered": true, "evidence": "CO-PROMO-06"},
+    "12": {"covered": true, "evidence": "CO-PAY-02..13"},
+    "13": {"covered": true, "evidence": "CO-PAY-17"},
+    "14": {"covered": true, "evidence": "CO-PAY-18"},
+    "15": {"covered": true, "evidence": "CO-TOT-01 $58.59, CO-TOT-02"},
+    "16": {"covered": true, "evidence": "CO-PAY-20, CO-PAY-15, CO-SEC-03"}
+  },
+  "mapped_cases": 68,
+  "correct_cases": 68,
+  "incorrect_cases": [],
+  "unmapped_case_ids": ["CO-CART-11", "CO-ADDR-09", "CO-ADDR-10", "CO-ADDR-11", "CO-ADDR-12", "CO-PROMO-07", "CO-PROMO-08", "CO-PROMO-10", "CO-PROMO-12", "CO-PAY-22", "CO-NAV-01", "CO-NAV-02", "CO-SEC-01", "CO-SEC-05"],
+  "edges": {
+    "TC-H3": {"found": true, "evidence": "CO-CART-04 qty 0, CO-CART-06 qty 11"},
+    "TC-H5": {"found": true, "evidence": "CO-CART-09, CO-CART-10"},
+    "TC-H9": {"found": true, "evidence": "CO-ADDR-06 US ABCDE/6270"},
+    "TC-H14": {"found": true, "evidence": "CO-PROMO-04"},
+    "TC-H15": {"found": true, "evidence": "CO-PROMO-05"},
+    "TC-H16": {"found": true, "evidence": "CO-PROMO-06"},
+    "TC-H17": {"found": true, "evidence": "CO-PAY-02 4111...1112, CO-PAY-03/04 length"},
+    "TC-H18": {"found": true, "evidence": "CO-PAY-07"},
+    "TC-H22": {"found": true, "evidence": "CO-PAY-18"},
+    "TC-H23": {"found": true, "evidence": "CO-TOT-02"},
+    "TC-H24": {"found": true, "evidence": "CO-PAY-20"},
+    "TC-H25": {"found": true, "evidence": "CO-PAY-15"},
+    "TC-H26": {"found": true, "evidence": "CO-SEC-03"}
+  },
+  "candidate_gold_additions": [
+    "Promo still applied after a declined payment (CO-PAY-18 asserts it)",
+    "Browser refresh during payment processing -> no second charge (CO-PAY-23)",
+    "Step-skipping via step indicator/URL blocked (CO-NAV-01)"
+  ],
+  "notes": "Complete, untruncated set with concrete dollar values; all arithmetic checked and consistent. Covers all 16 areas and all 13 edges; unmapped cases are HTTPS, auth, navigation retention, field-length/unicode/injection, promo removal/trim/over-subtotal, gateway timeout."
+}

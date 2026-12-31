@@ -1,0 +1,139 @@
+### UI Test Cases for Contact/Feedback Form
+
+#### Positive Flows
+
+**Test Case ID: TC-001**
+**Title: Valid Submission with All Fields Filled**
+**Preconditions:** None
+
+1. Open the "Contact us" form.
+2. Enter a valid name.
+3. Enter a valid email address.
+4. Select a valid subject from the dropdown.
+5. Enter a message with less than 1000 characters.
+6. Click the "Send" button.
+
+**Expected Result:** 
+- The form is submitted successfully.
+- A success message is displayed.
+- The form fields are cleared.
+
+---
+
+**Test Case ID: TC-002**
+**Title: Submission with Character Counter**
+**Preconditions:** None
+
+1. Open the "Contact us" form.
+2. Enter a message with 999 characters.
+3. Observe the character counter.
+
+**Expected Result:** 
+- The character counter displays "999/1000".
+
+---
+
+#### Negative/Validation Flows
+
+**Test Case ID: TC-003**
+**Title: Submission with Missing Fields**
+**Preconditions:** None
+
+1. Open the "Contact us" form.
+2. Leave the name field empty.
+3. Leave the email field empty.
+4. Leave the subject field empty.
+5. Leave the message field empty.
+6. Click the "Send" button.
+
+**Expected Result:** 
+- Inline errors appear next to the name, email, subject, and message fields.
+- The form is not submitted.
+
+---
+
+**Test Case ID: TC-004**
+**Title: Submission with Invalid Email**
+**Preconditions:** None
+
+1. Open the "Contact us" form.
+2. Enter a valid name.
+3. Enter an invalid email address (e.g., "invalidemail").
+4. Select a valid subject from the dropdown.
+5. Enter a valid message with less than 1000 characters.
+6. Click the "Send" button.
+
+**Expected Result:** 
+- An inline error appears next to the email field.
+- The form is not submitted.
+
+---
+
+**Test Case ID: TC-005**
+**Title: Submission with Over-Length Message**
+**Preconditions:** None
+
+1. Open the "Contact us" form.
+2. Enter a valid name.
+3. Enter a valid email address.
+4. Select a valid subject from the dropdown.
+5. Enter a message with more than 1000 characters.
+6. Click the "Send" button.
+
+**Expected Result:** 
+- An inline error appears next to the message field.
+- The form is not submitted.
+
+---
+
+#### Edge Cases
+
+**Test Case ID: TC-006**
+**Title: Submission with Empty Message and Valid Email**
+**Preconditions:** None
+
+1. Open the "Contact us" form.
+2. Enter a valid name.
+3. Enter a valid email address.
+4. Select a valid subject from the dropdown.
+5. Leave the message field empty.
+6. Click the "Send" button.
+
+**Expected Result:** 
+- An inline error appears next to the message field.
+- The form is not submitted.
+
+---
+
+**Test Case ID: TC-007**
+**Title: Submission with Maximum Character Message**
+**Preconditions:** None
+
+1. Open the "Contact us" form.
+2. Enter a valid name.
+3. Enter a valid email address.
+4. Select a valid subject from the dropdown.
+5. Enter a message with exactly 1000 characters.
+6. Click the "Send" button.
+
+**Expected Result:** 
+- The form is submitted successfully.
+- A success message is displayed.
+- The form fields are cleared.
+
+---
+
+**Test Case ID: TC-008**
+**Title: Submission with Submission Button Disabled**
+**Preconditions:** Submit a previous form submission and wait for it to complete.
+
+1. Open the "Contact us" form.
+2. Enter a valid name.
+3. Enter a valid email address.
+4. Select a valid subject from the dropdown.
+5. Enter a valid message with less than 1000 characters.
+6. Click the "Send" button.
+7. Attempt to click the "Send" button again while the previous submission is in progress.
+
+**Expected Result:** 
+- The "Send" button is disabled and cannot be clicked again until the previous submission is complete.

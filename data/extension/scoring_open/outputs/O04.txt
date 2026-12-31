@@ -1,0 +1,260 @@
+1. **TC-001: Proceed to checkout with non-empty cart and review items**  
+   **Preconditions:** User is signed in, cart contains at least one item.  
+   **Steps:**  
+   1. Navigate to the cart page.  
+   2. Click the "Proceed to Checkout" button.  
+   3. Observe the cart review step.  
+   **Expected Result:** The cart review page displays all items with correct name, unit price, quantity, and subtotal. The "Continue" button is enabled.
+
+2. **TC-002: Update item quantity in cart review and verify subtotal update**  
+   **Preconditions:** User is on the cart review step with at least one item.  
+   **Steps:**  
+   1. Change the quantity of an item to a valid number between 1 and 10.  
+   2. Click "Update" or equivalent.  
+   **Expected Result:** The item’s line total and the cart subtotal are recalculated and displayed correctly.
+
+3. **TC-003: Attempt to set item quantity outside valid range (0 or >10)**  
+   **Preconditions:** User is on the cart review step with an item.  
+   **Steps:**  
+   1. Change the quantity of an item to 0.  
+   2. Click "Update".  
+   3. Change the quantity to 11.  
+   4. Click "Update".  
+   **Expected Result:** Quantity is rejected; an error message is shown (e.g., "Quantity must be between 1 and 10"). Quantity reverts to previous valid value.
+
+4. **TC-004: Remove an item from cart during review**  
+   **Preconditions:** User is on the cart review step with at least two items.  
+   **Steps:**  
+   1. Click the "Remove" button for one item.  
+   **Expected Result:** The item is removed from the list, and the subtotal is updated accordingly.
+
+5. **TC-005: Attempt to proceed with empty cart**  
+   **Preconditions:** User is on the cart review step and removes all items.  
+   **Steps:**  
+   1. Remove all items from the cart.  
+   2. Attempt to click "Continue".  
+   **Expected Result:** "Continue" button is disabled. A message is displayed: "Your cart is empty. Please add items to proceed."
+
+6. **TC-006: Select existing saved shipping address**  
+   **Preconditions:** User has at least one saved address. Cart is not empty.  
+   **Steps:**  
+   1. Proceed to the shipping address step.  
+   2. Select a saved address from the list.  
+   3. Click "Continue".  
+   **Expected Result:** Selected address is displayed as active. User proceeds to shipping method step.
+
+7. **TC-007: Enter new valid shipping address**  
+   **Preconditions:** User is on the shipping address step.  
+   **Steps:**  
+   1. Click "Add New Address".  
+   2. Enter valid values for name, address line 1, city, state, postal code (matching country), and select a country (e.g., US).  
+   3. Click "Continue".  
+   **Expected Result:** Address is accepted, and user proceeds to shipping method step.
+
+8. **TC-008: Enter shipping address with missing required field**  
+   **Preconditions:** User is on the shipping address step.  
+   **Steps:**  
+   1. Click "Add New Address".  
+   2. Leave the "City" field blank.  
+   3. Click "Continue".  
+   **Expected Result:** Form is not submitted. Error message appears: "City is required." Focus remains on the field.
+
+9. **TC-009: Enter invalid postal code for selected country**  
+   **Preconditions:** User is entering a new address.  
+   **Steps:**  
+   1. Select country: United States.  
+   2. Enter a postal code that does not match US format (e.g., "ABCDE").  
+   3. Click "Continue".  
+   **Expected Result:** Error message: "Postal code must match the country's format." Field is highlighted.
+
+10. **TC-010: Enter valid Canadian postal code**  
+    **Preconditions:** User is entering a new address.  
+    **Steps:**  
+    1. Select country: Canada.  
+    2. Enter a valid Canadian postal code (e.g., "K1A 0A6").  
+    3. Fill in other required fields.  
+    4. Click "Continue".  
+    **Expected Result:** Address is accepted. User proceeds to shipping method step.
+
+11. **TC-011: Select Standard shipping method**  
+    **Preconditions:** User has entered a valid shipping address.  
+    **Steps:**  
+    1. On the shipping method step, select "Standard (Free)".  
+    2. Click "Continue".  
+    **Expected Result:** Shipping cost is $0.00. Order total reflects no additional shipping fee. User proceeds to payment step.
+
+12. **TC-012: Select Express shipping and verify total update**  
+    **Preconditions:** User is on the shipping method step. Subtotal is known.  
+    **Steps:**  
+    1. Select "Express" shipping option (e.g., $9.99).  
+    2. Observe the order total.  
+    3. Click "Continue".  
+    **Expected Result:** Shipping cost is updated to $9.99. Order total = subtotal + $9.99. User proceeds to payment.
+
+13. **TC-013: Select Overnight shipping and verify total update**  
+    **Preconditions:** User is on the shipping method step.  
+    **Steps:**  
+    1. Select "Overnight" shipping (e.g., $24.99).  
+    2. Observe the order total.  
+    3. Click "Continue".  
+    **Expected Result:** Shipping cost is $24.99. Order total reflects correct sum. User proceeds to payment.
+
+14. **TC-014: Apply a valid percentage-based promo code**  
+    **Preconditions:** User is on the shipping method or payment step (promo field available).  
+    **Steps:**  
+    1. Enter a valid promo code (e.g., "SAVE10").  
+    2. Click "Apply".  
+    **Expected Result:** Discount is applied (e.g., 10% off subtotal). Discount amount and updated total are shown. Promo code is locked (cannot apply another).
+
+15. **TC-015: Apply a valid fixed-amount promo code**  
+    **Preconditions:** User is on the shipping method or payment step.  
+    **Steps:**  
+    1. Enter a valid fixed discount code (e.g., "FLAT20" for $20 off).  
+    2. Click "Apply".  
+    **Expected Result:** $20 is deducted from subtotal (if subtotal >= $20). Discount and updated total are shown.
+
+16. **TC-016: Apply an invalid promo code**  
+    **Preconditions:** User is on the payment step.  
+    **Steps:**  
+    1. Enter an invalid promo code (e.g., "INVALID123").  
+    2. Click "Apply".  
+    **Expected Result:** Error message: "Invalid promo code." Total remains unchanged. Promo field remains editable.
+
+17. **TC-017: Apply an expired promo code**  
+    **Preconditions:** Expired promo code exists in system (e.g., "EXPIRED99").  
+    **Steps:**  
+    1. Enter the expired code.  
+    2. Click "Apply".  
+    **Expected Result:** Error message: "This promo code has expired." Total unchanged.
+
+18. **TC-018: Apply a promo code that has already been used**  
+    **Preconditions:** User previously used a one-time-use code.  
+    **Steps:**  
+    1. Re-enter the same code.  
+    2. Click "Apply".  
+    **Expected Result:** Error message: "This promo code has already been used." Total unchanged.
+
+19. **TC-019: Attempt to apply a second promo code after one is active**  
+    **Preconditions:** A valid promo code is already applied.  
+    **Steps:**  
+    1. Try to enter a second promo code.  
+    2. Click "Apply".  
+    **Expected Result:** Error message: "Only one promo code can be used at a time." First code remains active.
+
+20. **TC-020: Remove applied promo code**  
+    **Preconditions:** A promo code is currently applied.  
+    **Steps:**  
+    1. Click the "Remove" link/button next to the applied promo code.  
+    **Expected Result:** Discount is removed. Total reverts to pre-discount value. Promo field becomes editable again.
+
+21. **TC-021: Enter valid credit card details and place order (gateway approves)**  
+    **Preconditions:** User has completed address and shipping steps.  
+    **Steps:**  
+    1. Enter valid card number (e.g., 4242 4242 4242 4242), valid expiry (future date), valid CVV (3 digits), and cardholder name.  
+    2. Click "Place Order".  
+    **Expected Result:** Payment is processed. Confirmation page is displayed with order number and correct itemized total. Cart is cleared.
+
+22. **TC-022: Enter card with invalid number (fails Luhn check)**  
+    **Preconditions:** User is on the payment step.  
+    **Steps:**  
+    1. Enter a 16-digit number that fails Luhn check (e.g., 1111 2222 3333 4444).  
+    2. Fill in other fields correctly.  
+    3. Click "Place Order".  
+    **Expected Result:** Error message: "Card number is invalid." Form is not submitted.
+
+23. **TC-023: Enter card with invalid expiry (past date)**  
+    **Preconditions:** User is on the payment step.  
+    **Steps:**  
+    1. Enter a valid card number.  
+    2. Enter an expiry date in the past (e.g., 01/20).  
+    3. Enter valid CVV and name.  
+    4. Click "Place Order".  
+    **Expected Result:** Error message: "Card has expired." Form is not submitted.
+
+24. **TC-024: Enter card with invalid CVV (too short or long)**  
+    **Preconditions:** User is on the payment step.  
+    **Steps:**  
+    1. Enter valid card number and expiry.  
+    2. Enter CVV as "12" (too short).  
+    3. Click "Place Order".  
+    4. Repeat with CVV "12345" (too long).  
+    **Expected Result:** Error message: "CVV must be 3 or 4 digits." Form is not submitted.
+
+25. **TC-025: Leave cardholder name blank**  
+    **Preconditions:** User is on the payment step.  
+    **Steps:**  
+    1. Enter all valid card details except leave cardholder name blank.  
+    2. Click "Place Order".  
+    **Expected Result:** Error message: "Cardholder name is required." Form is not submitted.
+
+26. **TC-026: Place order with valid card but gateway declines**  
+    **Preconditions:** Mocked gateway is set to decline.  
+    **Steps:**  
+    1. Enter all valid payment details.  
+    2. Click "Place Order".  
+    **Expected Result:** Error message: "Payment declined. Please try another card." Order is not created. Cart contents remain unchanged.
+
+27. **TC-027: Verify order confirmation page displays correct itemized total**  
+    **Preconditions:** Order was successfully placed.  
+    **Steps:**  
+    1. After successful payment, view the confirmation page.  
+    2. Compare the displayed total with manual calculation: (sum of item prices × quantity) – discount + shipping.  
+    **Expected Result:** The total on the confirmation page exactly matches the total shown on the payment step and the calculated total.
+
+28. **TC-028: Verify totals consistency across steps after applying promo and shipping**  
+    **Preconditions:** User has applied a promo code and selected a shipping method.  
+    **Steps:**  
+    1. Note the order total on the payment step.  
+    2. Proceed to confirmation (gateway approves).  
+    3. Note the total on the confirmation page.  
+    **Expected Result:** The total on the payment step equals the total on the confirmation page.
+
+29. **TC-029: Prevent double submission of payment during processing**  
+    **Preconditions:** User is on the payment step with valid data.  
+    **Steps:**  
+    1. Click "Place Order".  
+    2. Immediately click "Place Order" again.  
+    **Expected Result:** The button is disabled after first click. Only one payment request is sent. No duplicate orders are created.
+
+30. **TC-030: Verify card number and CVV are masked after entry**  
+    **Preconditions:** User has entered payment details.  
+    **Steps:**  
+    1. Enter card number and CVV.  
+    2. Click outside the field or proceed to next step (before submission).  
+    **Expected Result:** Card number is displayed as masked (e.g., `**** **** **** 4242`). CVV field is blank or masked (e.g., `***`).
+
+31. **TC-031: Session timeout during checkout**  
+    **Preconditions:** User is in the middle of checkout (e.g., on shipping step). Simulated session timeout.  
+    **Steps:**  
+    1. Wait for session to expire (or trigger timeout via mock).  
+    2. Attempt to proceed to next step.  
+    **Expected Result:** User is redirected to the cart page. Items are still present in the cart. A message appears: "Your session expired. Please continue checkout."
+
+32. **TC-032: Navigate back to cart review and modify items, then resume checkout**  
+    **Preconditions:** User is on shipping method step.  
+    **Steps:**  
+    1. Click browser back button or "Edit Cart" link to return to cart review.  
+    2. Change quantity of an item.  
+    3. Proceed through checkout steps again.  
+    **Expected Result:** Updated quantity and recalculated subtotal are reflected in all subsequent steps.
+
+33. **TC-033: Apply promo code after changing cart items**  
+    **Preconditions:** User returns to cart, modifies items, and proceeds to payment.  
+    **Steps:**  
+    1. Go back to cart, increase item quantity.  
+    2. Proceed to payment.  
+    3. Apply a valid promo code.  
+    **Expected Result:** Discount is recalculated based on updated subtotal. Total is correct.
+
+34. **TC-034: Checkout with minimum quantity (1) and maximum quantity (10)**  
+    **Preconditions:** User has an item in cart.  
+    **Steps:**  
+    1. Set item quantity to 1. Proceed through checkout.  
+    2. Repeat with quantity set to 10.  
+    **Expected Result:** Both quantities are accepted. Totals are calculated correctly in both cases.
+
+35. **TC-035: Verify HTTPS is used on all checkout pages**  
+    **Preconditions:** User is on any checkout step.  
+    **Steps:**  
+    1. Check the browser address bar for each step (cart review, address, shipping, payment, confirmation).  
+    **Expected Result:** URL begins with `https://`. No security warnings are displayed.

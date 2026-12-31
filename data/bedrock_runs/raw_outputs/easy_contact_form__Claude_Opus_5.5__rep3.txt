@@ -1,0 +1,405 @@
+# Test Cases: Contact / Feedback Form
+
+## A. Display, Access & Security
+
+**TC-01: Form displays all required fields and controls**
+- **Preconditions:** Browser is open. The visitor is not logged in.
+- **Steps:**
+  1. Navigate to the "Contact us" page.
+  2. Inspect the form.
+- **Expected Result:** The form shows:
+  - Name (text input)
+  - Email (text input)
+  - Subject (dropdown)
+  - Message (textarea)
+  - Live character counter
+  - "Send" button
+
+  Name, Email, Subject and Message are marked as required.
+
+**TC-02: Subject dropdown contains exactly the specified options**
+- **Preconditions:** The Contact us page is open.
+- **Steps:**
+  1. Click the Subject dropdown.
+  2. Review the available options.
+- **Expected Result:** The options are exactly General, Support and Sales. No other selectable values exist, apart from an optional non-selectable placeholder.
+
+**TC-03: Form is accessible without login**
+- **Preconditions:** Browser session has no authentication cookies (use incognito/private mode).
+- **Steps:**
+  1. Navigate directly to the Contact us page URL.
+- **Expected Result:** The form loads and is usable. There is no login prompt or redirect to a login page.
+
+**TC-04: Form is served over HTTPS**
+- **Preconditions:** None.
+- **Steps:**
+  1. Navigate to the Contact us page.
+  2. Inspect the address bar and the certificate.
+  3. Attempt to load the page using `http://`.
+- **Expected Result:**
+  - The page loads over `https://` with a valid certificate and no mixed-content warnings.
+  - The `http://` request is redirected to HTTPS, or the form is not served over HTTP.
+
+## B. Positive Submission Flows
+
+**TC-05: Successful submission with all valid data**
+- **Preconditions:** The Contact us page is open.
+- **Steps:**
+  1. Enter Name: "John Smith".
+  2. Enter Email: "john.smith@example.com".
+  3. Select Subject: "General".
+  4. Enter Message: "Hello, I have a question."
+  5. Click "Send".
+- **Expected Result:**
+  - The form is submitted.
+  - A success confirmation message is displayed.
+  - No inline errors appear.
+
+**TC-06: Form clears after successful submission**
+- **Preconditions:** The Contact us page is open.
+- **Steps:**
+  1. Fill all fields with valid data.
+  2. Click "Send".
+  3. After the success message appears, inspect all fields.
+- **Expected Result:**
+  - Name, Email and Message are empty.
+  - Subject is reset to its default or placeholder state.
+  - The character counter is reset to 1000 remaining.
+
+**TC-07: Successful submission with each Subject option**
+- **Preconditions:** The Contact us page is open.
+- **Steps:**
+  1. Fill Name, Email and Message with valid data.
+  2. Select Subject "General" and click "Send".
+  3. Repeat steps 1–2 with "Support".
+  4. Repeat steps 1–2 with "Sales".
+- **Expected Result:** Each submission succeeds and shows the success message.
+
+**TC-08: Valid email format variants are accepted**
+- **Preconditions:** The Contact us page is open. All other fields are filled with valid data.
+- **Steps:** Submit the form once with each of these Email values:
+  1. `user@example.com`
+  2. `first.last@example.co.uk`
+  3. `user+tag@example.com`
+  4. `user_name-1@sub.domain.org`
+  5. `USER@EXAMPLE.COM`
+- **Expected Result:** Each email is accepted. No email error is shown, and the submission succeeds.
+
+**TC-09: A second message can be sent after a successful submission**
+- **Preconditions:** A message has just been sent successfully, and the form has cleared.
+- **Steps:**
+  1. Fill all fields with new valid data.
+  2. Click "Send".
+- **Expected Result:** The second submission succeeds and the success message is shown again.
+
+**TC-10: Submission via keyboard**
+- **Preconditions:** The Contact us page is open.
+- **Steps:**
+  1. Use Tab to move through Name, Email, Subject and Message, filling each with valid data.
+  2. Tab to "Send" and press Enter (or Space).
+- **Expected Result:**
+  - The tab order is logical.
+  - The form is submitted and the success message is shown.
+
+## C. Required Field Validation (Negative)
+
+**TC-11: Submit with all fields empty**
+- **Preconditions:** The Contact us page is freshly loaded.
+- **Steps:**
+  1. Click "Send" without entering any data.
+- **Expected Result:**
+  - The form is NOT sent.
+  - Inline required-field errors appear next to Name, Email, Subject and Message.
+  - No success message is shown.
+
+**TC-12: Name left empty**
+- **Preconditions:** The Contact us page is open.
+- **Steps:**
+  1. Leave Name empty.
+  2. Fill Email, Subject and Message with valid data.
+  3. Click "Send".
+- **Expected Result:**
+  - The form is NOT sent.
+  - An inline error appears next to Name only.
+  - Other field values are retained.
+
+**TC-13: Email left empty**
+- **Preconditions:** The Contact us page is open.
+- **Steps:**
+  1. Leave Email empty.
+  2. Fill all other fields with valid data.
+  3. Click "Send".
+- **Expected Result:**
+  - The form is NOT sent.
+  - A required-field inline error appears next to Email.
+  - Other values are retained.
+
+**TC-14: Subject not selected**
+- **Preconditions:** The Contact us page is open.
+- **Steps:**
+  1. Leave Subject at its default/placeholder.
+  2. Fill all other fields with valid data.
+  3. Click "Send".
+- **Expected Result:**
+  - The form is NOT sent.
+  - An inline error appears next to Subject.
+  - Other values are retained.
+
+**TC-15: Message left empty**
+- **Preconditions:** The Contact us page is open.
+- **Steps:**
+  1. Leave Message empty.
+  2. Fill all other fields with valid data.
+  3. Click "Send".
+- **Expected Result:**
+  - The form is NOT sent.
+  - An inline error appears next to Message.
+  - Other values are retained.
+
+**TC-16: Whitespace-only input in required text fields**
+- **Preconditions:** The Contact us page is open.
+- **Steps:**
+  1. Enter only spaces in Name.
+  2. Fill all other fields with valid data, then click "Send".
+  3. Restore a valid Name.
+  4. Enter only spaces and line breaks in Message, then click "Send".
+- **Expected Result:** In each case, the whitespace-only field is treated as empty. An inline required error is shown and the form is NOT sent.
+
+**TC-17: Multiple invalid fields at once**
+- **Preconditions:** The Contact us page is open.
+- **Steps:**
+  1. Leave Name empty.
+  2. Enter Email "abc".
+  3. Select a valid Subject.
+  4. Leave Message empty.
+  5. Click "Send".
+- **Expected Result:**
+  - The form is NOT sent.
+  - Inline errors appear next to Name, Email (invalid format) and Message simultaneously.
+  - No error appears next to Subject.
+  - The selected Subject is retained.
+
+**TC-18: Inline errors clear when fields are corrected**
+- **Preconditions:** TC-11 has been executed, so errors are visible on all fields.
+- **Steps:**
+  1. Enter a valid Name.
+  2. Enter a valid Email.
+  3. Select a Subject.
+  4. Enter a valid Message.
+  5. Click "Send".
+- **Expected Result:**
+  - Each field's error disappears once the field is corrected (on input/blur, or at the latest on resubmit).
+  - The submission succeeds with the success message.
+
+## D. Email Format Validation (Negative)
+
+**TC-19: Invalid email formats are rejected**
+- **Preconditions:** The Contact us page is open. All other fields are filled with valid data.
+- **Steps:** Submit the form once with each of these Email values:
+  1. `plainaddress`
+  2. `user@`
+  3. `@example.com`
+  4. `user@@example.com`
+  5. `user example@example.com` (contains a space)
+  6. `user@example` (no domain extension)
+  7. `user@.com`
+  8. `user.example.com` (no @)
+- **Expected Result:** For each value:
+  - The form is NOT sent.
+  - A clear inline "invalid email format" error appears next to Email.
+  - Other field values are retained.
+
+**TC-20: Email with leading or trailing spaces**
+- **Preconditions:** The Contact us page is open. All other fields are filled with valid data.
+- **Steps:**
+  1. Enter Email "  user@example.com  " (with spaces before and after).
+  2. Click "Send".
+- **Expected Result:** One of two consistent behaviours occurs:
+  - The value is trimmed and accepted, and the submission succeeds.
+  - An inline invalid-format error is shown and the form is not sent.
+
+  The form must not send an invalid untrimmed value. Record the observed behaviour.
+
+## E. Message Length & Character Counter
+
+**TC-21: Counter initial state**
+- **Preconditions:** The Contact us page is freshly loaded.
+- **Steps:**
+  1. Observe the character counter before typing in Message.
+- **Expected Result:** The counter shows 1000 characters remaining.
+
+**TC-22: Counter updates live while typing and deleting**
+- **Preconditions:** The Contact us page is open.
+- **Steps:**
+  1. Type "Hello" in Message.
+  2. Delete 2 characters.
+  3. Select all text in Message and delete it.
+- **Expected Result:** The counter updates in real time with each keystroke:
+  - After step 1, it shows 995.
+  - After step 2, it shows 997.
+  - After step 3, it shows 1000.
+
+**TC-23: Counter includes spaces, line breaks and special characters**
+- **Preconditions:** The Contact us page is open.
+- **Steps:**
+  1. Enter "a b" (3 characters) and note the counter.
+  2. Clear Message, then enter "a", press Enter, and enter "b".
+  3. Clear Message, then enter "!@#$%".
+- **Expected Result:**
+  - Step 1: counter shows 997.
+  - Step 2: the line break counts consistently with how the limit is enforced (expected 997).
+  - Step 3: counter shows 995.
+
+**TC-24: Counter accuracy with multi-byte characters and emoji**
+- **Preconditions:** The Contact us page is open.
+- **Steps:**
+  1. Enter "café" in Message.
+  2. Clear Message and enter "😀😀".
+- **Expected Result:**
+  - The counter decrements by the number of visible characters (996 and 998 respectively).
+  - It behaves consistently with the 1000-character limit enforcement.
+  - Record any discrepancy.
+
+**TC-25: Message of exactly 1000 characters is accepted (upper boundary)**
+- **Preconditions:** The Contact us page is open. Name, Email and Subject are filled with valid data.
+- **Steps:**
+  1. Enter exactly 1000 characters in Message.
+  2. Observe the counter.
+  3. Click "Send".
+- **Expected Result:**
+  - The counter shows 0 remaining.
+  - No length error is shown.
+  - The submission succeeds.
+
+**TC-26: Message of 999 characters (boundary − 1)**
+- **Preconditions:** The Contact us page is open. Other fields are valid.
+- **Steps:**
+  1. Enter 999 characters in Message.
+  2. Click "Send".
+- **Expected Result:**
+  - The counter shows 1 remaining.
+  - The submission succeeds.
+
+**TC-27: Typing beyond 1000 characters (boundary + 1)**
+- **Preconditions:** The Contact us page is open. Other fields are valid. Message already contains exactly 1000 characters.
+- **Steps:**
+  1. Type one additional character.
+  2. Click "Send".
+- **Expected Result:** One of two acceptable behaviours occurs:
+  - The 1001st character is prevented and the counter stays at 0.
+  - The counter indicates an overage (for example −1 or "1 over"), a clear inline length error appears, and the form is NOT sent.
+
+  An over-length message must never be sent.
+
+**TC-28: Pasting text longer than 1000 characters**
+- **Preconditions:** The Contact us page is open. Other fields are valid.
+- **Steps:**
+  1. Paste a 1500-character block of text into Message.
+  2. Observe the field and the counter.
+  3. Click "Send".
+- **Expected Result:** One of two acceptable behaviours occurs:
+  - The text is truncated to 1000 characters, the counter shows 0, and submission succeeds with only 1000 characters.
+  - An inline over-length error is shown and the form is NOT sent.
+
+  The counter value must accurately match the field content.
+
+**TC-29: Counter after deleting from an over-limit or full state**
+- **Preconditions:** Message contains 1000 characters (or more, if overage is allowed per TC-27).
+- **Steps:**
+  1. Delete 10 characters.
+- **Expected Result:**
+  - The counter updates accurately (for example, 10 remaining when starting from 1000).
+  - Any length error clears once the message is within the limit.
+
+## F. Submission In-Progress Behaviour
+
+**TC-30: Send is disabled or blocked during an in-progress submission**
+- **Preconditions:** The Contact us page is open. Network is throttled (for example "Slow 3G" in DevTools) so the submission takes several seconds.
+- **Steps:**
+  1. Fill all fields with valid data.
+  2. Click "Send".
+  3. While the request is pending, observe the button and click "Send" again several times.
+- **Expected Result:**
+  - The Send button becomes disabled (or the clicks are ignored), optionally with a loading indicator.
+  - Only one submission request is sent (verify in the DevTools Network tab).
+  - One success message appears.
+
+**TC-31: Rapid double-click on Send**
+- **Preconditions:** The Contact us page is open. All fields are valid.
+- **Steps:**
+  1. Double-click "Send" rapidly.
+- **Expected Result:**
+  - Exactly one submission request is sent.
+  - A single success message is shown.
+
+**TC-32: Pressing Enter repeatedly during submission**
+- **Preconditions:** The Contact us page is open. Network is throttled. All fields are valid.
+- **Steps:**
+  1. Focus the "Send" button.
+  2. Press Enter several times in quick succession.
+- **Expected Result:** Only one submission request is sent, and no duplicate success messages appear.
+
+## G. Input Robustness & Edge Cases
+
+**TC-33: Special characters and HTML/script in text fields**
+- **Preconditions:** The Contact us page is open.
+- **Steps:**
+  1. Enter Name `O'Brien <b>Test</b>`.
+  2. Enter Message `<script>alert('x')</script> & "quotes"`.
+  3. Fill the other fields with valid data and click "Send".
+- **Expected Result:**
+  - No script executes and no HTML is rendered on the page.
+  - The submission is handled normally: it succeeds, or validation rejects the input with a clear message.
+  - Any echoed text in the confirmation is escaped.
+
+**TC-34: Unicode and international characters in Name and Message**
+- **Preconditions:** The Contact us page is open.
+- **Steps:**
+  1. Enter Name "José Müller 李雷".
+  2. Enter Message "Привет, مرحبا, こんにちは".
+  3. Fill the other fields with valid data and click "Send".
+- **Expected Result:**
+  - The input is accepted and displayed correctly while typing.
+  - The submission succeeds.
+
+**TC-35: Very long Name value**
+- **Preconditions:** The Contact us page is open.
+- **Steps:**
+  1. Enter a 300-character Name.
+  2. Fill the other fields with valid data and click "Send".
+- **Expected Result:**
+  - The form handles the input gracefully: the layout does not break, and either submission succeeds or a clear inline error is shown.
+  - Record the behaviour, since no Name maximum is specified in the BRD.
+
+**TC-36: Field values are retained after a failed validation**
+- **Preconditions:** The Contact us page is open.
+- **Steps:**
+  1. Enter a valid Name, Subject and a 50-character Message.
+  2. Enter Email "invalid".
+  3. Click "Send".
+- **Expected Result:**
+  - The form is NOT sent.
+  - Name, Subject and Message keep their values.
+  - The counter still shows 950 remaining.
+  - Only Email shows an error.
+
+**TC-37: Inline errors are clear and associated with the correct field**
+- **Preconditions:** The Contact us page is open.
+- **Steps:**
+  1. Trigger the errors from TC-11.
+  2. Inspect each error's position and text.
+  3. Inspect each error with a screen reader or the accessibility inspector.
+- **Expected Result:**
+  - Each error appears adjacent to its field.
+  - Each error has a clear, specific message (for example "Name is required" or "Please enter a valid email address").
+  - Each error is programmatically associated with its field.
+
+**TC-38: No success message is shown on invalid submission**
+- **Preconditions:** The Contact us page is open.
+- **Steps:**
+  1. Submit with any single invalid field (for example, empty Message).
+  2. Inspect the page and the Network tab.
+- **Expected Result:**
+  - No success confirmation is displayed.
+  - No submission request is sent to the server.
+  - The form is not cleared.

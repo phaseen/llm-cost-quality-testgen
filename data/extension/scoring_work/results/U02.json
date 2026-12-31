@@ -1,0 +1,48 @@
+{
+  "blind_id": "U02",
+  "brd": "hard_checkout",
+  "truncated": false,
+  "total_cases_in_output": 69,
+  "areas": {
+    "1": {"covered": true, "evidence": "TC-001 items + subtotal $60"},
+    "2": {"covered": true, "evidence": "TC-002/003/005 qty change totals"},
+    "3": {"covered": true, "evidence": "TC-007"},
+    "4": {"covered": true, "evidence": "TC-008, TC-009"},
+    "5": {"covered": true, "evidence": "TC-011"},
+    "6": {"covered": true, "evidence": "TC-012, TC-013"},
+    "7": {"covered": true, "evidence": "TC-015"},
+    "8": {"covered": true, "evidence": "TC-021/022/023/024"},
+    "9": {"covered": true, "evidence": "TC-027, TC-028"},
+    "10": {"covered": true, "evidence": "TC-029/030/031"},
+    "11": {"covered": true, "evidence": "TC-032"},
+    "12": {"covered": true, "evidence": "TC-040/041/043/047"},
+    "13": {"covered": true, "evidence": "TC-051"},
+    "14": {"covered": true, "evidence": "TC-052"},
+    "15": {"covered": true, "evidence": "TC-059, TC-060"},
+    "16": {"covered": true, "evidence": "TC-054, TC-050, TC-064"}
+  },
+  "mapped_cases": 55,
+  "correct_cases": 55,
+  "incorrect_cases": [],
+  "unmapped_case_ids": ["TC-020", "TC-025", "TC-026", "TC-034", "TC-035", "TC-036", "TC-056", "TC-057", "TC-058", "TC-063", "TC-065", "TC-066", "TC-068", "TC-069"],
+  "edges": {
+    "TC-H3": {"found": true, "evidence": "TC-004 (0), TC-005 (11)"},
+    "TC-H5": {"found": true, "evidence": "TC-008, TC-009"},
+    "TC-H9": {"found": true, "evidence": "TC-015"},
+    "TC-H14": {"found": true, "evidence": "TC-030"},
+    "TC-H15": {"found": true, "evidence": "TC-031"},
+    "TC-H16": {"found": true, "evidence": "TC-032"},
+    "TC-H17": {"found": true, "evidence": "TC-041 Luhn, TC-040 length"},
+    "TC-H18": {"found": true, "evidence": "TC-043"},
+    "TC-H22": {"found": true, "evidence": "TC-052"},
+    "TC-H23": {"found": true, "evidence": "TC-060"},
+    "TC-H24": {"found": true, "evidence": "TC-054"},
+    "TC-H25": {"found": true, "evidence": "TC-050"},
+    "TC-H26": {"found": true, "evidence": "TC-064"}
+  },
+  "candidate_gold_additions": [
+    "Fixed discount larger than subtotal never yields a negative total (TC-036)",
+    "Refresh/Back after confirmation does not create a duplicate order (TC-057)"
+  ],
+  "notes": "Complete output covering all 16 areas and 13 edges; arithmetic checked and correct. Unmapped cases cover BRD-undefined behavior (navigation persistence, promo normalization, gateway errors, HTTPS, auth, accessibility)."
+}

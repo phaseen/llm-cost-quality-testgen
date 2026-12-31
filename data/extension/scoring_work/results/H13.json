@@ -1,0 +1,145 @@
+{
+  "blind_id": "H13",
+  "brd": "hard_checkout",
+  "truncated": true,
+  "total_cases_in_output": 69,
+  "areas": {
+    "1": {
+      "covered": true,
+      "evidence": "TC-CART-001"
+    },
+    "2": {
+      "covered": true,
+      "evidence": "TC-CART-002/005"
+    },
+    "3": {
+      "covered": true,
+      "evidence": "TC-CART-009"
+    },
+    "4": {
+      "covered": true,
+      "evidence": "TC-CART-010/011"
+    },
+    "5": {
+      "covered": true,
+      "evidence": "TC-ADDR-001"
+    },
+    "6": {
+      "covered": true,
+      "evidence": "TC-ADDR-002/003"
+    },
+    "7": {
+      "covered": true,
+      "evidence": "TC-ADDR-006/008/009"
+    },
+    "8": {
+      "covered": true,
+      "evidence": "TC-SHIP-002..005"
+    },
+    "9": {
+      "covered": true,
+      "evidence": "TC-PROMO-002/003"
+    },
+    "10": {
+      "covered": true,
+      "evidence": "TC-PROMO-004/005/006"
+    },
+    "11": {
+      "covered": true,
+      "evidence": "TC-PROMO-008"
+    },
+    "12": {
+      "covered": true,
+      "evidence": "TC-PAY-004/007/011"
+    },
+    "13": {
+      "covered": true,
+      "evidence": "TC-ORD-001"
+    },
+    "14": {
+      "covered": true,
+      "evidence": "TC-ORD-002"
+    },
+    "15": {
+      "covered": true,
+      "evidence": "TC-PROMO-002 formula; TC-TOT-001"
+    },
+    "16": {
+      "covered": true,
+      "evidence": "TC-ORD-005"
+    }
+  },
+  "mapped_cases": 60,
+  "correct_cases": 60,
+  "incorrect_cases": [],
+  "unmapped_case_ids": [
+    "TC-CART-012",
+    "TC-ADDR-010",
+    "TC-ADDR-011",
+    "TC-SHIP-007",
+    "TC-PROMO-001",
+    "TC-PROMO-012",
+    "TC-PROMO-013",
+    "TC-PAY-001",
+    "TC-ORD-010"
+  ],
+  "edges": {
+    "TC-H3": {
+      "found": true,
+      "evidence": "TC-CART-006/007"
+    },
+    "TC-H5": {
+      "found": true,
+      "evidence": "TC-CART-010/011"
+    },
+    "TC-H9": {
+      "found": true,
+      "evidence": "TC-ADDR-008 90210 for Canada"
+    },
+    "TC-H14": {
+      "found": true,
+      "evidence": "TC-PROMO-005"
+    },
+    "TC-H15": {
+      "found": true,
+      "evidence": "TC-PROMO-006"
+    },
+    "TC-H16": {
+      "found": true,
+      "evidence": "TC-PROMO-008"
+    },
+    "TC-H17": {
+      "found": true,
+      "evidence": "TC-PAY-004/005"
+    },
+    "TC-H18": {
+      "found": true,
+      "evidence": "TC-PAY-007"
+    },
+    "TC-H22": {
+      "found": true,
+      "evidence": "TC-ORD-002"
+    },
+    "TC-H23": {
+      "found": false,
+      "evidence": ""
+    },
+    "TC-H24": {
+      "found": true,
+      "evidence": "TC-ORD-005"
+    },
+    "TC-H25": {
+      "found": true,
+      "evidence": "TC-ORD-009 full card/CVV not displayed"
+    },
+    "TC-H26": {
+      "found": false,
+      "evidence": ""
+    }
+  },
+  "candidate_gold_additions": [
+    "Promo not consumed by a declined attempt (TC-ORD-004)",
+    "Refreshing confirmation page does not create a second order (TC-ORD-008)"
+  ],
+  "notes": "Output cut off at TC-TOT-002; 69 complete cases scored. No payment-step vs confirmation total comparison and no session-timeout case among complete cases."
+}

@@ -1,0 +1,303 @@
+# UI Test Cases: Contact / Feedback Form
+
+**Common preconditions (apply to all test cases unless stated otherwise):** The visitor is not logged in, uses a supported desktop browser, and has opened the "Contact us" page.
+
+---
+
+## A. Page Load & Field Presence (FR-1, NFR)
+
+**TC-01: Form loads over HTTPS without login**
+- **Preconditions:** The visitor is not logged in.
+- **Steps:**
+  1. Open the Contact us page URL using `http://`.
+  2. Check the address bar.
+- **Expected Result:** The page loads without a login prompt. It is served over HTTPS (padlock shown, URL starts with `https://`), and any HTTP request is redirected to HTTPS. There are no mixed-content warnings.
+
+**TC-02: All required fields and the Send button are displayed**
+- **Preconditions:** Common.
+- **Steps:**
+  1. Inspect the form.
+- **Expected Result:** The form shows Name (text input), Email (text input), Subject (dropdown), Message (textarea) and a "Send" button. Required fields are visibly marked.
+
+**TC-03: Subject dropdown contains exactly the specified options**
+- **Preconditions:** Common.
+- **Steps:**
+  1. Click the Subject dropdown.
+  2. Review the options.
+- **Expected Result:** The options are General, Support and Sales. No other selectable values are present, apart from an optional non-selectable placeholder such as "Select…".
+
+**TC-04: Character counter initial state**
+- **Preconditions:** The Message field is empty.
+- **Steps:**
+  1. Look at the character counter for the Message field.
+- **Expected Result:** The counter shows 1000 characters remaining.
+
+---
+
+## B. Positive Flows (FR-3, AC-1)
+
+**TC-05: Successful submission with all valid data**
+- **Preconditions:** Common.
+- **Steps:**
+  1. Enter Name "Jane Doe".
+  2. Enter Email "jane.doe@example.com".
+  3. Select Subject "General".
+  4. Enter Message "Hello, I have a question."
+  5. Click "Send".
+- **Expected Result:** The form is submitted and a success message is displayed. All fields are cleared, Subject resets to its default or placeholder, and the counter resets to 1000.
+
+**TC-06: Successful submission for each Subject value**
+- **Preconditions:** Common.
+- **Steps:**
+  1. Fill in valid Name, Email and Message.
+  2. Select "Support" and click "Send".
+  3. Repeat steps 1–2 with "Sales".
+- **Expected Result:** Each submission succeeds, shows the success message, and clears the form.
+
+**TC-07: Message at exactly 1000 characters is accepted**
+- **Preconditions:** Common.
+- **Steps:**
+  1. Fill in valid Name, Email and Subject.
+  2. Enter a 1000-character Message.
+  3. Click "Send".
+- **Expected Result:** The counter shows 0 remaining. No error is shown, and the submission succeeds with the success message.
+
+**TC-08: Message at 999 characters is accepted**
+- **Preconditions:** Common.
+- **Steps:**
+  1. Fill in valid fields with a 999-character Message.
+  2. Click "Send".
+- **Expected Result:** The counter shows 1 remaining, and the submission succeeds.
+
+**TC-09: Message of 1 character is accepted**
+- **Preconditions:** Common.
+- **Steps:**
+  1. Fill in valid fields with Message "a".
+  2. Click "Send".
+- **Expected Result:** The counter shows 999 remaining, and the submission succeeds.
+
+**TC-10: Valid email format variants are accepted**
+- **Preconditions:** Common.
+- **Steps:**
+  1. Fill in valid Name, Subject and Message.
+  2. Submit separately with each of these emails:
+     - `user+tag@example.com`
+     - `first.last@sub.example.co.uk`
+     - `user_name-1@example.io`
+     - `USER@EXAMPLE.COM`
+- **Expected Result:** No email error is shown, and each submission succeeds.
+
+**TC-11: Special characters and Unicode in Name and Message**
+- **Preconditions:** Common.
+- **Steps:**
+  1. Enter Name "José O'Brien-Łukasz".
+  2. Enter a Message containing emoji, accented letters, and the symbols `<>&"'`.
+  3. Fill in the other fields validly and click "Send".
+- **Expected Result:** The submission succeeds. The characters are not rejected, and no script executes or HTML renders on the page.
+
+---
+
+## C. Required-Field Validation (FR-2, FR-3, AC-2)
+
+**TC-12: Submit with all fields empty**
+- **Preconditions:** Common.
+- **Steps:**
+  1. Leave all fields empty.
+  2. Click "Send" (or confirm that the button is disabled).
+- **Expected Result:** The form is not sent. An inline error appears next to each of Name, Email, Subject and Message, and no success message is shown. If the button is disabled instead, it cannot be activated.
+
+**TC-13: Name empty**
+- **Preconditions:** Common.
+- **Steps:**
+  1. Fill in Email, Subject and Message validly.
+  2. Leave Name empty.
+  3. Click "Send".
+- **Expected Result:** The form is not sent. A clear inline "Name is required" style error appears next to Name only, and the entered data in the other fields is preserved.
+
+**TC-14: Email empty**
+- **Preconditions:** Common.
+- **Steps:**
+  1. Fill in Name, Subject and Message validly.
+  2. Leave Email empty.
+  3. Click "Send".
+- **Expected Result:** The form is not sent. An inline "required" error appears next to Email, and the other data is preserved.
+
+**TC-15: Subject not selected**
+- **Preconditions:** The Subject dropdown is still at its placeholder or default.
+- **Steps:**
+  1. Fill in Name, Email and Message validly.
+  2. Do not choose a Subject.
+  3. Click "Send".
+- **Expected Result:** The form is not sent, and an inline error appears next to Subject. If the dropdown preselects a value by default, record this as a requirements clarification.
+
+**TC-16: Message empty**
+- **Preconditions:** Common.
+- **Steps:**
+  1. Fill in Name, Email and Subject validly.
+  2. Leave Message empty.
+  3. Click "Send".
+- **Expected Result:** The form is not sent, and an inline error appears next to Message.
+
+**TC-17: Whitespace-only input in required text fields**
+- **Preconditions:** Common.
+- **Steps:**
+  1. Enter only spaces in Name, and fill in the other fields validly. Click "Send".
+  2. Repeat with only spaces or line breaks in Message.
+- **Expected Result:** The form is not sent, and a required-field inline error appears on the affected field. This behaviour is not explicitly specified in the BRD, so flag it for confirmation if it differs.
+
+**TC-18: Inline error clears after correcting the field**
+- **Preconditions:** The TC-13 error is displayed.
+- **Steps:**
+  1. Enter "Jane" in Name.
+  2. Move focus away from Name, or click "Send" again.
+- **Expected Result:** The Name error disappears, and the form submits successfully when all other fields are valid.
+
+---
+
+## D. Email Format Validation (FR-2, AC-2)
+
+**TC-19: Invalid email formats are rejected**
+- **Preconditions:** Common.
+- **Steps:**
+  1. Fill in valid Name, Subject and Message.
+  2. Try to submit separately with each of these emails:
+     - `plainaddress`
+     - `@example.com`
+     - `user@`
+     - `user@example`
+     - `user@@example.com`
+     - `user example@test.com`
+     - `user@.com`
+     - `user@example..com`
+- **Expected Result:** For each value, the form is not sent and a clear inline "invalid email" error appears next to Email.
+
+**TC-20: Email with leading or trailing spaces**
+- **Preconditions:** Common.
+- **Steps:**
+  1. Enter Email " jane@example.com ".
+  2. Fill in the other fields validly and click "Send".
+- **Expected Result:** The behaviour is consistent: either the spaces are trimmed and the submission succeeds, or an inline invalid-format error is shown. The form must never send with an untrimmed invalid value. Flag this case for clarification.
+
+**TC-21: Multiple errors shown simultaneously**
+- **Preconditions:** Common.
+- **Steps:**
+  1. Leave Name empty.
+  2. Enter Email "abc".
+  3. Leave Subject unselected and Message empty.
+  4. Click "Send".
+- **Expected Result:** The form is not sent. Each offending field shows its own specific inline error: Name required, Email invalid, Subject required, and Message required.
+
+---
+
+## E. Message Length & Character Counter (FR-2, AC-3)
+
+**TC-22: Counter decrements live while typing**
+- **Preconditions:** The Message field is empty.
+- **Steps:**
+  1. Type "Hello" into Message.
+- **Expected Result:** The counter updates with each keystroke without needing a submit or blur, ending at 995 remaining.
+
+**TC-23: Counter increments when deleting characters**
+- **Preconditions:** Message contains "Hello" and the counter shows 995.
+- **Steps:**
+  1. Press Backspace twice.
+  2. Select all the text and delete it.
+- **Expected Result:** The counter shows 997 after the two backspaces and 1000 after the text is cleared.
+
+**TC-24: Attempt to exceed 1000 characters by typing**
+- **Preconditions:** Message contains 1000 characters.
+- **Steps:**
+  1. Type one more character.
+  2. Click "Send" if possible.
+- **Expected Result:** One of the following happens:
+  - The extra character is prevented and the counter stays at 0.
+  - The counter shows the overage (for example, -1 or "1 over") and an inline over-length error appears.
+
+  In either case, a message longer than 1000 characters is never sent.
+
+**TC-25: Paste text longer than 1000 characters**
+- **Preconditions:** The Message field is empty.
+- **Steps:**
+  1. Paste 1200 characters into Message.
+  2. Fill in the other fields validly and click "Send".
+- **Expected Result:** Either the text is truncated to 1000 characters with the counter at 0, or an inline over-length error is shown and the form is not sent. The counter is accurate in both cases.
+
+**TC-26: Counter accuracy with line breaks and multibyte characters**
+- **Preconditions:** The Message field is empty.
+- **Steps:**
+  1. Enter "ab", press Enter, then type "cd".
+  2. Clear the field and enter 3 emoji characters.
+- **Expected Result:** The counter matches the documented counting rule. The value used by validation must equal the value the counter displays, so the counter must never show characters remaining while the form rejects the message (or the reverse). Flag the counting rule for clarification if it is undocumented.
+
+**TC-27: Counter resets after successful submit**
+- **Preconditions:** Common.
+- **Steps:**
+  1. Complete a valid submission with a 50-character message.
+- **Expected Result:** After the success message appears, the Message field is empty and the counter shows 1000.
+
+---
+
+## F. Submission In Progress / Duplicate Prevention (NFR)
+
+**TC-28: Send is disabled or blocked during submission**
+- **Preconditions:** Network throttling is enabled (for example, "Slow 3G" in DevTools).
+- **Steps:**
+  1. Fill in all fields validly.
+  2. Click "Send".
+  3. While the request is pending, click "Send" repeatedly.
+- **Expected Result:** The button becomes disabled or shows a loading state, and the extra clicks are ignored. Only one network request is sent, and one success message appears.
+
+**TC-29: Rapid double-click and Enter key**
+- **Preconditions:** Common.
+- **Steps:**
+  1. Fill in all fields validly.
+  2. Double-click "Send" quickly, or press Enter twice in the Name field.
+- **Expected Result:** Exactly one submission request is made.
+
+**TC-30: Submission failure handling (network error)**
+- **Preconditions:** The browser is set to offline mode, or the submit endpoint is blocked.
+- **Steps:**
+  1. Fill in all fields validly.
+  2. Click "Send".
+- **Expected Result:** No success message is shown, and the form data is not cleared. The Send button becomes enabled again so the visitor can retry. The BRD does not define a specific error message, so flag this for clarification.
+
+---
+
+## G. Usability & Accessibility Edge Cases
+
+**TC-31: Keyboard-only completion and submission**
+- **Preconditions:** Common.
+- **Steps:**
+  1. Use Tab to move through the fields.
+  2. Select a Subject with the arrow keys.
+  3. Press Enter or Space on "Send".
+- **Expected Result:** The tab order is logical (Name → Email → Subject → Message → Send), all controls can be operated, and the submission succeeds.
+
+**TC-32: Inline errors are associated with their fields**
+- **Preconditions:** The TC-21 errors are displayed.
+- **Steps:**
+  1. Inspect the errors with a screen reader or the accessibility tree.
+- **Expected Result:** Each error is positioned next to its field and announced or linked to it (for example, via aria-describedby). Focus moves to the first invalid field.
+
+**TC-33: Very long Name and Email values**
+- **Preconditions:** Common.
+- **Steps:**
+  1. Enter a 255-character Name and a 254-character valid email address.
+  2. Fill in the other fields validly and click "Send".
+- **Expected Result:** The layout does not break and behaviour is graceful (the submission is accepted or a clear error is shown). The BRD defines no maximum length for these fields, so flag this for clarification.
+
+**TC-34: Page refresh after successful submit**
+- **Preconditions:** TC-05 has been completed and the success message is shown.
+- **Steps:**
+  1. Refresh the page (F5).
+- **Expected Result:** The message is not resubmitted (no browser "resubmit form" prompt and no duplicate request), and an empty form is shown.
+
+---
+
+## MEASUREMENT RECORD
+Input tokens: ~750 (estimate)
+Output tokens: ~3,500 (estimate)
+Latency seconds: not available
+Cost USD: not available
+
+*Note: I can't see my own token usage, response time, or billing data, so these values are not measured. The token counts are rough estimates based on text length. Latency and cost are left unfilled rather than invented. For accurate figures, use the usage fields in your API response or logs and apply your model's current per-token pricing.*

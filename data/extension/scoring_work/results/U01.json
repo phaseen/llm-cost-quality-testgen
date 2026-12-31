@@ -1,0 +1,49 @@
+{
+  "blind_id": "U01",
+  "brd": "hard_checkout",
+  "truncated": false,
+  "total_cases_in_output": 82,
+  "areas": {
+    "1": {"covered": true, "evidence": "TC-CR-01 items + subtotal $50"},
+    "2": {"covered": true, "evidence": "TC-CR-02/03/04 qty change totals"},
+    "3": {"covered": true, "evidence": "TC-CR-08 remove -> $30"},
+    "4": {"covered": true, "evidence": "TC-CR-09/10 empty cart blocked"},
+    "5": {"covered": true, "evidence": "TC-AD-01"},
+    "6": {"covered": true, "evidence": "TC-AD-02, TC-AD-03"},
+    "7": {"covered": true, "evidence": "TC-AD-07"},
+    "8": {"covered": true, "evidence": "TC-SH-02/03/04"},
+    "9": {"covered": true, "evidence": "TC-PR-01, TC-PR-02"},
+    "10": {"covered": true, "evidence": "TC-PR-03/04/05"},
+    "11": {"covered": true, "evidence": "TC-PR-06"},
+    "12": {"covered": true, "evidence": "TC-PY-02/03/05/08"},
+    "13": {"covered": true, "evidence": "TC-PY-12, TC-PY-13"},
+    "14": {"covered": true, "evidence": "TC-PY-14"},
+    "15": {"covered": true, "evidence": "TC-TO-01, TC-TO-04"},
+    "16": {"covered": true, "evidence": "TC-NF-02, TC-NF-07, TC-NF-11"}
+  },
+  "mapped_cases": 63,
+  "correct_cases": 63,
+  "incorrect_cases": [],
+  "unmapped_case_ids": ["TC-AD-10", "TC-AD-11", "TC-SH-05", "TC-SH-06", "TC-PR-08", "TC-PR-09", "TC-PR-10", "TC-PR-11", "TC-PR-14", "TC-PY-17", "TC-NF-03", "TC-NF-04", "TC-TO-07", "TC-NF-05", "TC-NF-06", "TC-NF-13", "TC-NV-01", "TC-NV-02", "TC-NV-03"],
+  "edges": {
+    "TC-H3": {"found": true, "evidence": "TC-CR-05 (11), TC-CR-06 (0)"},
+    "TC-H5": {"found": true, "evidence": "TC-CR-10"},
+    "TC-H9": {"found": true, "evidence": "TC-AD-07"},
+    "TC-H14": {"found": true, "evidence": "TC-PR-04"},
+    "TC-H15": {"found": true, "evidence": "TC-PR-05"},
+    "TC-H16": {"found": true, "evidence": "TC-PR-06"},
+    "TC-H17": {"found": true, "evidence": "TC-PY-02 Luhn, TC-PY-03 length"},
+    "TC-H18": {"found": true, "evidence": "TC-PY-05"},
+    "TC-H22": {"found": true, "evidence": "TC-PY-14"},
+    "TC-H23": {"found": true, "evidence": "TC-TO-04"},
+    "TC-H24": {"found": true, "evidence": "TC-NF-02"},
+    "TC-H25": {"found": true, "evidence": "TC-NF-07, TC-NF-08"},
+    "TC-H26": {"found": true, "evidence": "TC-NF-11"}
+  },
+  "candidate_gold_additions": [
+    "Promo code not consumed by a declined payment; still usable on retry (TC-PY-17)",
+    "Fixed discount larger than subtotal never yields a negative total (TC-PR-11)",
+    "Refresh/Back after confirmation or second tab does not create a duplicate order (TC-NF-03, TC-NF-04)"
+  ],
+  "notes": "Complete output, all 16 areas and 13 edges with concrete data and correct arithmetic. Unmapped cases test behavior the BRD does not define (navigation persistence, promo removal/normalization, HTTPS, auth, step skipping)."
+}

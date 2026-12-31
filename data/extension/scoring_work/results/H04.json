@@ -1,0 +1,141 @@
+{
+  "blind_id": "H04",
+  "brd": "hard_checkout",
+  "truncated": false,
+  "total_cases_in_output": 12,
+  "areas": {
+    "1": {
+      "covered": true,
+      "evidence": "TC-001"
+    },
+    "2": {
+      "covered": true,
+      "evidence": "TC-001 qty change"
+    },
+    "3": {
+      "covered": true,
+      "evidence": "TC-001 remove"
+    },
+    "4": {
+      "covered": true,
+      "evidence": "TC-002"
+    },
+    "5": {
+      "covered": false,
+      "evidence": ""
+    },
+    "6": {
+      "covered": true,
+      "evidence": "TC-003"
+    },
+    "7": {
+      "covered": true,
+      "evidence": "TC-004"
+    },
+    "8": {
+      "covered": true,
+      "evidence": "TC-005"
+    },
+    "9": {
+      "covered": true,
+      "evidence": "TC-006"
+    },
+    "10": {
+      "covered": true,
+      "evidence": "TC-007"
+    },
+    "11": {
+      "covered": false,
+      "evidence": ""
+    },
+    "12": {
+      "covered": false,
+      "evidence": ""
+    },
+    "13": {
+      "covered": true,
+      "evidence": "TC-010 confirmation + itemized total"
+    },
+    "14": {
+      "covered": false,
+      "evidence": ""
+    },
+    "15": {
+      "covered": true,
+      "evidence": "TC-012"
+    },
+    "16": {
+      "covered": false,
+      "evidence": ""
+    }
+  },
+  "mapped_cases": 12,
+  "correct_cases": 10,
+  "incorrect_cases": [
+    {
+      "id": "TC-009",
+      "reason": "'Invalid card number' with no concrete value or rule (Luhn/length)"
+    },
+    {
+      "id": "TC-011",
+      "reason": "Uses invalid payment info, not a gateway decline; does not assert order not created, so does not exercise FR-5 decline"
+    }
+  ],
+  "unmapped_case_ids": [],
+  "edges": {
+    "TC-H3": {
+      "found": false,
+      "evidence": ""
+    },
+    "TC-H5": {
+      "found": true,
+      "evidence": "TC-002"
+    },
+    "TC-H9": {
+      "found": true,
+      "evidence": "TC-004"
+    },
+    "TC-H14": {
+      "found": false,
+      "evidence": ""
+    },
+    "TC-H15": {
+      "found": false,
+      "evidence": ""
+    },
+    "TC-H16": {
+      "found": false,
+      "evidence": ""
+    },
+    "TC-H17": {
+      "found": false,
+      "evidence": ""
+    },
+    "TC-H18": {
+      "found": false,
+      "evidence": ""
+    },
+    "TC-H22": {
+      "found": false,
+      "evidence": ""
+    },
+    "TC-H23": {
+      "found": true,
+      "evidence": "TC-012"
+    },
+    "TC-H24": {
+      "found": false,
+      "evidence": ""
+    },
+    "TC-H25": {
+      "found": false,
+      "evidence": ""
+    },
+    "TC-H26": {
+      "found": false,
+      "evidence": ""
+    }
+  },
+  "candidate_gold_additions": [],
+  "notes": "TC-008 (valid payment -> Place order enabled) counted as mapped/correct to area 12 but a positive-only case does not cover payment validation."
+}

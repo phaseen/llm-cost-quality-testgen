@@ -1,0 +1,68 @@
+{
+  "blind_id": "O05",
+  "brd": "easy_contact_form",
+  "truncated": false,
+  "total_cases_in_output": 15,
+  "areas": {
+    "1": {
+      "covered": true,
+      "evidence": "TC-001 success + clears"
+    },
+    "2": {
+      "covered": true,
+      "evidence": "TC-002"
+    },
+    "3": {
+      "covered": true,
+      "evidence": "TC-003"
+    },
+    "4": {
+      "covered": true,
+      "evidence": "TC-004"
+    },
+    "5": {
+      "covered": true,
+      "evidence": "TC-005"
+    },
+    "6": {
+      "covered": true,
+      "evidence": "TC-006 'david.wu@', TC-007"
+    },
+    "7": {
+      "covered": true,
+      "evidence": "TC-008 1001 blocked, TC-009 counter, TC-010"
+    },
+    "8": {
+      "covered": true,
+      "evidence": "TC-013 double click"
+    }
+  },
+  "mapped_cases": 14,
+  "correct_cases": 14,
+  "incorrect_cases": [],
+  "unmapped_case_ids": [
+    "TC-015"
+  ],
+  "edges": {
+    "TC-E6": {
+      "found": true,
+      "evidence": "TC-006 'david.wu@'"
+    },
+    "TC-E7": {
+      "found": true,
+      "evidence": "TC-008 1001 blocked; TC-011 1000 ok"
+    },
+    "TC-E8": {
+      "found": true,
+      "evidence": "TC-013"
+    },
+    "TC-E10": {
+      "found": false,
+      "evidence": ""
+    }
+  },
+  "candidate_gold_additions": [
+    "Inline errors clear after correcting input and resubmit succeeds (TC-012)"
+  ],
+  "notes": "All 8 areas covered correctly; no whitespace-only Name/Message case. TC-015 (fields empty on page load) maps to no gold area."
+}

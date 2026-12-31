@@ -1,0 +1,33 @@
+{
+ "ResponseMetadata": {
+  "RequestId": "251acbd1-7925-4a2d-b472-1ac374980044",
+  "HTTPStatusCode": 200,
+  "HTTPHeaders": {
+   "date": "Thu, 31 Dec 2026 02:56:57 GMT",
+   "content-type": "application/json",
+   "content-length": "4515",
+   "connection": "keep-alive",
+   "x-amzn-requestid": "251acbd1-7925-4a2d-b472-1ac374980044"
+  },
+  "RetryAttempts": 0
+ },
+ "output": {
+  "message": {
+   "role": "assistant",
+   "content": [
+    {
+     "text": "### UI Test Cases for Contact/Feedback Form\n\n#### Test Case 1: Valid Submission\n- **ID:** TC001\n- **Title:** Submit a valid contact form\n- **Preconditions:** The form is loaded and visible.\n- **Steps:**\n  1. Enter a valid name.\n  2. Enter a valid email address.\n  3. Select a valid subject from the dropdown.\n  4. Enter a valid message (within 1000 characters).\n  5. Click the \"Send\" button.\n- **Expected Result:** A success message is displayed, and the form is cleared.\n\n#### Test Case 2: Missing Name Field\n- **ID:** TC002\n- **Title:** Submit form without entering name\n- **Preconditions:** The form is loaded and visible.\n- **Steps:**\n  1. Enter a valid email address.\n  2. Select a valid subject from the dropdown.\n  3. Enter a valid message (within 1000 characters).\n  4. Click the \"Send\" button.\n- **Expected Result:** An inline error message appears next to the name field indicating it is required.\n\n#### Test Case 3: Missing Email Field\n- **ID:** TC003\n- **Title:** Submit form without entering email\n- **Preconditions:** The form is loaded and visible.\n- **Steps:**\n  1. Enter a valid name.\n  2. Select a valid subject from the dropdown.\n  3. Enter a valid message (within 1000 characters).\n  4. Click the \"Send\" button.\n- **Expected Result:** An inline error message appears next to the email field indicating it is required.\n\n#### Test Case 4: Invalid Email Format\n- **ID:** TC004\n- **Title:** Submit form with invalid email format\n- **Preconditions:** The form is loaded and visible.\n- **Steps:**\n  1. Enter a valid name.\n  2. Enter an invalid email address (e.g., \"invalidemail\").\n  3. Select a valid subject from the dropdown.\n  4. Enter a valid message (within 1000 characters).\n  5. Click the \"Send\" button.\n- **Expected Result:** An inline error message appears next to the email field indicating it must be a valid email format.\n\n#### Test Case 5: Missing Subject Field\n- **ID:** TC005\n- **Title:** Submit form without selecting subject\n- **Preconditions:** The form is loaded and visible.\n- **Steps:**\n  1. Enter a valid name.\n  2. Enter a valid email address.\n  3. Enter a valid message (within 1000 characters).\n  4. Click the \"Send\" button.\n- **Expected Result:** An inline error message appears next to the subject field indicating it is required.\n\n#### Test Case 6: Missing Message Field\n- **ID:** TC006\n- **Title:** Submit form without entering message\n- **Preconditions:** The form is loaded and visible.\n- **Steps:**\n  1. Enter a valid name.\n  2. Enter a valid email address.\n  3. Select a valid subject from the dropdown.\n  4. Click the \"Send\" button.\n- **Expected Result:** An inline error message appears next to the message field indicating it is required.\n\n#### Test Case 7: Message Exceeds 1000 Characters\n- **ID:** TC007\n- **Title:** Submit form with message exceeding 1000 characters\n- **Preconditions:** The form is loaded and visible.\n- **Steps:**\n  1. Enter a valid name.\n  2. Enter a valid email address.\n  3. Select a valid subject from the dropdown.\n  4. Enter a message longer than 1000 characters.\n  5. Click the \"Send\" button.\n- **Expected Result:** An inline error message appears next to the message field indicating it must not exceed 1000 characters.\n\n#### Test Case 8: Character Counter Accuracy\n- **ID:** TC008\n- **Title:** Check character counter accuracy\n- **Preconditions:** The form is loaded and visible.\n- **Steps:**\n  1. Enter a valid name.\n  2. Enter a valid email address.\n  3. Select a valid subject from the dropdown.\n  4. Enter a message of various lengths (e.g., 500, 750, 1000 characters).\n- **Expected Result:** The character counter accurately reflects the remaining characters for each length entered.\n\n#### Test Case 9: Submission in Progress Block\n- **ID:** TC009\n- **Title:** Block duplicate submissions\n- **Preconditions:** The form is loaded and visible, and a submission is already in progress.\n- **Steps:**\n  1. Submit a valid form.\n  2. Immediately try to submit another valid form.\n- **Expected Result:** The \"Send\" button is disabled, and no new submission is allowed until the first one completes.\n\n---\n\n### MEASUREMENT RECORD\nInput tokens: 150\nOutput tokens: 40\nLatency seconds: 0.05\nCost USD: 0.0001"
+    }
+   ]
+  }
+ },
+ "stopReason": "end_turn",
+ "usage": {
+  "inputTokens": 463,
+  "outputTokens": 1113,
+  "totalTokens": 1576
+ },
+ "metrics": {
+  "latencyMs": 2159
+ }
+}

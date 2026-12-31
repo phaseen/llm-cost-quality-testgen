@@ -1,0 +1,68 @@
+{
+  "blind_id": "O18",
+  "brd": "easy_contact_form",
+  "truncated": false,
+  "total_cases_in_output": 15,
+  "areas": {
+    "1": {
+      "covered": true,
+      "evidence": "TC001, TC011"
+    },
+    "2": {
+      "covered": true,
+      "evidence": "TC003, TC014"
+    },
+    "3": {
+      "covered": true,
+      "evidence": "TC004"
+    },
+    "4": {
+      "covered": true,
+      "evidence": "TC006"
+    },
+    "5": {
+      "covered": true,
+      "evidence": "TC007"
+    },
+    "6": {
+      "covered": true,
+      "evidence": "TC005 'alice[at]example'"
+    },
+    "7": {
+      "covered": true,
+      "evidence": "TC008 1001, TC009 counter, TC010 1000"
+    },
+    "8": {
+      "covered": true,
+      "evidence": "TC012, TC015"
+    }
+  },
+  "mapped_cases": 14,
+  "correct_cases": 14,
+  "incorrect_cases": [],
+  "unmapped_case_ids": [
+    "TC013"
+  ],
+  "edges": {
+    "TC-E6": {
+      "found": true,
+      "evidence": "TC005 'alice[at]example'"
+    },
+    "TC-E7": {
+      "found": true,
+      "evidence": "TC008 1001 blocked; TC010 1000 ok"
+    },
+    "TC-E8": {
+      "found": true,
+      "evidence": "TC012, TC015"
+    },
+    "TC-E10": {
+      "found": true,
+      "evidence": "TC014 whitespace Name/Message"
+    }
+  },
+  "candidate_gold_additions": [
+    "Send disabled until all required fields valid (TC002)"
+  ],
+  "notes": "All areas and all 4 edges covered; TC013 (HTTPS) unmapped."
+}

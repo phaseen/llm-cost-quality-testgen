@@ -1,0 +1,244 @@
+**Contact / Feedback Form: UI Test Cases**
+
+**TC-01: Successful submission with all valid fields**
+- **Preconditions:** Contact page is open over HTTPS. User is not logged in.
+- **Steps:**
+  1. Enter "Jane Doe" in Name.
+  2. Enter "jane@example.com" in Email.
+  3. Select "Support" in Subject.
+  4. Enter "Hello, I need help with my order." in Message.
+  5. Click "Send."
+- **Expected:** Form is sent. A success message is displayed. All fields are cleared.
+
+**TC-02: Subject dropdown offers exactly General, Support, and Sales**
+- **Preconditions:** Contact page is open.
+- **Steps:**
+  1. Open the Subject dropdown.
+  2. Review the listed options.
+  3. Select each option in turn.
+- **Expected:** Only "General," "Support," and "Sales" are listed. Each can be selected and displays correctly.
+
+**TC-03: Message of exactly 1000 characters is accepted**
+- **Preconditions:** Contact page is open. Name, Email, and Subject are valid.
+- **Steps:**
+  1. Enter a valid Name, Email, and Subject.
+  2. Enter exactly 1000 characters in Message.
+  3. Check the character counter.
+  4. Click "Send."
+- **Expected:** Counter shows 0 remaining. No error is shown. Form submits and success message appears.
+
+**TC-04: Live character counter starts at 1000 and decrements as the user types**
+- **Preconditions:** Contact page is open.
+- **Steps:**
+  1. Observe the counter with an empty Message field.
+  2. Type "abc" in Message.
+  3. Observe the counter.
+  4. Delete one character and observe the counter again.
+- **Expected:** Initial counter shows 1000 remaining. After "abc," it shows 997. After deleting one character, it shows 998. Updates occur live without page reload.
+
+**TC-05: Valid email formats with special characters are accepted**
+- **Preconditions:** Contact page is open. Other fields are valid.
+- **Steps:**
+  1. Enter "first.last+tag@sub.example.co.uk" in Email.
+  2. Click "Send."
+- **Expected:** No email format error is shown. Form submits successfully.
+
+**TC-06: Contact form is served over HTTPS**
+- **Preconditions:** None.
+- **Steps:**
+  1. Navigate to the Contact page URL using https://.
+  2. Inspect the browser address bar and security indicator.
+- **Expected:** Page loads over HTTPS with a valid certificate. No mixed-content warnings appear.
+
+**TC-07: Send button is disabled while a submission is in progress**
+- **Preconditions:** All fields are valid. Network is throttled to slow (e.g., 3G preset in dev tools).
+- **Steps:**
+  1. Fill all fields with valid data.
+  2. Click "Send."
+  3. While the request is pending, observe the Send button.
+  4. Attempt to click Send again.
+- **Expected:** Send button is disabled or visibly blocked during the request. No second submission is sent.
+
+**TC-08: Form clears after successful submission**
+- **Preconditions:** All fields are valid.
+- **Steps:**
+  1. Submit the form successfully (per TC-01).
+  2. Observe all field values after the success message appears.
+- **Expected:** Name, Email, Subject, and Message are reset to their initial empty/default state. Character counter resets to 1000.
+
+**TC-09: Submitting with all fields empty shows inline errors for all required fields**
+- **Preconditions:** Contact page is open with no fields filled.
+- **Steps:**
+  1. Click "Send" without entering any data.
+- **Expected:** Submission is blocked. Inline errors appear next to Name, Email, Subject, and Message. No request is sent. Errors are clear and specific.
+
+**TC-10: Empty Name blocks submission**
+- **Preconditions:** Email, Subject, and Message are valid. Name is empty.
+- **Steps:**
+  1. Leave Name blank.
+  2. Click "Send."
+- **Expected:** Inline error appears next to Name. Form is not sent. Other valid fields retain their values.
+
+**TC-11: Empty Email blocks submission**
+- **Preconditions:** Name, Subject, and Message are valid. Email is empty.
+- **Steps:**
+  1. Leave Email blank.
+  2. Click "Send."
+- **Expected:** Inline error appears next to Email. Form is not sent.
+
+**TC-12: No Subject selected blocks submission**
+- **Preconditions:** Name, Email, and Message are valid. Subject has no selection.
+- **Steps:**
+  1. Leave Subject unselected.
+  2. Click "Send."
+- **Expected:** Inline error appears next to Subject. Form is not sent.
+
+**TC-13: Empty Message blocks submission**
+- **Preconditions:** Name, Email, and Subject are valid. Message is empty.
+- **Steps:**
+  1. Leave Message blank.
+  2. Click "Send."
+- **Expected:** Inline error appears next to Message. Form is not sent.
+
+**TC-14: Whitespace-only Name is treated as empty**
+- **Preconditions:** Email, Subject, and Message are valid.
+- **Steps:**
+  1. Enter five spaces in Name.
+  2. Click "Send."
+- **Expected:** Inline error appears next to Name. Form is not sent.
+
+**TC-15: Whitespace-only Message is treated as empty**
+- **Preconditions:** Name, Email, and Subject are valid.
+- **Steps:**
+  1. Enter only spaces and line breaks in Message.
+  2. Click "Send."
+- **Expected:** Inline error appears next to Message. Form is not sent.
+
+**TC-16: Invalid email formats are rejected (data-driven)**
+- **Preconditions:** Name, Subject, and Message are valid.
+- **Steps:**
+  1. Enter each of the following in Email, one at a time, and click "Send" after each:
+     - `plainaddress`
+     - `missing-at.example.com`
+     - `user@`
+     - `user@domain`
+     - `user@@example.com`
+     - `user name@example.com`
+     - `user@exa mple.com`
+- **Expected:** Each value is blocked with an inline email error. Form is not sent for any value.
+
+**TC-17: Message of 1001 characters is blocked**
+- **Preconditions:** Name, Email, and Subject are valid.
+- **Steps:**
+  1. Enter 1001 characters in Message.
+  2. Observe the character counter.
+  3. Click "Send."
+- **Expected:** Counter indicates over-limit (e.g., "-1" or "1 over limit," per design). Inline error appears next to Message. Form is not sent.
+
+**TC-18: Pasting text that exceeds 1000 characters is limited or blocked**
+- **Preconditions:** Name, Email, and Subject are valid. Message contains 990 characters.
+- **Steps:**
+  1. Copy 50 characters of text.
+  2. Paste into Message.
+  3. Observe the field and counter.
+  4. Click "Send."
+- **Expected:** Either the input is truncated at 1000 characters, or the overflow is accepted and an inline error blocks submission. Counter remains accurate. Behavior is consistent with TC-17.
+
+**TC-19: Invalid submission does not send any request to the server**
+- **Preconditions:** Browser dev tools Network tab is open. Email is invalid (e.g., "user@").
+- **Steps:**
+  1. Fill all other fields validly.
+  2. Click "Send."
+  3. Check the Network tab.
+- **Expected:** No form POST request is made. Inline error is displayed.
+
+**TC-20: Multiple invalid fields show multiple inline errors at once**
+- **Preconditions:** Contact page is open.
+- **Steps:**
+  1. Enter "user@" in Email.
+  2. Leave Name empty.
+  3. Enter 1001 characters in Message.
+  4. Leave Subject unselected.
+  5. Click "Send."
+- **Expected:** Inline errors appear for all four fields simultaneously. Form is not sent.
+
+**TC-21: Inline error clears once the field is corrected**
+- **Preconditions:** A blocked submission has displayed an error on Email.
+- **Steps:**
+  1. Correct the Email to "user@example.com."
+  2. Observe the Email error.
+  3. Click "Send" with other fields valid.
+- **Expected:** Email error disappears once the value is valid. Form submits successfully.
+
+**TC-22: Name accepts Unicode and special characters**
+- **Preconditions:** Email, Subject, and Message are valid.
+- **Steps:**
+  1. Enter "Zoë O'Brien-Návarro" in Name.
+  2. Click "Send."
+- **Expected:** No validation error. Form submits successfully. Name is stored/displayed without corruption.
+
+**TC-23: Leading and trailing spaces in Email are handled consistently**
+- **Preconditions:** Name, Subject, and Message are valid.
+- **Steps:**
+  1. Enter " jane@example.com " (with leading and trailing spaces) in Email.
+  2. Click "Send."
+- **Expected:** Either spaces are trimmed and submission succeeds, or an inline error is shown. Behavior is consistent and does not produce a malformed submission.
+
+**TC-24: Rapid double-click on Send sends only one submission**
+- **Preconditions:** All fields are valid.
+- **Steps:**
+  1. Double-click "Send" quickly.
+  2. Check the Network tab for form submissions.
+- **Expected:** Only one submission request is sent. Only one success message appears.
+
+**TC-25: Enter key in a text field submits the form through the same validation**
+- **Preconditions:** Name is valid. Email is empty.
+- **Steps:**
+  1. Focus the Name field and press Enter.
+  2. Observe the result.
+  3. Fill in valid data and press Enter in the Email field.
+- **Expected:** With Email empty, submission is blocked with an inline error. With valid data, submission succeeds. Validation matches clicking "Send."
+
+**TC-26: Keyboard-only user can complete and submit the form**
+- **Preconditions:** Contact page is open.
+- **Steps:**
+  1. Use Tab to move through Name, Email, Subject, Message, and Send.
+  2. Use arrow keys to select a Subject.
+  3. Enter valid data and activate Send with Enter or Space.
+- **Expected:** Focus order is logical. All controls are reachable and operable by keyboard. Form submits successfully.
+
+**TC-27: Refreshing or navigating back after success does not resubmit**
+- **Preconditions:** Form has been submitted successfully (TC-01).
+- **Steps:**
+  1. Refresh the page.
+  2. Use the browser Back button, then Forward.
+- **Expected:** No automatic resubmission occurs. Form is in its empty or initial state, or the browser prompts appropriately. No duplicate message is sent.
+
+**TC-28: Contact form is accessible without logging in**
+- **Preconditions:** User is logged out and has no session cookies.
+- **Steps:**
+  1. Navigate directly to the Contact page URL.
+  2. Complete and submit the form.
+- **Expected:** Page loads without a login prompt or redirect. Form submits successfully.
+
+**TC-29: HTTP request is redirected to HTTPS**
+- **Preconditions:** None.
+- **Steps:**
+  1. Navigate to the Contact page using http://.
+- **Expected:** Browser is redirected to the https:// version. Form is not served over plain HTTP.
+
+**TC-30: Message counter counts characters consistently with the validation limit**
+- **Preconditions:** Contact page is open.
+- **Steps:**
+  1. Enter 500 emoji characters (e.g., "😀") in Message.
+  2. Observe the counter.
+  3. Enter 501 more characters of plain text and observe the counter and submission.
+- **Expected:** Counter and validation use the same counting method. If emoji count as one character each, the counter reads 499 remaining at 501 total characters and submission is blocked at 1001. Any discrepancy between counter and enforced limit is flagged as a defect.
+
+---
+
+**MEASUREMENT RECORD**
+Input tokens: ~1,150 (estimate)
+Output tokens: ~3,900 (estimate)
+Latency seconds: ~25 (estimate)
+Cost USD: ~0.05 (estimate)

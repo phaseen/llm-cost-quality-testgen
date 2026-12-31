@@ -1,0 +1,476 @@
+# UI Test Cases: Shopping-Cart Checkout with Payment
+
+**Assumptions:** Express and Overnight fees, tax rules, and promo codes are configuration values. Test data below uses placeholders such as `VALID10` (valid), `BADCODE` (invalid), `EXPIRED20` (expired), `USED5` (already used) and `FIXED10` (fixed amount). The mocked gateway can be set to approve or decline. Card 4111 1111 1111 1111 passes Luhn; 4111 1111 1111 1112 fails Luhn.
+
+---
+
+## A. Cart Review (FR-1)
+
+**TC-CART-001: Cart review displays item details and subtotal**
+- Preconditions: Signed-in customer with 3 items of differing price/quantity in the cart.
+- Steps:
+  1. Click "Checkout".
+  2. Observe the cart-review step.
+- Expected: Checkout opens on the cart-review step. Each item shows name, unit price and quantity. The subtotal equals the sum of (unit price × quantity).
+
+**TC-CART-002: Increase item quantity updates totals**
+- Preconditions: Cart has 1 item (qty 1, price $20.00) on cart-review step.
+- Steps:
+  1. Change quantity to 3.
+- Expected: The quantity shows 3. The line total and subtotal update to $60.00 without error.
+
+**TC-CART-003: Decrease item quantity updates totals**
+- Preconditions: Item with qty 5 in the cart.
+- Steps:
+  1. Change quantity to 2.
+- Expected: The subtotal is recalculated for qty 2.
+
+**TC-CART-004: Minimum quantity boundary (1)**
+- Preconditions: Item with qty 2.
+- Steps:
+  1. Set quantity to 1.
+- Expected: The quantity is accepted and the totals are correct.
+
+**TC-CART-005: Maximum quantity boundary (10)**
+- Preconditions: Item with qty 1.
+- Steps:
+  1. Set quantity to 10.
+- Expected: The quantity is accepted and the totals are correct.
+
+**TC-CART-006: Quantity below minimum (0) rejected**
+- Preconditions: Item with qty 1.
+- Steps:
+  1. Enter 0 in the quantity field (or click the decrement control at qty 1).
+- Expected: 0 is not accepted. The quantity reverts to 1 or a validation message is shown, and the subtotal is unchanged. (If the product treats 0 as removal, it must prompt for explicit removal.)
+
+**TC-CART-007: Quantity above maximum (11) rejected**
+- Preconditions: Item with qty 10.
+- Steps:
+  1. Enter 11 (or click the increment control).
+- Expected: 11 is not accepted. A message states the 1–10 limit, and the quantity and subtotal are unchanged.
+
+**TC-CART-008: Invalid quantity input (negative, decimal, non-numeric, blank)**
+- Preconditions: Item in the cart.
+- Steps:
+  1. Enter -3, then 2.5, then "abc", then clear the field and blur it.
+- Expected: Each input is rejected or corrected with a validation message. The subtotal never shows NaN or a negative value, and the user cannot proceed with an invalid quantity.
+
+**TC-CART-009: Remove one item among several**
+- Preconditions: Cart has 3 items.
+- Steps:
+  1. Click "Remove" on the second item.
+- Expected: The item disappears, 2 items remain, and the subtotal is recalculated.
+
+**TC-CART-010: Remove last item leaves an empty cart and blocks proceeding**
+- Preconditions: Cart has 1 item.
+- Steps:
+  1. Click "Remove" on the item.
+  2. Attempt to click "Continue".
+- Expected: An empty-cart message is shown. The subtotal is $0.00 and "Continue" is disabled or blocked with a message. The customer cannot reach the address step.
+
+**TC-CART-011: Direct access to checkout with an empty cart**
+- Preconditions: Signed in, cart empty.
+- Steps:
+  1. Navigate to the checkout URL directly.
+- Expected: The customer sees an empty-cart state or is redirected to the cart. Checkout steps are not accessible.
+
+**TC-CART-012: Proceed from cart review with valid cart**
+- Preconditions: Cart has items.
+- Steps:
+  1. Click "Continue".
+- Expected: The address step is displayed and the cart summary is retained.
+
+---
+
+## B. Shipping Address (FR-2)
+
+**TC-ADDR-001: Select a saved address**
+- Preconditions: Customer has ≥2 saved addresses; on address step.
+- Steps:
+  1. Select the second saved address.
+  2. Click "Continue".
+- Expected: The address is highlighted as selected and the flow proceeds to the shipping-method step.
+
+**TC-ADDR-002: Enter a new valid US address**
+- Preconditions: On address step.
+- Steps:
+  1. Choose "Add new address".
+  2. Enter name, line 1, city, state, postal code 90210, country US.
+  3. Click "Continue".
+- Expected: There are no validation errors and the flow proceeds to shipping.
+
+**TC-ADDR-003: Each required field blank shows an error (one at a time)**
+- Preconditions: New-address form open.
+- Steps:
+  1. Fill all fields validly except one.
+  2. Click "Continue".
+  3. Repeat for name, line 1, city, state/region, postal code and country.
+- Expected: For each, the flow is blocked and a clear message appears next to the empty field. The other fields keep their values.
+
+**TC-ADDR-004: All fields blank**
+- Preconditions: New-address form open.
+- Steps:
+  1. Click "Continue" without entering data.
+- Expected: Errors appear for all six required fields and the flow is blocked.
+
+**TC-ADDR-005: Whitespace-only values rejected**
+- Preconditions: New-address form open.
+- Steps:
+  1. Enter spaces in name, line 1 and city. Fill the rest validly.
+  2. Click "Continue".
+- Expected: The whitespace-only fields are treated as empty and show required-field errors.
+
+**TC-ADDR-006: Invalid US postal code format**
+- Preconditions: Country = US.
+- Steps:
+  1. Enter postal code "ABCDE", then "1234", then "123456".
+  2. Click "Continue" each time.
+- Expected: Each is rejected with a postal-code format error, and the flow is blocked.
+
+**TC-ADDR-007: Valid US ZIP+4 (if supported)**
+- Preconditions: Country = US.
+- Steps:
+  1. Enter "90210-1234".
+- Expected: It is accepted if ZIP+4 is supported. Otherwise a clear format message is shown consistent with the spec.
+
+**TC-ADDR-008: Postal code format changes with country**
+- Preconditions: New-address form open.
+- Steps:
+  1. Select Canada and enter "K1A 0B1" (valid).
+  2. Change to "90210".
+  3. Select United Kingdom and enter "SW1A 1AA".
+- Expected: The Canadian format is accepted and the US-style ZIP is rejected for Canada. The UK format is accepted for the UK.
+
+**TC-ADDR-009: Changing country after entering postal code revalidates**
+- Preconditions: Country US, postal code 90210 entered.
+- Steps:
+  1. Change the country to Canada.
+  2. Click "Continue".
+- Expected: The postal code is revalidated against the Canadian format and an error is shown. The flow is blocked until corrected.
+
+**TC-ADDR-010: Special characters and long input**
+- Preconditions: New-address form open.
+- Steps:
+  1. Enter a name with an apostrophe and accent (e.g., "Zoë O'Brien").
+  2. Enter very long text (e.g., 300 chars) in line 1.
+  3. Enter `<script>alert(1)</script>` in the city.
+- Expected: Valid special characters are accepted. Overlong input is limited or shows a message. The script is not executed and is escaped when displayed later.
+
+**TC-ADDR-011: Previously entered address persists on back navigation**
+- Preconditions: Completed the address step and reached shipping.
+- Steps:
+  1. Click "Back".
+- Expected: The address step shows the previously chosen or entered address and no data is lost.
+
+---
+
+## C. Shipping Method (FR-3)
+
+**TC-SHIP-001: All three options displayed with costs**
+- Preconditions: On shipping step.
+- Steps:
+  1. Observe the options.
+- Expected: Standard (Free / $0.00), Express (flat fee) and Overnight (flat fee) are listed with their prices.
+
+**TC-SHIP-002: Select Standard — no shipping cost**
+- Preconditions: On shipping step; subtotal known.
+- Steps:
+  1. Select Standard.
+- Expected: Shipping shows $0.00 and the order total equals subtotal − discount (+ tax).
+
+**TC-SHIP-003: Select Express updates cost and total**
+- Preconditions: On shipping step.
+- Steps:
+  1. Select Express.
+- Expected: Shipping shows the Express fee and the total increases accordingly.
+
+**TC-SHIP-004: Select Overnight updates cost and total**
+- Preconditions: On shipping step.
+- Steps:
+  1. Select Overnight.
+- Expected: Shipping shows the Overnight fee and the total is updated.
+
+**TC-SHIP-005: Switching between methods recalculates correctly (no accumulation)**
+- Preconditions: On shipping step.
+- Steps:
+  1. Select Express, then Overnight, then Standard, then Express.
+- Expected: After each change only the currently selected method's fee is included. Fees never accumulate and only one option is selected at a time.
+
+**TC-SHIP-006: Proceed without choosing a method (if no default)**
+- Preconditions: Shipping step with no preselected method.
+- Steps:
+  1. Click "Continue".
+- Expected: The flow is blocked with a "select a shipping method" message. If a default is preselected, that default is clearly shown and included in the total.
+
+**TC-SHIP-007: Shipping method persists on back/forward**
+- Preconditions: Express selected, moved to payment.
+- Steps:
+  1. Click "Back" to shipping, then "Continue".
+- Expected: Express is still selected and the totals are unchanged.
+
+---
+
+## D. Promo Code (FR-4)
+
+**TC-PROMO-001: Checkout without a promo code**
+- Preconditions: Any step where the promo field is shown.
+- Steps:
+  1. Leave the promo field empty and continue to payment.
+- Expected: The flow proceeds with no error, the discount is $0.00, and the total is unchanged.
+
+**TC-PROMO-002: Apply valid percentage code**
+- Preconditions: Subtotal $100; code VALID10 = 10%.
+- Steps:
+  1. Enter VALID10.
+  2. Click "Apply".
+- Expected: A success message is shown, the discount is $10.00, and the total updates to subtotal − discount + shipping (+ tax).
+
+**TC-PROMO-003: Apply valid fixed-amount code**
+- Preconditions: Subtotal $100; FIXED10 = $10 off.
+- Steps:
+  1. Apply FIXED10.
+- Expected: The discount is $10.00 and the total is updated.
+
+**TC-PROMO-004: Invalid code**
+- Preconditions: Subtotal known.
+- Steps:
+  1. Enter BADCODE.
+  2. Click "Apply".
+- Expected: An invalid-code error message is shown, no discount is applied, and the total is unchanged.
+
+**TC-PROMO-005: Expired code**
+- Preconditions: EXPIRED20 is past its expiry date.
+- Steps:
+  1. Apply EXPIRED20.
+- Expected: An expired-code error is shown and the total is unchanged.
+
+**TC-PROMO-006: Already-used code**
+- Preconditions: USED5 was already redeemed by this customer.
+- Steps:
+  1. Apply USED5.
+- Expected: An already-used error is shown and the total is unchanged.
+
+**TC-PROMO-007: Blank or whitespace promo code on Apply**
+- Preconditions: Promo field visible.
+- Steps:
+  1. Click "Apply" with an empty field, then with spaces only.
+- Expected: Either a "enter a code" message is shown or nothing is applied. No discount is applied and there is no crash.
+
+**TC-PROMO-008: Only one promo code active — second valid code**
+- Preconditions: VALID10 applied; another valid code FIXED10 available.
+- Steps:
+  1. Enter FIXED10 and click "Apply".
+- Expected: The codes are not stacked. Either FIXED10 replaces VALID10 (with a clear indication) or the second is rejected with a message. Exactly one discount is reflected in the total, consistent with the single-code rule.
+
+**TC-PROMO-009: Invalid code after valid code keeps existing discount**
+- Preconditions: VALID10 applied.
+- Steps:
+  1. Apply BADCODE.
+- Expected: An error is shown, and the total and the existing VALID10 discount remain unchanged.
+
+**TC-PROMO-010: Case and whitespace handling**
+- Preconditions: VALID10 valid.
+- Steps:
+  1. Enter " valid10 " and apply.
+- Expected: Behavior is consistent with the spec (accepted if codes are case-insensitive and trimmed, otherwise rejected with an error). Never a partial or incorrect discount.
+
+**TC-PROMO-011: Discount recalculates when cart or shipping changes**
+- Preconditions: VALID10 (10%) applied.
+- Steps:
+  1. Change a quantity or remove an item.
+  2. Change the shipping method.
+- Expected: The discount and total are recalculated correctly, and the order total never goes below $0.
+
+**TC-PROMO-012: Fixed discount larger than subtotal**
+- Preconditions: Subtotal $5; a fixed $10 code exists.
+- Steps:
+  1. Apply the code.
+- Expected: The total is not negative (the discount is capped or the code is rejected per business rule), and the display is correct.
+
+**TC-PROMO-013: Remove applied promo code (if supported)**
+- Preconditions: VALID10 applied.
+- Steps:
+  1. Click "Remove" next to the code.
+- Expected: The discount is removed and the total returns to its pre-discount value.
+
+---
+
+## E. Payment Validation (FR-5 client-side)
+
+**TC-PAY-001: Payment form fields displayed**
+- Preconditions: On payment step.
+- Steps:
+  1. Observe the form.
+- Expected: Card number, expiry (MM/YY), CVV and cardholder name fields are shown, along with the order total and "Place order".
+
+**TC-PAY-002: All fields blank**
+- Preconditions: On payment step.
+- Steps:
+  1. Click "Place order".
+- Expected: Required-field errors appear for all four fields, no gateway call is made, and no order is created.
+
+**TC-PAY-003: Each required field blank individually**
+- Preconditions: On payment step.
+- Steps:
+  1. Fill three fields validly and leave one blank.
+  2. Click "Place order".
+  3. Repeat for each field.
+- Expected: A clear message appears on the blank field and the order is not submitted.
+
+**TC-PAY-004: Card number fails Luhn**
+- Preconditions: On payment step.
+- Steps:
+  1. Enter 4111 1111 1111 1112 with otherwise valid data.
+  2. Click "Place order".
+- Expected: An invalid-card-number error is shown and the order is not submitted.
+
+**TC-PAY-005: Card number too short / too long**
+- Preconditions: On payment step.
+- Steps:
+  1. Enter 411111 (short).
+  2. Enter 41111111111111111111 (20 digits).
+- Expected: Each is rejected with a length/format error, or extra digits are prevented from being entered.
+
+**TC-PAY-006: Non-numeric characters in card number**
+- Preconditions: On payment step.
+- Steps:
+  1. Type "abcd efgh ijkl mnop" and "4111-1111-1111-1111!".
+- Expected: Letters are blocked or flagged. Valid separators (spaces/dashes) are handled per spec, and symbols are not accepted.
+
+**TC-PAY-007: Expired card (past month)**
+- Preconditions: Current date known (e.g., 06/2025).
+- Steps:
+  1. Enter an expiry of the previous month (05/25).
+  2. Click "Place order".
+- Expected: An "card expired" error is shown and the order is not submitted.
+
+**TC-PAY-008: Expiry equal to current month is accepted**
+- Preconditions: Current month/year known.
+- Steps:
+  1. Enter the current MM/YY with otherwise valid data.
+- Expected: It is accepted (not "in the past"). Validation passes.
+
+**TC-PAY-009: Future expiry accepted**
+- Preconditions: On payment step.
+- Steps:
+  1. Enter an expiry 3 years in the future.
+- Expected: No expiry error is shown.
+
+**TC-PAY-010: Invalid expiry formats**
+- Preconditions: On payment step.
+- Steps:
+  1. Enter 13/30, 00/30, 1/30, 12/2030, "ab/cd" and 12-30.
+- Expected: Each invalid month or format is rejected with an "MM/YY" format message.
+
+**TC-PAY-011: CVV length validation**
+- Preconditions: On payment step.
+- Steps:
+  1. Enter CVV "12", then "123", then "1234", then "12345".
+- Expected: 2 digits is rejected, 3 and 4 digits are accepted, and 5 digits is rejected or blocked at entry.
+
+**TC-PAY-012: CVV non-numeric**
+- Preconditions: On payment step.
+- Steps:
+  1. Enter "abc" and "12a".
+- Expected: Non-digits are blocked or flagged with an error.
+
+**TC-PAY-013: Cardholder name blank/whitespace and special characters**
+- Preconditions: On payment step.
+- Steps:
+  1. Enter spaces only in cardholder name.
+  2. Enter "Zoë O'Brien-Smith".
+- Expected: The whitespace-only name is rejected as required. The valid name with apostrophe, hyphen and accent is accepted.
+
+**TC-PAY-014: Multiple errors shown simultaneously**
+- Preconditions: On payment step.
+- Steps:
+  1. Enter an invalid card, past expiry, 2-digit CVV and a blank name.
+  2. Click "Place order".
+- Expected: All errors are displayed with clear messages and focus moves to the first invalid field.
+
+**TC-PAY-015: Errors clear once corrected**
+- Preconditions: Errors shown from TC-PAY-014.
+- Steps:
+  1. Correct each field.
+- Expected: Each error disappears when its field becomes valid, and the order can then be placed.
+
+---
+
+## F. Place Order / Gateway (FR-5)
+
+**TC-ORD-001: Successful order (gateway approve)**
+- Preconditions: Gateway set to approve; valid cart, address, shipping and payment data.
+- Steps:
+  1. Click "Place order".
+- Expected: The confirmation page is shown with a unique order number and the final itemized total (items, discount, shipping, tax if any, total). The order exists in order history and the cart is empty.
+
+**TC-ORD-002: Declined payment**
+- Preconditions: Gateway set to decline; valid form data.
+- Steps:
+  1. Click "Place order".
+- Expected: A clear decline error is displayed on the payment step. No order number is generated, no order appears in order history, and the cart is preserved with all items and quantities.
+
+**TC-ORD-003: Retry after decline with approving gateway**
+- Preconditions: TC-ORD-002 completed; gateway switched to approve.
+- Steps:
+  1. Correct or re-enter the payment details if needed.
+  2. Click "Place order".
+- Expected: The order is created once, the confirmation is shown, and the cart is cleared. Address, shipping method and promo selections were retained across the retry (or clearly re-requested).
+
+**TC-ORD-004: Retry after decline keeps totals unchanged**
+- Preconditions: Declined once with a promo code applied.
+- Steps:
+  1. Compare the total before and after the decline.
+- Expected: The total, promo discount and shipping are unchanged. The promo code is not consumed by the declined attempt.
+
+**TC-ORD-005: Double-click on Place order prevents double charge**
+- Preconditions: Gateway approve (with a delay); valid data.
+- Steps:
+  1. Double-click (or rapidly click multiple times) "Place order".
+- Expected: "Place order" is disabled immediately after the first click, with a visible processing indicator. Only one gateway request is sent and exactly one order is created.
+
+**TC-ORD-006: Place order disabled during payment in progress**
+- Preconditions: Gateway delay configured (e.g., 5 s).
+- Steps:
+  1. Click "Place order".
+  2. Observe the button and try pressing Enter in a form field.
+- Expected: The button is disabled and cannot be activated by mouse or keyboard until the response arrives.
+
+**TC-ORD-007: Place order re-enabled after decline**
+- Preconditions: Gateway decline.
+- Steps:
+  1. Click "Place order" and wait for the decline.
+- Expected: The button becomes enabled again so the customer can retry.
+
+**TC-ORD-008: Browser refresh/back on confirmation page**
+- Preconditions: Order successfully placed.
+- Steps:
+  1. Refresh the confirmation page.
+  2. Click the browser Back button.
+- Expected: The refresh does not create a second order. Back does not allow resubmitting the payment, and the cart remains empty.
+
+**TC-ORD-009: Confirmation page content**
+- Preconditions: Successful order with promo and Express shipping.
+- Steps:
+  1. Review the confirmation page.
+- Expected: It shows the order number, itemized lines, subtotal, discount, shipping, tax (if applicable) and total. Full card number and CVV are not displayed (at most the last 4 digits).
+
+**TC-ORD-010: Network failure/timeout during payment**
+- Preconditions: Simulate a network drop or gateway timeout.
+- Steps:
+  1. Click "Place order".
+- Expected: A clear error is shown, the customer is not told the order succeeded, no duplicate order is created, the button is re-enabled, and the cart is preserved.
+
+---
+
+## G. Totals (FR-6)
+
+**TC-TOT-001: Total formula without promo**
+- Preconditions: Subtotal $100; Express fee known; tax per configuration.
+- Steps:
+  1. Select Express and review the total.
+- Expected: Total = subtotal + shipping (+ tax).
+
+**TC-TOT-002: Total formula with promo**
+- Preconditions: Subtotal $100; VALID10 applied; Overnight selected.
+-

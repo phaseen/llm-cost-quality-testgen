@@ -1,0 +1,176 @@
+1.  
+- **ID:** TC-001  
+- **Title:** Submit valid contact form with all required fields  
+- **Preconditions:** User is on the Contact Us page; form is empty and visible  
+- **Steps:**  
+  1. Enter "John Doe" in the Name field  
+  2. Enter "john.doe@example.com" in the Email field  
+  3. Select "Support" from the Subject dropdown  
+  4. Enter "I need help with my account." in the Message field  
+  5. Click the "Send" button  
+- **Expected Result:** Form is submitted; success confirmation message is displayed; all form fields are cleared  
+
+2.  
+- **ID:** TC-002  
+- **Title:** Submit form with empty Name field  
+- **Preconditions:** User is on the Contact Us page; form is empty and visible  
+- **Steps:**  
+  1. Leave Name field empty  
+  2. Enter "jane.smith@example.com" in the Email field  
+  3. Select "General" from the Subject dropdown  
+  4. Enter "Question about website." in the Message field  
+  5. Click the "Send" button  
+- **Expected Result:** Form is not submitted; inline error appears next to Name field (e.g., "Name is required")  
+
+3.  
+- **ID:** TC-003  
+- **Title:** Submit form with empty Email field  
+- **Preconditions:** User is on the Contact Us page; form is empty and visible  
+- **Steps:**  
+  1. Enter "Alice Brown" in the Name field  
+  2. Leave Email field empty  
+  3. Select "Sales" from the Subject dropdown  
+  4. Enter "Interested in your services." in the Message field  
+  5. Click the "Send" button  
+- **Expected Result:** Form is not submitted; inline error appears next to Email field (e.g., "Email is required")  
+
+4.  
+- **ID:** TC-004  
+- **Title:** Submit form with empty Subject field  
+- **Preconditions:** User is on the Contact Us page; form is empty and visible  
+- **Steps:**  
+  1. Enter "Bob Lee" in the Name field  
+  2. Enter "bob.lee@example.com" in the Email field  
+  3. Leave Subject dropdown unselected (default blank or placeholder)  
+  4. Enter "Feedback on design." in the Message field  
+  5. Click the "Send" button  
+- **Expected Result:** Form is not submitted; inline error appears next to Subject field (e.g., "Subject is required")  
+
+5.  
+- **ID:** TC-005  
+- **Title:** Submit form with empty Message field  
+- **Preconditions:** User is on the Contact Us page; form is empty and visible  
+- **Steps:**  
+  1. Enter "Carol King" in the Name field  
+  2. Enter "carol.king@example.com" in the Email field  
+  3. Select "Support" from the Subject dropdown  
+  4. Leave Message field empty  
+  5. Click the "Send" button  
+- **Expected Result:** Form is not submitted; inline error appears next to Message field (e.g., "Message is required")  
+
+6.  
+- **ID:** TC-006  
+- **Title:** Submit form with invalid email format  
+- **Preconditions:** User is on the Contact Us page; form is empty and visible  
+- **Steps:**  
+  1. Enter "David Wu" in the Name field  
+  2. Enter "david.wu@" in the Email field  
+  3. Select "General" from the Subject dropdown  
+  4. Enter "Just saying hi." in the Message field  
+  5. Click the "Send" button  
+- **Expected Result:** Form is not submitted; inline error appears next to Email field (e.g., "Please enter a valid email address")  
+
+7.  
+- **ID:** TC-007  
+- **Title:** Submit form with email missing @ symbol  
+- **Preconditions:** User is on the Contact Us page; form is empty and visible  
+- **Steps:**  
+  1. Enter "Emma Taylor" in the Name field  
+  2. Enter "emma.taylor.com" in the Email field  
+  3. Select "Sales" from the Subject dropdown  
+  4. Enter "Want to purchase." in the Message field  
+  5. Click the "Send" button  
+- **Expected Result:** Form is not submitted; inline error appears next to Email field indicating invalid format  
+
+8.  
+- **ID:** TC-008  
+- **Title:** Submit form with message exceeding 1000 characters  
+- **Preconditions:** User is on the Contact Us page; form is empty and visible  
+- **Steps:**  
+  1. Enter "Frank Miller" in the Name field  
+  2. Enter "frank.miller@example.com" in the Email field  
+  3. Select "Support" from the Subject dropdown  
+  4. Enter a message of 1001 characters (e.g., 1000 'A's + one 'B') in the Message field  
+  5. Click the "Send" button  
+- **Expected Result:** Form is not submitted; inline error appears next to Message field (e.g., "Message must not exceed 1000 characters")  
+
+9.  
+- **ID:** TC-009  
+- **Title:** Verify live character counter updates correctly  
+- **Preconditions:** User is on the Contact Us page; form is empty and visible  
+- **Steps:**  
+  1. Click into the Message field  
+  2. Type "Hello" (5 characters)  
+  3. Observe the character counter  
+  4. Continue typing until 100 characters are entered  
+  5. Observe the counter again  
+- **Expected Result:** Character counter starts at 1000 and decreases correctly; shows 995 after "Hello", 900 after 100 characters  
+
+10.  
+- **ID:** TC-010  
+- **Title:** Verify character counter does not go below zero  
+- **Preconditions:** User is on the Contact Us page; form is empty and visible  
+- **Steps:**  
+  1. Enter 1000 characters in the Message field  
+  2. Attempt to type one more character  
+  3. Observe the character counter and input behavior  
+- **Expected Result:** Character counter shows 0; no additional characters can be entered (input is blocked at 1000)  
+
+11.  
+- **ID:** TC-011  
+- **Title:** Submit form with all fields valid and maximum message length  
+- **Preconditions:** User is on the Contact Us page; form is empty and visible  
+- **Steps:**  
+  1. Enter "Grace Park" in the Name field  
+  2. Enter "grace.park@example.com" in the Email field  
+  3. Select "General" from the Subject dropdown  
+  4. Enter exactly 1000 characters in the Message field  
+  5. Click the "Send" button  
+- **Expected Result:** Form is submitted successfully; success confirmation is shown; all fields are cleared  
+
+12.  
+- **ID:** TC-012  
+- **Title:** Verify inline errors clear after correcting invalid input  
+- **Preconditions:** User is on the Contact Us page; form is empty and visible  
+- **Steps:**  
+  1. Leave Name field empty  
+  2. Enter "invalid-email" in Email field  
+  3. Select "Support" from Subject dropdown  
+  4. Enter "Valid message." in Message field  
+  5. Click "Send"  
+  6. Enter "Tom Harris" in Name field  
+  7. Enter "tom.harris@example.com" in Email field  
+  8. Click "Send"  
+- **Expected Result:** After step 5, inline errors appear for Name and Email; after correction and resubmit, form is successfully submitted and confirmation is shown  
+
+13.  
+- **ID:** TC-013  
+- **Title:** Verify form cannot be submitted multiple times during submission  
+- **Preconditions:** User is on the Contact Us page; form is empty and visible  
+- **Steps:**  
+  1. Fill all fields with valid data  
+  2. Click "Send"  
+  3. Immediately click "Send" again before submission completes  
+- **Expected Result:** Second click has no effect; "Send" button is disabled during submission; only one submission is processed  
+
+14.  
+- **ID:** TC-014  
+- **Title:** Verify success message appears and form clears after valid submission  
+- **Preconditions:** User is on the Contact Us page; form is empty and visible  
+- **Steps:**  
+  1. Enter "Lucy Chen" in the Name field  
+  2. Enter "lucy.chen@example.com" in the Email field  
+  3. Select "Sales" from the Subject dropdown  
+  4. Enter "Interested in partnership." in the Message field  
+  5. Click "Send"  
+  6. Observe the UI after submission  
+- **Expected Result:** Success confirmation message is displayed (e.g., "Your message has been sent"); all form fields are empty; form is no longer editable until page refresh (if applicable)  
+
+15.  
+- **ID:** TC-015  
+- **Title:** Verify form fields are not pre-filled on page load  
+- **Preconditions:** User navigates to the Contact Us page for the first time in a new session  
+- **Steps:**  
+  1. Open the Contact Us page in a private/incognito browser window  
+  2. Observe all form fields  
+- **Expected Result:** Name, Email, and Message fields are empty; Subject dropdown is set to default (blank or first option, if no placeholder)
